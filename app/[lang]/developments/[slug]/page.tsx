@@ -148,7 +148,7 @@ export default async function DevelopmentPage({ params }: PageProps<"/[lang]/dev
           <div className="lg:col-span-8">
             <MapView
               className="h-[24rem] w-full border border-line lg:h-[30rem]"
-              markers={[{ id: dev.slug, x: dev.geo.x, y: dev.geo.y, label: "◆", title: tr(dev.name, lang), kind: "development" }]}
+              markers={[{ id: dev.slug, ...dev.geo, neighborhood: dev.neighborhood, approximate: dev.isDemo, label: "◆", title: tr(dev.name, lang), kind: "development" }]}
               areas={hood ? [hood] : []}
               activeArea={hood?.slug ?? null}
               selectedId={dev.slug}

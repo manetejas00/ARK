@@ -81,7 +81,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/[lang]/ne
             <h2 className="display h-md">{p.positionTitle}</h2>
             <p className="annot mt-3">{t.common.demoMap}</p>
           </div>
-          <MapView className="h-[340px] w-full border border-line lg:col-span-8 lg:h-[420px]" markers={props.items.map((x) => ({ id: x.id, x: x.geo.x, y: x.geo.y, label: x.ref, title: tr(x.title, lang) }))} areas={hoods} activeArea={n.slug} interactive={false} controls={false} label={p.mapLabel} />
+          <MapView className="h-[340px] w-full border border-line lg:col-span-8 lg:h-[420px]" markers={props.items.map((x) => ({ id: x.id, ...x.geo, neighborhood: x.neighborhood, approximate: x.isDemo, label: x.ref, title: tr(x.title, lang) }))} areas={hoods} activeArea={n.slug} interactive={false} controls={false} label={p.mapLabel} />
         </div>
       </section>
 

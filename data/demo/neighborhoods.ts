@@ -1,7 +1,7 @@
 import type { Neighborhood } from "@/lib/api/types";
 import { arkImages } from "@/lib/ark-images";
 
-/** Illustrative profiles of Mumbai localities. Scores and prices are SAMPLE values, not verified local facts. */
+/** Mumbai locality centres. Profiles, scores and prices are illustrative sample data. */
 export const neighborhoods: Neighborhood[] = [
   {
     slug: "harbor-row",
@@ -11,7 +11,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "Apartments with balconies and shared gardens. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Waterfront" }, { en: "Creative" }, { en: "Walkable" }],
-    geo: { x: 290, y: 720, r: 95 },
+    geo: { x: 290, y: 720, r: 95, lat: 19.05757, lng: 72.82842 },
     image: arkImages.apartment,
     sample: { walkability: 9, greenery: 4, nightlife: 8, quiet: 4 },
     sampleAvgPricePerM2: 104000,
@@ -25,7 +25,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "Tree-lined streets and independent homes. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Historic" }, { en: "Courtyards" }, { en: "Cafés" }],
-    geo: { x: 520, y: 520, r: 90 },
+    geo: { x: 520, y: 520, r: 90, lat: 19.02616, lng: 72.85209 },
     image: arkImages.apartment,
     sample: { walkability: 10, greenery: 5, nightlife: 7, quiet: 5 },
     sampleAvgPricePerM2: 86000,
@@ -39,7 +39,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "High-rise apartments with shaded terraces. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "High-rise" }, { en: "Concierge" }, { en: "Views" }],
-    geo: { x: 610, y: 330, r: 100 },
+    geo: { x: 610, y: 330, r: 100, lat: 19.01174, lng: 72.81787 },
     image: arkImages.skyline,
     sample: { walkability: 8, greenery: 3, nightlife: 9, quiet: 3 },
     sampleAvgPricePerM2: 148000,
@@ -53,7 +53,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "Apartments and homes in landscaped communities. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Leafy" }, { en: "Modernist" }, { en: "Quiet" }],
-    geo: { x: 250, y: 300, r: 100 },
+    geo: { x: 250, y: 300, r: 100, lat: 19.11872, lng: 72.90735 },
     image: arkImages.gardens,
     sample: { walkability: 6, greenery: 9, nightlife: 3, quiet: 8 },
     sampleAvgPricePerM2: 98000,
@@ -67,7 +67,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "Villas with larger plots and gardens. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Hillside" }, { en: "Villas" }, { en: "Private" }],
-    geo: { x: 800, y: 210, r: 110 },
+    geo: { x: 800, y: 210, r: 110, lat: 18.95816, lng: 72.80337 },
     image: arkImages.villa,
     sample: { walkability: 3, greenery: 10, nightlife: 2, quiet: 10 },
     sampleAvgPricePerM2: 122000,
@@ -81,7 +81,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "Family villas with covered sit-outs. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Coastal" }, { en: "Pools" }, { en: "Resort-like" }],
-    geo: { x: 820, y: 700, r: 105 },
+    geo: { x: 820, y: 700, r: 105, lat: 19.10702, lng: 72.82753 },
     image: arkImages.villa,
     sample: { walkability: 5, greenery: 6, nightlife: 5, quiet: 8 },
     sampleAvgPricePerM2: 132000,
@@ -95,7 +95,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "New apartment projects and family homes. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Emerging" }, { en: "Studios" }, { en: "New-build" }],
-    geo: { x: 450, y: 860, r: 85 },
+    geo: { x: 450, y: 860, r: 85, lat: 19.05728, lng: 72.89917 },
     image: arkImages.chembur,
     sample: { walkability: 7, greenery: 5, nightlife: 6, quiet: 6 },
     sampleAvgPricePerM2: 76000,
@@ -109,7 +109,7 @@ export const neighborhoods: Neighborhood[] = [
       en: "Family flats and landscaped residential communities. This sample profile illustrates the types of homes you can compare in Mumbai.",
     },
     character: [{ en: "Family" }, { en: "Parkside" }, { en: "Schools" }],
-    geo: { x: 130, y: 560, r: 100 },
+    geo: { x: 130, y: 560, r: 100, lat: 19.2267, lng: 72.8619 },
     image: arkImages.gardens,
     sample: { walkability: 6, greenery: 9, nightlife: 2, quiet: 9 },
     sampleAvgPricePerM2: 72000,

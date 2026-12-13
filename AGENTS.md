@@ -7,3 +7,9 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## ARK development workflow
+
+Read the project guidance and inspect the affected route, component, service, or workflow before editing. Use [WEBSITE_SKILLS_REGISTRY.md](WEBSITE_SKILLS_REGISTRY.md) to select guidance for the task and [WEBSITE_SKILLS_USAGE_GUIDE.md](WEBSITE_SKILLS_USAGE_GUIDE.md) for project-specific validation. If a relevant skill is installed, read its complete `SKILL.md` and the references it calls for. Follow the installed Next.js documentation for framework behavior. The registry lists the local fallbacks for unavailable skills.
+
+Keep app changes within the requested scope. Preserve the App Router and `lib/api` boundaries, the demo and remote data paths, and locale behavior. Use the existing CI and Playwright checks for the affected flows. Review the diff and report which checks ran and what blocked any remaining checks.

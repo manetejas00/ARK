@@ -173,6 +173,8 @@ export const listings = {
   backToResults: "Back to results",
   inMap: "{n} in view",
   demoMapTitle: "Demo map",
+  mumbaiMap: "Map of Mumbai",
+  approximatePins: "Sample and approximate locations",
 };
 
 export const forms = {

@@ -34,7 +34,7 @@ export const home = {
     title: "Explore Mumbai localities",
     intro: "Select a locality or map marker to see sample homes and sale or rental prices. Map positions are illustrative.",
     openFull: "Open the full atlas",
-    mapLabel: "Interactive map of demo listings",
+    mapLabel: "Interactive property map of Mumbai",
     areas: "Neighbourhoods",
     viewProperty: "View place",
     coords: "XY",

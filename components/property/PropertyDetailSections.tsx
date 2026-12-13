@@ -304,8 +304,9 @@ export function NeighborhoodSection({ p, hood, lang, num }: { p: Property; hood:
           <div className="pd-rings relative h-[26rem] w-full overflow-hidden border border-line lg:h-[34rem]">
             <MapView
               className="h-full w-full"
-              markers={[{ id: p.id, x: p.geo.x, y: p.geo.y, label: p.ref, title: tr(p.title, lang), kind: "property" }]}
+              markers={[{ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo, label: p.ref, title: tr(p.title, lang), kind: "property" }]}
               areas={hood ? [hood] : []}
+              activeArea={hood?.slug}
               selectedId={p.id}
               interactive={false}
               controls={false}

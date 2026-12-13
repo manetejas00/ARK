@@ -20,7 +20,7 @@ export const apiConfig = {
   inquiryWebhook: process.env.INQUIRY_WEBHOOK_URL ?? "",
   siteUrl: resolveSiteUrl(),
   currency: process.env.NEXT_PUBLIC_CURRENCY ?? "INR",
-  mapProvider: process.env.NEXT_PUBLIC_MAP_PROVIDER ?? "demo",
+  mapProvider: process.env.NEXT_PUBLIC_MAP_PROVIDER ?? "osm",
   pageSize: 12,
   maxPageSize: 100,
 };

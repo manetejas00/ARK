@@ -14,10 +14,10 @@ import { listArticles } from "@/lib/api/articles";
 import type { HomeData } from "@/components/home/types";
 import { JsonLd, siteJsonLd } from "@/lib/seo/jsonld";
 import {
-  Hero, FindCoordinates, HomeAtlas, PlacesWithPOV, CityFloorPlan, HomesByCharacter, DifferentPerspective,
+  Hero, FindCoordinates, HomeAtlas, PlacesWithPOV, HomesByCharacter, DifferentPerspective,
 } from "@/components/home/s1";
 import {
-  Collection, NewToAtlas, AboveTheCity, SlowerLiving, SpacesTakingShape, FindNeighborhood, FloorPlanRoom, NumbersBehind, MeetPeople, StoriesOfPlace, NextChapter,
+  Collection, NewToAtlas, AboveTheCity, SlowerLiving, SpacesTakingShape, FindNeighborhood, NumbersBehind, NextChapter,
 } from "@/components/home/s2";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
@@ -68,7 +68,6 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <HomeAtlas data={data} lang={lang} />
       <CoordinateMarquee data={data} lang={lang} />
       <PlacesWithPOV data={data} lang={lang} />
-      <CityFloorPlan data={data} lang={lang} />
       <HomesByCharacter data={data} lang={lang} />
       <DifferentPerspective data={data} lang={lang} />
       <Collection data={data} lang={lang} />
@@ -77,10 +76,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <SlowerLiving data={data} lang={lang} />
       <SpacesTakingShape data={data} lang={lang} />
       <FindNeighborhood data={data} lang={lang} />
-      <FloorPlanRoom data={data} lang={lang} />
       <NumbersBehind data={data} lang={lang} />
-      <MeetPeople data={data} lang={lang} />
-      <StoriesOfPlace data={data} lang={lang} />
       <NextChapter data={data} lang={lang} />
       </HomeDataProvider>
     </DictScope>

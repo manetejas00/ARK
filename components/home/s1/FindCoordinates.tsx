@@ -68,7 +68,6 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
           <dl className="reveal grid gap-1 border-s border-line ps-4 text-ink" style={{ transitionDelay: "120ms" }} aria-hidden>
             <dt className="annot">{h.gridLabel}</dt>
             <dd className="annot !text-ink">{fmt(h.sample, { n: f.num(total) })}</dd>
-            <dd className="annot">{h.demoPlane} · 0 — 1000</dd>
           </dl>
         </Reveal>
 

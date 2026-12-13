@@ -195,7 +195,7 @@ The app runs out of the box on bundled demo data. Copy [`.env.example`](.env.exa
 | `BACKEND_API_KEY` | server | Bearer token for the remote API (never exposed to the browser) |
 | `INQUIRY_WEBHOOK_URL` | server | Optional webhook to forward form submissions |
 | `NEXT_PUBLIC_CURRENCY` | public | Default display currency (ISO 4217, default `USD`) |
-| `NEXT_PUBLIC_MAP_PROVIDER` | public | Map provider switch (default `demo`) |
+| `NEXT_PUBLIC_MAP_PROVIDER` | public | `osm` by default for the Mumbai basemap. Set `demo` for the offline schematic. |
 
 ## Deployment
 

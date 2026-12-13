@@ -2,18 +2,19 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Minus, Plus, LocateFixed } from "lucide-react";
-import type { Neighborhood } from "@/lib/api/types";
+import type { Geo, Neighborhood } from "@/lib/api/types";
 import { useApp } from "@/components/providers/AppProvider";
 import { tr } from "@/lib/i18n/config";
 import { useReducedMotion } from "@/lib/hooks";
+import { visibleTiles } from "./mumbai";
 
-export interface MapMarker {
+export interface MapMarker extends Geo {
   id: string;
-  x: number;
-  y: number;
   label: string;
   title?: string;
   kind?: "property" | "development";
+  neighborhood?: string;
+  approximate?: boolean;
 }
 
 export interface MapViewProps {
@@ -40,11 +41,9 @@ const W0 = 1000;
 const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
 /**
- * Schematic SVG map for the Mumbai sample catalogue. It is deliberately labelled as a
- * demo and makes no claim of geographic accuracy. Zoom, pan (drag / arrows / pinch / wheel),
- * clustering and fly-to are implemented here so a real provider can replace it behind <MapView/>.
+ * Shared pan, zoom and marker renderer for the Mumbai basemap and its schematic variant.
  */
-export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect, activeArea, onArea, cluster = true, controls = true, badge = true, className = "", bottomInset = 0, label, interactive = true }: MapViewProps) {
+export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, activeArea, onArea, cluster = true, controls = true, badge = true, className = "", bottomInset = 0, label, interactive = true, geographic = false }: MapViewProps & { geographic?: boolean }) {
   const { t, lang } = useApp();
   const reduce = useReducedMotion();
   const box = useRef<HTMLDivElement>(null);
@@ -92,26 +91,20 @@ export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect,
 
   useEffect(() => () => cancelAnimationFrame(raf.current), []);
 
-  // Marker selected elsewhere (list, panel) → map flies to it.
+  // Selection takes precedence over neighbourhood focus on detail pages.
   const sel = markers.find((m) => m.id === selectedId);
   const selX = sel?.x, selY = sel?.y;
-  useEffect(() => {
-    if (selX === undefined || selY === undefined) return;
-    const z = Math.max(viewRef.current.s / fit || 1, 2.1);
-    // shift the focus point up when a bottom inset (mobile sheet) hides part of the map
-    const shift = bottomInset / 2 / (fit * z);
-    flyTo({ cx: selX, cy: selY + shift, z });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selX, selY, bottomInset]);
-
-  // Active neighborhood → fly to it.
   const area = areas.find((a) => a.slug === activeArea);
   const arX = area?.geo.x, arY = area?.geo.y, arR = area?.geo.r;
   useEffect(() => {
-    if (arX === undefined || arY === undefined || !arR) return;
-    flyTo({ cx: arX, cy: arY, z: Math.min(3, 520 / arR / 1.8) });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [arX, arY, arR]);
+    if (selX !== undefined && selY !== undefined) {
+      const z = Math.min(6, Math.max(viewRef.current.s / fit || 1, 2.1));
+      const shift = bottomInset / 2 / (fit * z);
+      flyTo({ cx: selX, cy: selY + shift, z });
+    } else if (arX !== undefined && arY !== undefined && arR) {
+      flyTo({ cx: arX, cy: arY, z: Math.min(3, 520 / arR / 1.8) });
+    }
+  }, [selX, selY, arX, arY, arR, bottomInset, fit, flyTo]);
 
   const zoomBy = (f: number) => setView((v) => clamp({ ...v, s: (v.s || fit) * f }));
   const reset = () => { onSelect?.(null); onArea?.(null); flyTo({ cx: 500, cy: 500, z: 1 }); };
@@ -200,7 +193,11 @@ export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect,
   }, [markers, cluster, zoom, s, selectedId, hoverId]);
 
   const vbW = size.w / s, vbH = size.h / s;
-  const vb = `${view.cx - vbW / 2} ${view.cy - vbH / 2} ${vbW} ${vbH}`;
+  const left = view.cx - vbW / 2, top = view.cy - vbH / 2;
+  const vb = `${left} ${top} ${vbW} ${vbH}`;
+  const tiles = geographic ? visibleTiles(left, top, vbW, vbH, s) : [];
+  const mapTitle = geographic ? t.listings.mumbaiMap : t.listings.demoMapTitle;
+  const disclosure = geographic ? (markers.some((marker) => marker.approximate) ? t.listings.approximatePins : null) : t.common.demoMap;
   const inv = 1 / s; // marker & label scale: constant screen size
   const labelsShown = zoom < 4.5;
 
@@ -209,7 +206,7 @@ export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect,
       ref={box}
       role="group"
       tabIndex={interactive ? 0 : -1}
-      aria-label={label ?? t.listings.demoMapTitle}
+      aria-label={label ?? mapTitle}
       onKeyDown={interactive ? onKey : undefined}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -218,8 +215,16 @@ export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect,
       className={`relative isolate select-none overflow-hidden bg-[var(--map-land)] ${interactive ? "touch-none" : ""} ${className}`}
       style={{ touchAction: interactive ? "none" : undefined }}
     >
+      {tiles.map((tile) => (
+        // Tiles come directly from the provider and use the browser's HTTP cache.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img key={tile.path} src={`https://tile.openstreetmap.org/${tile.path}`} alt="" loading="lazy" decoding="async" draggable={false} referrerPolicy="strict-origin-when-cross-origin"
+          className="pointer-events-none absolute max-w-none"
+          style={{ left: tile.x, top: tile.y, width: tile.size, height: tile.size }} />
+      ))}
       <svg viewBox={vb} className="absolute inset-0 h-full w-full" aria-hidden={false}>
-        <title>{t.common.demoMap}</title>
+        <title>{mapTitle}</title>
+        {!geographic && <>
         <rect x="-3000" y="-3000" width="7000" height="7000" fill="var(--map-land)" />
         {/* sea & harbour */}
         <path d="M1000 380 C930 430 960 560 925 640 C890 725 965 800 940 880 C915 960 975 990 1000 1010 L3000 1010 L3000 380Z" fill="var(--map-water)" />
@@ -248,6 +253,7 @@ export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect,
           {Array.from({ length: 11 }, (_, i) => <path key={`v${i}`} d={`M${i * 100} 0V1000`} vectorEffect="non-scaling-stroke" />)}
           {Array.from({ length: 11 }, (_, i) => <path key={`h${i}`} d={`M0 ${i * 100}H1000`} vectorEffect="non-scaling-stroke" />)}
         </g>
+        </>}
 
         {/* neighborhoods */}
         {areas.map((a) => {
@@ -308,9 +314,10 @@ export function DemoSvgMap({ markers, areas = [], selectedId, hoverId, onSelect,
       <div className="annot pointer-events-none absolute start-3 top-3 grid gap-1 bg-paper/80 px-2 py-1.5" aria-hidden>
         <span>N ↑</span>
       </div>
-      {badge && (
-        <div className="annot pointer-events-none absolute bottom-3 start-3 max-w-[70%] bg-paper/85 px-2 py-1" style={{ bottom: 12 + bottomInset }}>
-          {t.common.demoMap}
+      {(geographic || (badge && disclosure)) && (
+        <div className="absolute start-3 grid max-w-[70%] gap-1 text-xs text-ink" style={{ bottom: 12 + bottomInset }}>
+          {badge && disclosure && <span className="w-fit bg-paper/95 px-2 py-1">{disclosure}</span>}
+          {geographic && <a href="https://www.openstreetmap.org/copyright" className="w-fit bg-paper/95 px-2 py-1 underline">© OpenStreetMap contributors</a>}
         </div>
       )}
       {controls && interactive && (

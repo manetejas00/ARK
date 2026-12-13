@@ -29,7 +29,7 @@ Server Components ────────────────────�
 | `INQUIRY_WEBHOOK_URL` | **server** | Optional: forward inquiries to a CRM/e-mail webhook while still in demo data mode |
 | `NEXT_PUBLIC_CURRENCY` | public | Default display currency (ISO 4217) |
 | `NEXT_PUBLIC_SITE_URL` | public | Canonical origin for metadata/sitemap |
-| `NEXT_PUBLIC_MAP_PROVIDER` / `NEXT_PUBLIC_MAP_TOKEN` | public | Map provider switch; the token must be a URL-restricted public token |
+| `NEXT_PUBLIC_MAP_PROVIDER` | public | `osm` by default for the Mumbai basemap. Set `demo` for the offline schematic. |
 
 See `.env.example`. Secrets stay server-side: the browser only calls same-origin `/api/*`, and the server adds the key.
 
@@ -110,8 +110,7 @@ Property fields of note:
 * **Bilingual fields** are objects `{ "en": "…", "ar": "…" }` (`title`, `summary`, `description`, `location`, story paragraphs, agent bio…).
 * **Images**: `images: [{ src, width, height, alt:{en,ar}, caption?:{en,ar} }]`. The first image is the cover. Add the image host to
   `images.remotePatterns` in `next.config.ts`.
-* **Map coordinates**: the demo map uses `geo.x` / `geo.y` (0–1000 illustrative plane). A real backend must send `geo.lat` / `geo.lng`;
-  a real map provider is wired in `components/atlas/MapView.tsx` (same `MapViewProps` contract: markers need lat/lng).
+* **Map coordinates**: send `geo.lat` / `geo.lng` in decimal degrees for properties, developments and neighbourhoods. The Mumbai map uses locality coordinates as an approximate fallback for older property and development records. Records without either coordinate pair stay in the catalogue. The offline schematic continues to use `geo.x` / `geo.y` (0–1000).
 * **Floor plans**: `floorPlan: { demo:false, floors:[{ id, label, viewBox, rooms:[{ id, name, x,y,w,h, areaM2? }] }], assets?: { [floorId]: url } }`.
   Only set `areaM2` for measured rooms; keep `demo:true` for illustrative diagrams.
 * **`verified`** must only be `true` when the agency has actually verified the listing; the UI shows the badge only then.

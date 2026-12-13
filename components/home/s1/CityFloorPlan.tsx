@@ -28,7 +28,7 @@ export function CityFloorPlan({ data }: { data: HomeData; lang: Locale }) {
   const listings = useMemo(() => data.properties.filter((p) => p.neighborhood === slug), [data.properties, slug]);
   const [selected, setSelected] = useState<string | null>(null);
   const markers = useMemo<MapMarker[]>(
-    () => listings.map((p) => ({ id: p.id, x: p.geo.x, y: p.geo.y, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
+    () => listings.map((p) => ({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
     [listings, f, lang],
   );
 

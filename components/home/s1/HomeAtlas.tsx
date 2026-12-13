@@ -31,7 +31,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
 
   const visible = useMemo(() => data.properties.filter((p) => filter === "all" || p.purpose === filter), [data.properties, filter]);
   const markers = useMemo<MapMarker[]>(
-    () => visible.map((p) => ({ id: p.id, x: p.geo.x, y: p.geo.y, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
+    () => visible.map((p) => ({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
     [visible, f, lang],
   );
   const selected = visible.find((p) => p.id === selectedId) ?? null;

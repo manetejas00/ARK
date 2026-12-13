@@ -13,7 +13,7 @@ export function FindNeighborhood({ data, lang }: { data: HomeData; lang: Locale 
   const counts: Record<string, number> = {};
   for (const p of data.properties) {
     counts[p.neighborhood] = (counts[p.neighborhood] ?? 0) + 1;
-    (markers[p.neighborhood] ??= []).push({ id: p.id, x: p.geo.x, y: p.geo.y, label: p.ref, title: tr(p.title, lang) });
+    (markers[p.neighborhood] ??= []).push({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo, label: p.ref, title: tr(p.title, lang) });
   }
   return (
     <section id="find-your-neighborhood" aria-labelledby="hood-h" className="section">

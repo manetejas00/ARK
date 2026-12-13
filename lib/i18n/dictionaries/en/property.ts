@@ -208,7 +208,7 @@ export const property = {
     upcoming: "Upcoming",
     amenities: "Shared amenities",
     location: "Position",
-    locationNote: "Illustrative demo map — not geographically accurate.",
+    locationNote: "Sample and approximate project locations are labelled on the map.",
     related: "Homes in this development",
     relatedEmpty: "No individual listings are published for this development yet.",
     enquire: "Register your interest",

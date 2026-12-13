@@ -34,7 +34,7 @@ export function AtlasWorkspace({ items, areas, selectedId, onSelect, loading, cl
   const [area, setArea] = useState<string | null>(null);
 
   const markers = useMemo<MapMarker[]>(
-    () => items.map((p) => ({ id: p.id, x: p.geo.x, y: p.geo.y, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
+    () => items.map((p) => ({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
     [items, f, lang],
   );
   const selected = items.find((p) => p.id === selectedId) ?? null;
