@@ -1,15 +1,17 @@
+import Link from "next/link";
+import { FeaturedDevelopmentCards } from "@/components/development/FeaturedDevelopmentCards";
 import { HomeDataProvider } from "@/components/home/HomeDataContext";
 import { DictScope } from "@/components/providers/DictScope";
 import { CoordinateMarquee, StatsBand } from "@/components/fx/AtlasBands";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { apiConfig } from "@/lib/api/config";
-import { isLocale } from "@/lib/i18n/config";
+import { href, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 import { listProperties } from "@/lib/api/properties";
 import { listNeighborhoods } from "@/lib/api/locations";
 import { listAgents } from "@/lib/api/agents";
-import { listDevelopments } from "@/lib/api/developments";
+import { listDevelopments, listFeaturedDevelopments } from "@/lib/api/developments";
 import { listArticles } from "@/lib/api/articles";
 import type { HomeData } from "@/components/home/types";
 import { JsonLd, siteJsonLd } from "@/lib/seo/jsonld";
@@ -37,11 +39,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
 
+  const featured = listFeaturedDevelopments();
   const [props, neighborhoods, agents, developments, articles] = await Promise.all([
     listProperties({ pageSize: 100 }),
     listNeighborhoods(),
     listAgents(),
-    listDevelopments(),
+    featured.length ? Promise.resolve([]) : listDevelopments(),
     listArticles(),
   ]);
   const data: HomeData = { properties: props.items, neighborhoods, agents, developments, articles };
@@ -63,7 +66,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <JsonLd data={siteJsonLd(lang)} />
       <HomeDataProvider data={slim}>
       <Hero />
-      <StatsBand data={data} lang={lang} />
+      <StatsBand data={data} lang={lang} developmentCount={featured.length || developments.length} />
       <FindCoordinates data={data} lang={lang} />
       <HomeAtlas data={data} lang={lang} />
       <CoordinateMarquee data={data} lang={lang} />
@@ -74,7 +77,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <NewToAtlas data={data} lang={lang} />
       <AboveTheCity data={data} lang={lang} />
       <SlowerLiving data={data} lang={lang} />
-      <SpacesTakingShape data={data} lang={lang} />
+      {featured.length ? (
+        <section id="spaces-taking-shape" className="wrap section" aria-label={d.nav.developments}>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display h-lg">{d.nav.developments}</h2>
+            <Link href={href(lang, "/developments")} className="btn">{d.home2.shape.all}</Link>
+          </div>
+          <FeaturedDevelopmentCards items={featured} lang={lang} />
+        </section>
+      ) : <SpacesTakingShape data={data} lang={lang} />}
       <FindNeighborhood data={data} lang={lang} />
       <NumbersBehind data={data} lang={lang} />
       <NextChapter data={data} lang={lang} />

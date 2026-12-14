@@ -11,11 +11,12 @@
   --surface: #f7f4ec;
   --ink: #15130f;
   --ink-soft: #4d483f;
-  --ink-mute: #7a7467;
+  --ink-mute: #686153;
   --forest: #1f3b2d;
   --forest-2: #2e5441;
   --on-forest: #f1ede2;
-  --copper: #a55a28;
+  --copper: #914a21;
+  --on-copper: #fff;
   --line: rgba(21, 19, 15, 0.2);
   --line-soft: rgba(21, 19, 15, 0.1);
   --shadow: 0 24px 60px -28px rgba(21, 19, 15, 0.45);
@@ -38,6 +39,7 @@
   --forest-2: #9cc8ad;
   --on-forest: #0f1a14;
   --copper: #e0955d;
+  --on-copper: #15130f;
   --line: rgba(235, 230, 216, 0.2);
   --line-soft: rgba(235, 230, 216, 0.1);
   --shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.9);
@@ -67,6 +69,7 @@
   --color-forest2: var(--forest-2);
   --color-onforest: var(--on-forest);
   --color-copper: var(--copper);
+  --color-oncopper: var(--on-copper);
   --color-line: var(--line);
   --color-linesoft: var(--line-soft);
   --font-display: var(--f-display);
@@ -156,8 +159,8 @@ img, svg, canvas { max-width: 100%; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 .btn-primary { background: var(--forest); border-color: var(--forest); color: var(--on-forest); }
 .btn-primary:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.btn-copper { background: var(--copper); border-color: var(--copper); color: #fff; }
-.btn-copper:hover { background: var(--ink); border-color: var(--ink); }
+.btn-copper { background: var(--copper); border-color: var(--copper); color: var(--on-copper); }
+.btn-copper:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .btn-sm { min-height: 36px; padding: 0 0.9rem; font-size: 0.7rem; }
 .icon-btn {
   display: inline-grid; place-items: center; width: 44px; height: 44px;

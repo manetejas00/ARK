@@ -104,7 +104,7 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
   const toolbar = (
     <div className={`flex flex-wrap items-center gap-2 ${explorer ? "border-b border-line bg-paper px-3 py-2" : ""}`}>
       <button type="button" className={`btn btn-sm ${explorer ? "" : "lg:hidden"}`} onClick={() => setFiltersOpen(true)}>
-        <SlidersHorizontal size={15} />{t.listings.filters}{filterKeys.length > 0 && <span className="num grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] text-white">{f.num(filterKeys.length)}</span>}
+        <SlidersHorizontal size={15} />{t.listings.filters}{filterKeys.length > 0 && <span className="num grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] text-oncopper">{f.num(filterKeys.length)}</span>}
       </button>
       <p className="num text-sm text-soft" role="status" aria-live="polite">
         {loading && !data ? t.common.loading : total === 1 ? t.listings.resultsOne : fmt(t.listings.resultsCount, { n: f.num(total) })}

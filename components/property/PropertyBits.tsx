@@ -64,7 +64,7 @@ export function Badges({ p }: { p: Property }) {
       {p.isDemo && <span className="annot bg-paper px-2 py-1 !text-ink">{t.common.demoBadge}</span>}
       {p.isDemo && p.images[0]?.caption && <span className="annot bg-paper px-2 py-1 !text-ink">{tr(p.images[0].caption, lang)}</span>}
       <span className="annot bg-ink px-2 py-1 !text-paper">{p.purpose === "sale" ? t.labels.purpose.sale : t.labels.purpose.rent}</span>
-      {p.completion !== "ready" && <span className="annot bg-copper px-2 py-1 !text-white">{t.labels.completion[p.completion]}</span>}
+      {p.completion !== "ready" && <span className="annot bg-copper px-2 py-1 !text-oncopper">{t.labels.completion[p.completion]}</span>}
       {p.availability !== "available" && <span className="annot bg-surface px-2 py-1 !text-ink border border-line">{t.labels.availability[p.availability]}</span>}
       {p.verified && <span className="annot bg-forest px-2 py-1 !text-onforest">{t.common.verified}</span>}
     </div>

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, Circle } from "lucide-react";
-import { getDevelopment, listDevelopments } from "@/lib/api/developments";
+import { getDevelopment, getFeaturedDevelopment, listFeaturedDevelopments, listPublicDevelopmentSlugs } from "@/lib/api/developments";
 import { listProperties } from "@/lib/api/properties";
 import { getNeighborhood } from "@/lib/api/locations";
 import { fmt, getDictionary } from "@/lib/i18n";
@@ -13,6 +13,7 @@ import { Chevron } from "@/components/ui/Arrow";
 import { MapView } from "@/components/atlas/MapView";
 import { InquiryForm } from "@/components/forms/forms";
 import { PropertyCard } from "@/components/property/PropertyCard";
+import { FeaturedDevelopmentDetail } from "@/components/development/FeaturedDevelopmentDetail";
 import { ProgressBar, StatusBadge } from "@/components/development/DevelopmentBits";
 
 // Fully static route: unknown slugs wait for the static render, so notFound()
@@ -20,13 +21,20 @@ import { ProgressBar, StatusBadge } from "@/components/development/DevelopmentBi
 export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
-  const devs = await listDevelopments();
-  return locales.flatMap((lang) => devs.map((d) => ({ lang, slug: d.slug })));
+  const slugs = await listPublicDevelopmentSlugs();
+  return locales.flatMap((lang) => slugs.map((slug) => ({ lang, slug })));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/developments/[slug]">): Promise<Metadata> {
   const { lang, slug } = await params;
   if (!isLocale(lang)) return {};
+  const featured = getFeaturedDevelopment(slug);
+  if (featured) return {
+    title: featured.name,
+    description: featured.description,
+    alternates: { canonical: hrefFor(lang, `/developments/${featured.slug}`) },
+  };
+  if (listFeaturedDevelopments().length) return { title: getDictionary(lang).property.notFoundDevTitle };
   const dev = await getDevelopment(slug);
   const t = getDictionary(lang);
   if (!dev) return { title: t.property.notFoundDevTitle };
@@ -44,6 +52,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/developmen
 export default async function DevelopmentPage({ params }: PageProps<"/[lang]/developments/[slug]">) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
+  const featured = getFeaturedDevelopment(slug);
+  if (featured) return <FeaturedDevelopmentDetail project={featured} lang={lang} />;
+  if (listFeaturedDevelopments().length) notFound();
   const dev = await getDevelopment(slug);
   if (!dev) notFound();
   const t = getDictionary(lang);

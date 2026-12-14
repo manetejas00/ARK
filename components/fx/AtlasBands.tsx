@@ -30,12 +30,12 @@ export function CoordinateMarquee({ data, lang }: { data: HomeData; lang: Locale
 }
 
 /** Count-up figures drawn from the real (demo) catalog size. */
-export function StatsBand({ data, lang }: { data: HomeData; lang: Locale }) {
+export function StatsBand({ data, lang, developmentCount = data.developments.length }: { data: HomeData; lang: Locale; developmentCount?: number }) {
   const t = getDictionary(lang);
   const stats: [number, string][] = [
     [data.properties.length, t.fx.statListings],
     [data.neighborhoods.length, t.fx.statHoods],
-    [data.developments.length, t.fx.statDevs],
+    [developmentCount, t.fx.statDevs],
     [data.properties.filter((p) => p.purpose === "rent").length, t.fx.statRentals],
   ];
   return (

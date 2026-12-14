@@ -173,3 +173,40 @@ test.describe('Not found', () => {
     }
   });
 });
+
+test('project catalogue shows one sourced development in each requested area', async ({ page }) => {
+  const projects = [
+    ['Aaradhya Parkwood', 'Mira Road East', 'aaradhya-parkwood'],
+    ['Sky City', 'Borivali East', 'oberoi-sky-city'],
+    ['Salasar Kasturi Solitaire', 'Bhayandar West', 'salasar-kasturi-solitaire'],
+    ['Godrej Reserve', 'Kandivali East', 'godrej-reserve'],
+  ];
+  await page.goto('/en/developments', { waitUntil: 'domcontentloaded' });
+  for (const [name, locality, slug] of projects) {
+    const card = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
+    await expect(card.getByText(locality, { exact: true })).toBeVisible();
+    await expect(card.getByRole('link', { name: `View project: ${name}` })).toHaveAttribute('href', `/en/developments/${slug}`);
+  }
+  await expect(page.getByRole('heading', { name: 'Chembur Residences' })).toHaveCount(0);
+  await page.getByRole('link', { name: 'View project: Aaradhya Parkwood' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Aaradhya Parkwood' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'View project source' })).toHaveAttribute('href', /^https:\/\/www\.micl\.com\//);
+  await expect(page.getByRole('link', { name: 'Open in Google Maps' })).toHaveAttribute('href', /maps\/search/);
+});
+
+test('street map supports closer zoom and resets to fit', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/en', { waitUntil: 'domcontentloaded' });
+  const atlas = page.locator('#atlas');
+  const map = atlas.getByRole('group').filter({ has: page.getByRole('button', { name: 'Zoom in', exact: true }) });
+  const view = map.locator('svg[viewBox]').first();
+  const width = async () => Number((await view.getAttribute('viewBox')).split(' ')[2]);
+  const reset = map.getByRole('button', { name: 'Reset map', exact: true });
+  await reset.click();
+  const fitWidth = await map.evaluate(element => 1000 * element.clientWidth / Math.min(element.clientWidth, element.clientHeight));
+  await expect.poll(width).toBeCloseTo(fitWidth);
+  for (let i = 0; i < 11; i += 1) await map.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  await expect.poll(width).toBeLessThan(fitWidth / 20);
+  await reset.click();
+  await expect.poll(width).toBeCloseTo(fitWidth);
+});

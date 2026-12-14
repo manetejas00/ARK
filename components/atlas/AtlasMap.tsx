@@ -52,6 +52,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
   const [view, setView] = useState({ cx: 500, cy: 500, s: 0 }); // s: px per unit; 0 = "fit"
   const s = view.s || fit;
   const zoom = s / fit;
+  const maxZoom = geographic ? 24 : 6;
   const raf = useRef(0);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
   const drag = useRef<{ x: number; y: number; cx: number; cy: number; moved: boolean } | null>(null);
@@ -70,8 +71,8 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
   const clamp = useCallback((v: { cx: number; cy: number; s: number }) => ({
     cx: Math.min(1000, Math.max(0, v.cx)),
     cy: Math.min(1000, Math.max(0, v.cy)),
-    s: Math.min(fit * 6, Math.max(fit * 0.85, v.s)),
-  }), [fit]);
+    s: Math.min(fit * maxZoom, Math.max(fit * 0.85, v.s)),
+  }), [fit, maxZoom]);
 
   const flyTo = useCallback((target: { cx: number; cy: number; z: number }) => {
     cancelAnimationFrame(raf.current);
@@ -98,13 +99,13 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
   const arX = area?.geo.x, arY = area?.geo.y, arR = area?.geo.r;
   useEffect(() => {
     if (selX !== undefined && selY !== undefined) {
-      const z = Math.min(6, Math.max(viewRef.current.s / fit || 1, 2.1));
+      const z = Math.min(maxZoom, Math.max(viewRef.current.s / fit || 1, 2.1));
       const shift = bottomInset / 2 / (fit * z);
       flyTo({ cx: selX, cy: selY + shift, z });
     } else if (arX !== undefined && arY !== undefined && arR) {
       flyTo({ cx: arX, cy: arY, z: Math.min(3, 520 / arR / 1.8) });
     }
-  }, [selX, selY, arX, arY, arR, bottomInset, fit, flyTo]);
+  }, [selX, selY, arX, arY, arR, bottomInset, fit, flyTo, maxZoom]);
 
   const zoomBy = (f: number) => setView((v) => clamp({ ...v, s: (v.s || fit) * f }));
   const reset = () => { onSelect?.(null); onArea?.(null); flyTo({ cx: 500, cy: 500, z: 1 }); };

@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getProperty, getPropertySlugs, getSimilarProperties } from "@/lib/api/properties";
 import { getAgent } from "@/lib/api/agents";
 import { getNeighborhood } from "@/lib/api/locations";
-import { getDevelopment } from "@/lib/api/developments";
+import { getDevelopment, listFeaturedDevelopments } from "@/lib/api/developments";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale, locales, tr } from "@/lib/i18n/config";
 import { PropertyCard } from "@/components/property/PropertyCard";
@@ -66,7 +66,7 @@ export default async function PropertyPage({ params }: PageProps<"/[lang]/proper
     getAgent(p.agentId),
     getNeighborhood(p.neighborhood),
     getSimilarProperties(p, 3),
-    p.developmentId ? getDevelopment(p.developmentId) : Promise.resolve(null),
+    p.developmentId && !listFeaturedDevelopments().length ? getDevelopment(p.developmentId) : Promise.resolve(null),
   ]);
   const t = getDictionary(lang);
   const sections = buildSections(p, lang, { hasAgent: !!agent });

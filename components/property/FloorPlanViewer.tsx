@@ -395,7 +395,7 @@ export function FloorPlanViewer({ plan, propertyTitle, className = "", onShowGal
                       onClick={() => setSelected(isOn ? null : r.id)}
                       onPointerEnter={() => setHover(r.id)}
                       onPointerLeave={() => setHover((h) => (h === r.id ? null : h))}
-                      className={`flex min-h-[44px] w-full items-center gap-3 px-2 py-1.5 text-start text-sm transition-colors ${isOn ? "bg-copper text-white" : "hover:bg-paper2"}`}
+                      className={`flex min-h-[44px] w-full items-center gap-3 px-2 py-1.5 text-start text-sm transition-colors ${isOn ? "bg-copper text-oncopper" : "hover:bg-paper2"}`}
                     >
                       <span className="annot !text-inherit num w-6 shrink-0">{f.num(i + 1)}</span>
                       <span className="min-w-0 grow">{tr(r.name, lang)}</span>

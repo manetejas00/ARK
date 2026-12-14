@@ -83,11 +83,11 @@ export function Header() {
             <Link href={href("/properties")} className="icon-btn hidden sm:inline-grid" aria-label={t.common.search}><Search size={18} /></Link>
             <Link href={href("/saved")} className="icon-btn relative" aria-label={`${t.nav.saved} (${favorites.length})`}>
               <Heart size={18} />
-              {favorites.length > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-white">{favorites.length}</span>}
+              {favorites.length > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-oncopper">{favorites.length}</span>}
             </Link>
             <Link href={href("/compare")} className="icon-btn relative hidden sm:inline-grid" aria-label={`${t.nav.compare} (${compare.length})`}>
               <Scale size={18} />
-              {compare.length > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-white">{compare.length}</span>}
+              {compare.length > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-oncopper">{compare.length}</span>}
             </Link>
 
             <ThemeToggle />

@@ -10,7 +10,7 @@ export function StatusBadge({ status }: { status: Completion }) {
   const { t } = useApp();
   const d = t.property.dev;
   const label = status === "ready" ? d.statusReady : status === "under-construction" ? d.statusUnder : d.statusOff;
-  const tone = status === "ready" ? "bg-forest !text-onforest" : status === "under-construction" ? "bg-copper !text-white" : "bg-surface !text-ink border border-line";
+  const tone = status === "ready" ? "bg-forest !text-onforest" : status === "under-construction" ? "bg-copper !text-oncopper" : "bg-surface !text-ink border border-line";
   return <span className={`annot inline-block px-2 py-1 ${tone}`}>{label}</span>;
 }
 

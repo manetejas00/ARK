@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { apiConfig } from "@/lib/api/config";
 import { listArticles } from "@/lib/api/articles";
 import { listAgents } from "@/lib/api/agents";
-import { listDevelopments } from "@/lib/api/developments";
+import { listPublicDevelopmentSlugs } from "@/lib/api/developments";
 import { listNeighborhoods } from "@/lib/api/locations";
 import { listProperties } from "@/lib/api/properties";
 import { locales } from "@/lib/i18n/config";
@@ -12,13 +12,13 @@ const STATIC = ["", "/buy", "/rent", "/properties", "/map", "/neighborhoods", "/
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (!apiConfig.siteUrl) return [];
   const [props, hoods, devs, agents, articles] = await Promise.all([
-    listProperties({ pageSize: 100 }), listNeighborhoods(), listDevelopments(), listAgents(), listArticles(),
+    listProperties({ pageSize: 100 }), listNeighborhoods(), listPublicDevelopmentSlugs(), listAgents(), listArticles(),
   ]);
   const paths = [
     ...STATIC,
     ...props.items.map((p) => `/properties/${p.slug}`),
     ...hoods.map((n) => `/neighborhoods/${n.slug}`),
-    ...devs.map((d) => `/developments/${d.slug}`),
+    ...devs.map((slug) => `/developments/${slug}`),
     ...agents.map((a) => `/agents/${a.slug}`),
     ...articles.map((a) => `/journal/${a.slug}`),
   ];
