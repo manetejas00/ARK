@@ -8,11 +8,14 @@ import { Contour } from "@/components/ui/Contour";
 /** T — The atlas index: navigation, contact options, legal. */
 export function Footer() {
   const { t, href } = useApp();
+  // parked: neighbourhood essays, agents, sell, landlords, valuation, about, FAQ, sign in, and admin are off the public footer.
+  // ["/neighborhoods", t.nav.neighborhoods], ["/sell", t.nav.sell], ["/landlords", t.nav.landlords], ["/valuation", t.nav.valuation], ["/agents", t.nav.agents], ["/about", t.nav.about], ["/faq", t.nav.faq], ["/login", t.nav.login], ["/admin", t.nav.admin]
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: t.nav.explore, links: [["/buy", t.nav.buy], ["/rent", t.nav.rent], ["/map", t.nav.map], ["/neighborhoods", t.nav.neighborhoods], ["/developments", t.nav.developments]] },
-    { title: t.nav.services, links: [["/sell", t.nav.sell], ["/landlords", t.nav.landlords], ["/valuation", t.nav.valuation], ["/mortgage-calculator", t.nav.mortgage], ["/agents", t.nav.agents]] },
-    { title: t.nav.company, links: [["/about", t.nav.about], ["/journal", t.nav.journal], ["/contact", t.nav.contact], ["/faq", t.nav.faq]] },
-    { title: t.nav.tools, links: [["/compare", t.nav.compare], ["/saved", t.nav.saved], ["/saved-searches", t.nav.savedSearches], ["/login", t.nav.login], ["/admin", t.nav.admin]] },
+    { title: t.nav.explore, links: [["/", t.nav.home], ["/buy", t.nav.buy], ["/sell", "Sell"], ["/map", "Map"]] },
+    // parked: rent sample listings and the Projects page.
+    // ["/rent", t.nav.rent], ["/properties", "Properties"], ["/developments", "Projects"],
+    { title: t.nav.company, links: [["/journal", t.nav.journal], ["/contact", t.nav.contact]] },
+    { title: t.nav.tools, links: [["/properties", t.nav.listings], ["/compare", t.nav.compare], ["/mortgage-calculator", t.nav.mortgage], ["/saved", t.nav.saved], ["/saved-searches", t.nav.savedSearches]] },
   ];
   return (
     <footer className="relative isolate mt-24 overflow-hidden border-t border-line bg-paper2 pb-28 md:pb-10">
@@ -22,15 +25,22 @@ export function Footer() {
           <div className="grid content-start gap-5">
             <p className="annot !text-copper">{t.common.brand} · {t.footer.indexTitle}</p>
             <p className="display h-lg">{t.common.tagline}</p>
+            {/* parked: footer blurb described the sample-home catalogue.
             <p className="max-w-[42ch] text-sm text-soft">{t.footer.blurb}</p>
+            */}
+            {/* parked: demo newsletter. It did not send mail. */}
+            {/*
             <form className="flex max-w-sm gap-2" onSubmit={(e) => e.preventDefault()} aria-label={t.footer.newsletter}>
               <label className="sr-only" htmlFor="nl">{t.forms.email}</label>
               <input id="nl" type="email" className="field" placeholder={t.forms.email} disabled aria-describedby="nl-hint" />
               <button className="btn" disabled>{t.footer.subscribe}</button>
             </form>
             <p id="nl-hint" className="annot">{t.footer.newsletterHint}</p>
+            */}
+            {/* Moved from the About page principle “Say what is known”. */}
+            <p className="max-w-[46ch] text-sm text-soft">Sample figures, illustrative maps and generated plans are always labelled as such.</p>
           </div>
-          <nav className="grid grid-cols-2 gap-8 sm:grid-cols-4" aria-label={t.footer.indexTitle}>
+          <nav className="grid grid-cols-2 gap-8 sm:grid-cols-3" aria-label={t.footer.indexTitle}>
             {cols.map((c) => (
               <div key={c.title} className="grid content-start gap-3">
                 <p className="annot">{c.title}</p>
@@ -52,7 +62,9 @@ export function Footer() {
           </div>
           <div className="flex items-center gap-2"><ThemeToggle /></div>
         </div>
+        {/* parked: this notice claimed the public catalogue was sample listings and AI-generated images.
         <p className="annot mt-6">{t.common.demoNotice}</p>
+        */}
       </div>
     </footer>
   );

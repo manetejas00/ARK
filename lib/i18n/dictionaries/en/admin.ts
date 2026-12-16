@@ -1,7 +1,7 @@
 export const admin = {
   login: {
     eyebrow: "Sign in",
-    title: "Welcome back to the atlas",
+    title: "Welcome back to ARK",
     intro: "Sign in to keep your shortlist, searches and viewing requests together.",
     banner: "Demo UI — no real authentication. Nothing is sent or stored.",
     tablist: "Account access",

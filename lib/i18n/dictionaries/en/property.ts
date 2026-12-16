@@ -1,9 +1,9 @@
 export const property = {
   backToListings: "Back to all listings",
   notFoundEyebrow: "Plate 404",
-  notFoundTitle: "This property is not in the atlas",
+  notFoundTitle: "This property is not in ARK",
   notFoundBody: "The listing may have been withdrawn, or the address was mistyped. Browse the full collection instead.",
-  notFoundDevTitle: "This development is not in the atlas",
+  notFoundDevTitle: "This development is not in ARK",
   notFoundDevBody: "The project may have been withdrawn, or the address was mistyped.",
   backToDevelopments: "All developments",
   loadingTitle: "Opening the presentation…",

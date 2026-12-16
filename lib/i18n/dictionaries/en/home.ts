@@ -30,10 +30,10 @@ export const home = {
     submit: "Show matching properties",
   },
   atlas: {
-    eyebrow: "The Atlas",
+    eyebrow: "ARK",
     title: "Explore Mumbai localities",
     intro: "Select a locality or map marker to see sample homes and sale or rental prices. Map positions are illustrative.",
-    openFull: "Open the full atlas",
+    openFull: "Open the full ARK",
     mapLabel: "Interactive property map of Mumbai",
     areas: "Neighbourhoods",
     viewProperty: "View place",
@@ -82,7 +82,7 @@ export const home = {
     eyebrow: "Homes by character",
     title: "Find a style that suits you",
     intro: "Compare modern flats, courtyard homes and other designs by layout, shade and outdoor space.",
-    count: "{n} homes in the atlas",
+    count: "{n} homes in ARK",
     explore: "Explore {style} homes",
     notes: {
       contemporary: "Open plans, deep overhangs and generous glass, tuned to the present.",

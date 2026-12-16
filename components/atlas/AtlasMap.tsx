@@ -220,7 +220,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
         // Tiles come directly from the provider and use the browser's HTTP cache.
         // eslint-disable-next-line @next/next/no-img-element
         <img key={tile.path} src={`https://tile.openstreetmap.org/${tile.path}`} alt="" loading="lazy" decoding="async" draggable={false} referrerPolicy="strict-origin-when-cross-origin"
-          className="pointer-events-none absolute max-w-none"
+          className="osm-tile pointer-events-none absolute max-w-none"
           style={{ left: tile.x, top: tile.y, width: tile.size, height: tile.size }} />
       ))}
       <svg viewBox={vb} className="absolute inset-0 h-full w-full" aria-hidden={false}>
@@ -256,8 +256,8 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
         </g>
         </>}
 
-        {/* neighborhoods */}
-        {areas.map((a) => {
+        {/* neighborhoods — only the four public areas. Juhu, Bandra West, Powai and the others stay parked. */}
+        {areas.filter((a) => a.slug === "bhayandar" || a.slug === "mira-road" || a.slug === "borivali" || a.slug === "kandivali").map((a) => {
           const on = activeArea === a.slug;
           return (
             <g key={a.slug}>

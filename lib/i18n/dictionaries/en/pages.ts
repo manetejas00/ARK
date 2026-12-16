@@ -9,14 +9,14 @@ export const pages = {
 
   about: {
     meta: { title: "About", description: "Explore how ARK helps you search for homes and compare localities in Mumbai." },
-    eyebrow: "About the atlas",
+    eyebrow: "About ARK",
     title: "A property platform drawn like a map.",
     intro: "ARK brings property search, neighbourhood profiles and comparison tools together for buyers and renters in Mumbai. The current catalogue shows sample homes in Mumbai.",
     demoNote: "Property listings, prices, projects and adviser profiles are sample content.",
     storyNum: "01",
-    storyTitle: "Why an atlas?",
+    storyTitle: "Why ARK?",
     story: [
-      "Most property sites are warehouses of thumbnails. We wanted something closer to a well-made atlas: a place where context comes first, where a house is understood by its street, its light and its neighbours.",
+      "Most property sites are warehouses of thumbnails. We wanted something closer to a well-made ARK: a place where context comes first, where a house is understood by its street, its light and its neighbours.",
       "So every listing sits on a map, every neighbourhood has a character, and every number is labelled for what it is. When something is a sample, we say so. When it is verified, it says that instead.",
       "The result is slower than a feed and calmer than a search engine. It is built for people who would rather understand a place than scroll past it.",
     ],
@@ -29,7 +29,7 @@ export const pages = {
       { t: "Quiet interfaces", d: "Hairlines, whitespace and restrained motion. Nothing flashes, nothing pressures." },
     ],
     howNum: "03",
-    howTitle: "How the atlas works",
+    howTitle: "How ARK works",
     how: [
       { t: "Browse by place", d: "Start from a neighbourhood or from the map explorer and let the area guide the search." },
       { t: "Filter with intent", d: "Every filter is mirrored in the address bar, so a search can be saved, shared and reopened." },
@@ -155,7 +155,7 @@ export const pages = {
       { t: "Offers and completion", d: "We help you weigh offers and keep the sale on a clear timetable." },
     ],
     doTitle: "What we do",
-    does: ["Honest pricing guidance", "Editorial photography and plans", "Listing on the atlas and map", "Managed viewings", "Offer negotiation support"],
+    does: ["Honest pricing guidance", "Editorial photography and plans", "Listing on ARK and map", "Managed viewings", "Offer negotiation support"],
     formTitle: "Tell us about your property",
     formIntro: "Share a few details. Nobody receives this in the demo.",
     valuationCta: "Want a price range first? Request a valuation",
@@ -168,7 +168,7 @@ export const pages = {
     intro: "From finding the right tenant to day-to-day care of the building. Tiers below are illustrative and carry no real prices.",
     servicesTitle: "Services",
     services: [
-      { t: "Marketing", d: "Your home presented on the atlas with photography, plan and map position." },
+      { t: "Marketing", d: "Your home presented on ARK with photography, plan and map position." },
       { t: "Tenant selection", d: "Viewings, references and a considered shortlist." },
       { t: "Agreements", d: "Clear tenancy paperwork prepared with your own legal adviser." },
       { t: "Maintenance", d: "A single point of contact for repairs and inspections." },
@@ -252,7 +252,7 @@ export const pages = {
 
   notFound: {
     eyebrow: "404 · Off the map",
-    title: "This page isn't on the atlas.",
+    title: "This page isn't on ARK.",
     text: "The address may have changed, or it may never have existed. Try one of these routes.",
     home: "Back to home",
     listings: "Browse listings",

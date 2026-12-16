@@ -47,5 +47,6 @@ export interface SavedSearch { id: string; name: string; query: string; purpose?
 
 export const favoritesStore = createStore<string[]>("atlas-favorites", []);
 export const compareStore = createStore<string[]>("atlas-compare", []);
+export const projectCompareStore = createStore<string[]>("ark-project-compare", []);
 export const searchesStore = createStore<SavedSearch[]>("atlas-searches", []);
 export const themeStore = createStore<"light" | "dark" | "system">("atlas-theme", "system");

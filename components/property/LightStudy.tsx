@@ -22,7 +22,7 @@ const STOPS: Stop[] = [
 ];
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
-function grade(t: number) {
+export function grade(t: number) {
   let i = STOPS.findIndex((s) => s.t >= t);
   if (i <= 0) i = 1;
   const a = STOPS[i - 1];

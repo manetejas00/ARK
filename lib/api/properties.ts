@@ -1,8 +1,11 @@
-import { properties as demo } from "@/data/demo/properties";
+import { properties as parked } from "@/data/demo/properties";
+import { catalogueProperties } from "@/data/projects/catalogue-properties";
 import { filterProperties, serializeQuery } from "@/lib/search";
 import { apiConfig } from "./config";
 import { isRemote, remoteGet } from "./remote";
 import type { Paged, Property, PropertyQuery } from "./types";
+
+const demo = [...catalogueProperties, ...parked];
 
 /** Typed data-access layer. UI code never imports `data/demo/*` directly. */
 
@@ -35,7 +38,7 @@ export async function getSimilarProperties(p: Property, limit = 3): Promise<Prop
     .filter((x) => x.id !== p.id)
     .map((x) => ({
       x,
-      s: (x.neighborhood === p.neighborhood ? 3 : 0) + (x.type === p.type ? 2 : 0) + (x.style === p.style ? 1 : 0) - Math.abs(Math.log(x.price / p.price)),
+      s: (x.neighborhood === p.neighborhood ? 3 : 0) + (x.type === p.type ? 2 : 0) + (x.purpose === p.purpose ? 2 : 0) + (p.price > 0 && x.price > 0 ? -Math.abs(Math.log(x.price / p.price)) : 0),
     }))
     .sort((a, b) => b.s - a.s)
     .slice(0, limit)
@@ -47,7 +50,11 @@ export async function getPropertySlugs(): Promise<string[]> {
 }
 
 /** Price bounds per purpose, used to scale filter sliders. */
-export async function getPriceBounds(): Promise<Record<"sale" | "rent", { min: number; max: number }>> {
-  const b = (pp: Property[]) => ({ min: Math.min(...pp.map((p) => p.price)), max: Math.max(...pp.map((p) => p.price)) });
-  return { sale: b(demo.filter((p) => p.purpose === "sale")), rent: b(demo.filter((p) => p.purpose === "rent")) };
+export async function getPriceBounds(): Promise<Record<"sale" | "rent" | "sell", { min: number; max: number }>> {
+  const b = (pp: Property[]) => pp.length ? { min: Math.min(...pp.map((p) => p.price)), max: Math.max(...pp.map((p) => p.price)) } : { min: 0, max: 0 };
+  return {
+    sale: b(demo.filter((p) => p.purpose === "sale")),
+    rent: b(demo.filter((p) => p.purpose === "rent")),
+    sell: b(demo.filter((p) => p.purpose === "sell")),
+  };
 }

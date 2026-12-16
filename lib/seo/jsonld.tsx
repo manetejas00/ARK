@@ -1,7 +1,7 @@
 import { toSquareFeet } from "@/lib/i18n/format";
 import { apiConfig } from "@/lib/api/config";
 import type { Property } from "@/lib/api/types";
-import { tr, type Locale } from "@/lib/i18n/config";
+import { href, tr, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 
 type Json = Record<string, unknown>;
@@ -24,22 +24,22 @@ export function siteJsonLd(lang: Locale): Json[] {
       "@type": "Organization",
       "@id": orgId,
       name: t.common.brand,
-      url: abs(`/${lang}`),
+      url: abs(href(lang, "/")),
       description: t.footer.blurb,
       disambiguatingDescription: DEMO_NOTE,
-      image: abs(`/${lang}/opengraph-image`),
+      image: abs("/opengraph-image"),
     },
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       "@id": abs("/#website"),
       name: t.common.brand,
-      url: abs(`/${lang}`),
+      url: abs(href(lang, "/")),
       inLanguage: "en-IN",
       publisher: { "@id": orgId },
       potentialAction: {
         "@type": "SearchAction",
-        target: { "@type": "EntryPoint", urlTemplate: abs(`/${lang}/properties?q={search_term_string}`) },
+        target: { "@type": "EntryPoint", urlTemplate: abs(`${href(lang, "/properties")}?q={search_term_string}`) },
         "query-input": "required name=search_term_string",
       },
     },
@@ -53,7 +53,7 @@ const ACCOMMODATION: Record<Property["type"], string> = {
 
 /** RealEstateListing for a property detail page, built only from the (sample) listing data. */
 export function listingJsonLd(p: Property, lang: Locale): Json {
-  const url = abs(`/${lang}/properties/${p.slug}`);
+  const url = abs(href(lang, `/properties/${p.slug}`));
   const isLand = p.type === "land";
   return {
     "@context": "https://schema.org",

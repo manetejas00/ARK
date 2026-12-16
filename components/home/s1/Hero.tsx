@@ -57,7 +57,7 @@ function Discovery({ className = "" }: { className?: string }) {
         </span>
         <Arrow className="ms-auto" />
       </a>
-      <a href="#atlas" className="btn min-h-[52px] bg-paper/90 backdrop-blur">
+      <a href="#atlas" className="group flex min-h-[52px] items-center gap-3 border border-ink bg-paper/95 px-5 text-sm font-semibold tracking-[0.08em] text-ink uppercase backdrop-blur transition-colors hover:bg-ink hover:text-paper">
         {t.home.hero.explore}
         <Arrow />
       </a>

@@ -49,7 +49,7 @@ export function CompareStudio() {
     { key: "bedrooms", label: t.compare.row.bedrooms, cell: (p) => (p.type === "land" ? "—" : f.num(p.bedrooms)), value: (p) => String(p.bedrooms) },
     { key: "bathrooms", label: t.compare.row.bathrooms, cell: (p) => (p.type === "land" ? "—" : f.num(p.bathrooms)), value: (p) => String(p.bathrooms) },
     { key: "area", label: t.compare.row.area, cell: (p) => f.area(p.area), value: (p) => String(p.area) },
-    { key: "ppm", label: t.compare.row.pricePerM2, cell: (p) => f.money(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M)), p.currency), value: (p) => String(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M))) },
+    { key: "ppm", label: t.compare.row.pricePerM2, cell: (p) => (p.area > 0 ? f.money(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M)), p.currency) : "—"), value: (p) => (p.area > 0 ? String(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M))) : "") },
     { key: "completion", label: t.compare.row.completion, cell: (p) => t.labels.completion[p.completion], value: (p) => p.completion },
     { key: "availability", label: t.compare.row.availability, cell: (p) => t.labels.availability[p.availability], value: (p) => p.availability },
     { key: "furnished", label: t.compare.row.furnished, cell: (p) => t.labels.furnished[p.furnished], value: (p) => p.furnished },

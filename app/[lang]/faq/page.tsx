@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,6 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/faq">): Pr
   return { title: m.title, description: m.description };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="FAQ" />;
+}
+
+/* parked: FAQ body moved to Contact. This page stays parked
 export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -53,3 +61,5 @@ export default async function FaqPage({ params }: PageProps<"/[lang]/faq">) {
     </>
   );
 }
+
+*/

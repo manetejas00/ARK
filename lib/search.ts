@@ -3,7 +3,8 @@ import {
   type Amenity, type ArchStyle, type Completion, type Furnished, type Property, type PropertyQuery,
   type PropertyType, type SortKey,
 } from "@/lib/api/types";
-import { neighborhoods } from "@/data/demo/neighborhoods";
+import { publicAreas as neighborhoods } from "@/data/projects/areas";
+// parked: import { neighborhoods } from "@/data/demo/neighborhoods";
 
 /** Isomorphic helpers shared by the URL layer, the UI and the API service. */
 type Raw = URLSearchParams | Record<string, string | string[] | undefined>;
@@ -34,7 +35,7 @@ export function parseQuery(raw: Raw): PropertyQuery {
   const furn = get(raw, "furnished") as Furnished | undefined;
   const comp = get(raw, "completion") as Completion | undefined;
   return {
-    purpose: purpose === "sale" || purpose === "rent" ? purpose : undefined,
+    purpose: purpose === "sale" || purpose === "rent" || purpose === "sell" ? purpose : undefined,
     q: get(raw, "q")?.trim() || undefined,
     neighborhood: get(raw, "neighborhood") || undefined,
     types: list<PropertyType>(get(raw, "type"), PROPERTY_TYPES),

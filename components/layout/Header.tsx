@@ -24,7 +24,11 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
 export function Header() {
   const { t, href, favorites, compare } = useApp();
+  const [stored, setStored] = useState(false);
+  useEffect(() => setStored(true), []);
+  const compared = stored ? compare.length : 0;
   const pathname = usePathname();
+  const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
@@ -36,29 +40,34 @@ export function Header() {
   }, [open]);
 
   const primary = [
+    { to: "/", label: t.nav.home },
     { to: "/buy", label: t.nav.buy },
-    { to: "/rent", label: t.nav.rent },
-    { to: "/map", label: t.nav.map },
-    { to: "/neighborhoods", label: t.nav.neighborhoods },
-    { to: "/developments", label: t.nav.developments },
+    { to: "/sell", label: "Sell" },
+    // parked: the Projects page is not public. Use Buy and Sell.
+    // { to: "/properties", label: "Properties" },
+    // { to: "/rent", label: t.nav.rent },
+    // { to: "/developments", label: "Projects" },
+    { to: "/map", label: "Map" },
     { to: "/journal", label: t.nav.journal },
+    { to: "/contact", label: t.nav.contact },
   ];
+  // parked: neighbourhood essays, agents, sell, landlords, valuation, about, FAQ, and sign in are off the public header.
+  // { to: "/neighborhoods", label: t.nav.neighborhoods },
+  // { to: "/agents", label: t.nav.agents },
+  // { to: "/sell", label: t.nav.sell },
+  // { to: "/landlords", label: t.nav.landlords },
+  // { to: "/valuation", label: t.nav.valuation },
+  // { to: "/about", label: t.nav.about },
+  // { to: "/faq", label: t.nav.faq },
+  // { to: "/login", label: t.nav.login },
   const secondary = [
     { to: "/properties", label: t.nav.listings },
-    { to: "/agents", label: t.nav.agents },
-    { to: "/sell", label: t.nav.sell },
-    { to: "/landlords", label: t.nav.landlords },
-    { to: "/valuation", label: t.nav.valuation },
-    { to: "/mortgage-calculator", label: t.nav.mortgage },
     { to: "/compare", label: t.nav.compare },
+    { to: "/mortgage-calculator", label: t.nav.mortgage },
     { to: "/saved", label: t.nav.saved },
     { to: "/saved-searches", label: t.nav.savedSearches },
-    { to: "/about", label: t.nav.about },
-    { to: "/contact", label: t.nav.contact },
-    { to: "/faq", label: t.nav.faq },
-    { to: "/login", label: t.nav.login },
   ];
-  const isActive = (to: string) => pathname === href(to) || pathname.startsWith(href(to) + "/");
+  const isActive = (to: string) => to === "/" ? path === "/" : path === href(to) || path.startsWith(href(to) + "/");
 
   return (
     <>
@@ -85,9 +94,9 @@ export function Header() {
               <Heart size={18} />
               {favorites.length > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-oncopper">{favorites.length}</span>}
             </Link>
-            <Link href={href("/compare")} className="icon-btn relative hidden sm:inline-grid" aria-label={`${t.nav.compare} (${compare.length})`}>
+            <Link href={href("/compare")} className="icon-btn relative hidden sm:inline-grid" aria-label={`${t.nav.compare} (${compared})`}>
               <Scale size={18} />
-              {compare.length > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-oncopper">{compare.length}</span>}
+              {compared > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-5 min-w-5 place-items-center bg-copper px-1 text-[10px] font-bold text-oncopper">{compared}</span>}
             </Link>
 
             <ThemeToggle />

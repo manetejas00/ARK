@@ -102,7 +102,7 @@ export const labels = {
     villa: "Villas", apartment: "Apartments", penthouse: "Penthouses", townhouse: "Townhouses",
     residence: "Residences", house: "Family houses", land: "Land",
   },
-  purpose: { sale: "For sale", rent: "For rent", saleShort: "Buy", rentShort: "Rent" },
+  purpose: { sale: "For sale", rent: "For rent", sell: "Sell", saleShort: "Buy", rentShort: "Rent", sellShort: "Sell" },
   style: {
     contemporary: "Contemporary", modernist: "Modernist", mediterranean: "Mediterranean",
     minimalist: "Minimalist", traditional: "Traditional",
@@ -123,11 +123,13 @@ export const listings = {
   title: "Listings",
   titleBuy: "Properties for sale",
   titleRent: "Properties for rent",
-  eyebrowAll: "The full atlas",
+  eyebrowAll: "The full ARK",
   intro: "Every filter here queries the data layer and is mirrored in the address bar, so any search can be shared and reopened.",
   filters: "Filters",
   showResults: "Show {n} results",
-  locationPlaceholder: "Try Bandra West or a property name",
+  // parked: locationPlaceholder mentioned Bandra West, which is not one of the four public areas.
+  // locationPlaceholder: "Try Bandra West or a property name",
+  locationPlaceholder: "Bhayandar, Mira Road, Borivali or Kandivali",
   location: "Location",
   anyLocation: "Anywhere",
   purpose: "Purpose",
@@ -303,7 +305,7 @@ export const footer = {
   call: "Call (demo)",
   email: "Email (demo)",
   hours: "",
-  indexTitle: "The atlas index",
+  indexTitle: "The ARK index",
 };
 
 export const fx = {
@@ -312,7 +314,7 @@ export const fx = {
   charting: "Opening ARK",
   skip: "Skip",
   marquee: "Mumbai localities on an illustrative map",
-  statsLabel: "The atlas in numbers",
+  statsLabel: "ARK in numbers",
   statListings: "Sample listings",
   statHoods: "Neighbourhoods",
   statDevs: "Developments",

@@ -9,6 +9,11 @@ export type L = { en: string };
 export const tr = (v: L | undefined | null, locale: Locale): string =>
   v?.[locale] ?? "";
 
-/** Prefix an internal path with the active locale. */
-export const href = (lang: Locale, path = "/"): string =>
-  `/${lang}${path === "/" ? "" : path.startsWith("/") ? path : `/${path}`}`;
+/** Public paths have no locale prefix. English is the root. */
+export const href = (lang: Locale, path = "/"): string => {
+  const rest = path === "/" ? "/" : path.startsWith("/") ? path : `/${path}`;
+  void lang;
+  // parked: /en segment in the public path. Restore with:
+  // return rest === "/" ? `/${lang}` : `/${lang}${rest}`;
+  return rest;
+};

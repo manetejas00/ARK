@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -18,6 +19,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/neighborho
   return { title: m.title, description: m.description };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="Neighbourhoods" />;
+}
+
+/* parked: neighbourhood essays are off the public site. The four area names stay as filters
 export default async function NeighborhoodsPage({ params }: PageProps<"/[lang]/neighborhoods">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -61,3 +69,5 @@ export default async function NeighborhoodsPage({ params }: PageProps<"/[lang]/n
     </>
   );
 }
+
+*/

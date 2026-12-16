@@ -1,10 +1,13 @@
 import type { Development } from "@/lib/api/types";
+
+// parked: fictional sample projects outside the four areas. They used shared AI-labelled photos.
+/*
 import { arkImages } from "@/lib/ark-images";
 import { ph } from "./images";
 
 const stock = (index: number, alt: string) => ph(index, alt, { en: "Illustrative stock image" });
 
-/** Fictional projects. Progress, dates and unit counts are SAMPLE data. */
+/** Fictional projects. Progress, dates and unit counts are SAMPLE data. * /
 export const developments: Development[] = [
   {
     slug: "quarry-lane-residences",
@@ -86,3 +89,7 @@ export const developments: Development[] = [
     amenities: ["garden", "parking", "security"], isDemo: true,
   },
 ];
+
+*/
+
+export const developments: Development[] = [];

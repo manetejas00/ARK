@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { href as hrefFor, type Locale } from "@/lib/i18n/config";
 import type { Dict } from "@/lib/i18n";
 import { ExtraDictContext } from "./DictScope";
-import { compareStore, favoritesStore, searchesStore, themeStore, type SavedSearch } from "@/lib/store";
+import { compareStore, favoritesStore, projectCompareStore, searchesStore, themeStore, type SavedSearch } from "@/lib/store";
 
 type ThemePref = "light" | "dark" | "system";
 
@@ -23,6 +23,9 @@ interface AppCtx {
   inCompare: (id: string) => boolean;
   toggleCompare: (id: string) => void;
   clearCompare: () => void;
+  projectCompare: string[];
+  toggleProject: (id: string) => void;
+  clearProjects: () => void;
   searches: SavedSearch[];
   saveSearch: (name: string, query: string, purpose?: string) => void;
   deleteSearch: (id: string) => void;
@@ -44,6 +47,7 @@ export function AppProvider({ lang, dict, children }: { lang: Locale; dict: Dict
 
   const favorites = favoritesStore.useStore();
   const compare = compareStore.useStore();
+  const projectCompare = projectCompareStore.useStore();
   const searches = searchesStore.useStore();
   const [toastMsg, setToastMsg] = useState<{ id: number; msg: string } | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -91,18 +95,26 @@ export function AppProvider({ lang, dict, children }: { lang: Locale; dict: Dict
     else compareStore.set([...cur, id]);
   }, [toast, dict]);
 
+  const toggleProject = useCallback((id: string) => {
+    const cur = projectCompareStore.get();
+    if (cur.includes(id)) projectCompareStore.set(cur.filter((x) => x !== id));
+    else if (cur.length >= 3) toast("You can compare up to 3 projects. Remove one to add another.");
+    else projectCompareStore.set([...cur, id]);
+  }, [toast]);
+
   const value = useMemo<AppCtx>(() => ({
     lang, t: dict,
     href: (p = "/") => hrefFor(lang, p),
     themePref, theme, setTheme,
     favorites, isFavorite: (id) => favorites.includes(id), toggleFavorite,
     compare, inCompare: (id) => compare.includes(id), toggleCompare, clearCompare: () => compareStore.set([]),
+    projectCompare, toggleProject, clearProjects: () => projectCompareStore.set([]),
     searches,
     saveSearch: (name, query, purpose) =>
       searchesStore.set((s) => [{ id: `s-${Date.now()}`, name, query, purpose, createdAt: new Date().toISOString() }, ...s]),
     deleteSearch: (id) => searchesStore.set((s) => s.filter((x) => x.id !== id)),
     toast,
-  }), [lang, dict, themePref, theme, setTheme, favorites, toggleFavorite, compare, toggleCompare, searches, toast]);
+  }), [lang, dict, themePref, theme, setTheme, favorites, toggleFavorite, compare, toggleCompare, projectCompare, toggleProject, searches, toast]);
 
   return (
     <Ctx.Provider value={value}>

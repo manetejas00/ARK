@@ -116,7 +116,41 @@ function build(s: Seed): Property {
   };
 }
 
+export const PARKED_PROPERTY_SLUGS = [
+  "the-limestone-house",
+  "salt-point-residence",
+  "courtyard-villa",
+  "pavilion-on-the-hill",
+  "black-timber-house",
+  "marea-terrace-villa",
+  "palm-court-villa",
+  "slate-and-cedar",
+  "row-house-nine",
+  "the-red-door-townhouse",
+  "skyline-one-penthouse",
+  "crown-terrace-penthouse",
+  "glass-crown-sky-home",
+  "slate-corner-apartments",
+  "white-cube-flat",
+  "harbor-loft-no-12",
+  "balcony-terrace-apartment",
+  "courtyard-studio",
+  "old-quarter-flat",
+  "orchard-family-home",
+  "maple-lane-house",
+  "gable-house",
+  "green-lawn-house",
+  "shingle-porch-house",
+  "lantern-house",
+  "ridge-plot",
+  "meadow-plot",
+  "lakeside-plot",
+  "harbor-view-loft-rent",
+] as const;
+
+// parked: fictional sample homes with repeated AI-labelled photos. Not rendered on Buy, Rent, or All listings.
 const rows: Seed[] = [
+/*
   {
     n: 1, slug: "the-limestone-house", title: { en: "The Limestone House" },
     summary: { en: "A family villa with a shaded verandah and a private garden for evenings outdoors." },
@@ -335,6 +369,7 @@ const rows: Seed[] = [
     images: [[48, "Glass-roofed atrium building"], [49, "Furnished lounge"], [43, "Loft library"]],
     amenities: ["sea-view", "gym", "concierge", "elevator", "balcony"], furnished: "furnished", availableFrom: "2026-11-20", added: "2026-10-28",
   },
+*/
 ];
 
 export const properties: Property[] = rows.map(build);

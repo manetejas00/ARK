@@ -54,16 +54,20 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
 
   return (
     <div className="grid gap-5">
+      {/* parked: free-text location search. The public filter is the four areas. */}
+      {/*
       <label className="label">{t.listings.location}
         <input key={`q${resetKey}`} className="field mt-1.5 font-normal normal-case tracking-normal" type="search" placeholder={t.listings.locationPlaceholder} defaultValue={query.q ?? ""} onChange={(e) => { const v = e.target.value; clearTimeout(qTimer.current); qTimer.current = setTimeout(() => onChange({ q: v.trim() || undefined }), 400); }} />
       </label>
-      <label className="label">{t.forms.neighborhoodLabel}
+      */}
+      <label className="label">Location
         <select className="field mt-1.5 font-normal normal-case tracking-normal" value={query.neighborhood ?? ""} onChange={(e) => onChange({ neighborhood: e.target.value || undefined })}>
           <option value="">{t.listings.anyLocation}</option>
           {areas.map((a) => <option key={a.slug} value={a.slug}>{tr(a.name, lang)}</option>)}
         </select>
       </label>
 
+      {/* parked: purpose, property type, and the extra currency switcher are off the public filter bar.
       {!hidePurpose && (
         <Group title={t.listings.purpose}>
           <div className="flex gap-2" role="group" aria-label={t.listings.purpose}>
@@ -75,7 +79,6 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
           </div>
         </Group>
       )}
-
       <Group title={t.listings.propertyType}>
         <div className="flex flex-wrap gap-2">
           {PROPERTY_TYPES.map((p: PropertyType) => (
@@ -83,59 +86,57 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
           ))}
         </div>
       </Group>
+      */}
 
-      <Group title={t.listings.price}>
+      <Group title="Budget">
         <div className="grid grid-cols-2 gap-3">
           <NumInput resetKey={resetKey} label={t.listings.minPrice} value={query.minPrice} onCommit={(n) => onChange({ minPrice: n })} placeholder="0" />
           <NumInput resetKey={resetKey} label={t.listings.maxPrice} value={query.maxPrice} onCommit={(n) => onChange({ maxPrice: n })} placeholder="∞" />
         </div>
       </Group>
 
-      <Group title={t.listings.bedrooms}>
+      <Group title="BHK">
         <div className="flex flex-wrap gap-2">
           <button type="button" className="chip" aria-pressed={query.beds === undefined} onClick={() => onChange({ beds: undefined })}>{t.common.any}</button>
           {step.map((n) => <button key={n} type="button" className="chip num" aria-pressed={query.beds === n} onClick={() => onChange({ beds: query.beds === n ? undefined : n })}>{fmt(t.listings.bedsPlus, { n: n })}</button>)}
         </div>
       </Group>
+      {/* parked: bathrooms, area, furnishing, completion, style, and amenities are off the public filter bar.
       <Group title={t.listings.bathrooms}>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="chip" aria-pressed={query.baths === undefined} onClick={() => onChange({ baths: undefined })}>{t.common.any}</button>
           {step.slice(0, 4).map((n) => <button key={n} type="button" className="chip num" aria-pressed={query.baths === n} onClick={() => onChange({ baths: query.baths === n ? undefined : n })}>{fmt(t.listings.bedsPlus, { n: n })}</button>)}
         </div>
       </Group>
-
       <Group title={t.listings.areaRange}>
         <div className="grid grid-cols-2 gap-3">
           <NumInput resetKey={resetKey} label={t.listings.minArea} value={query.minArea === undefined ? undefined : toSquareFeet(query.minArea)} onCommit={(n) => onChange({ minArea: n === undefined ? undefined : Math.max(0, n - 0.5) / SQ_FT_PER_SQ_M })} placeholder="0" />
           <NumInput resetKey={resetKey} label={t.listings.maxArea} value={query.maxArea === undefined ? undefined : toSquareFeet(query.maxArea)} onCommit={(n) => onChange({ maxArea: n === undefined ? undefined : (n + 0.499999) / SQ_FT_PER_SQ_M })} placeholder="∞" />
         </div>
       </Group>
-
       <Group title={t.listings.furnished}>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="chip" aria-pressed={!query.furnished} onClick={() => onChange({ furnished: undefined })}>{t.common.any}</button>
           {(["furnished", "semi", "unfurnished"] as Furnished[]).map((v) => <button key={v} type="button" className="chip" aria-pressed={query.furnished === v} onClick={() => onChange({ furnished: query.furnished === v ? undefined : v })}>{t.labels.furnished[v]}</button>)}
         </div>
       </Group>
-
       <Group title={t.listings.completion}>
         <div className="flex flex-wrap gap-2">
           <button type="button" className="chip" aria-pressed={!query.completion} onClick={() => onChange({ completion: undefined })}>{t.common.any}</button>
           {(["ready", "under-construction", "off-plan"] as Completion[]).map((v) => <button key={v} type="button" className="chip" aria-pressed={query.completion === v} onClick={() => onChange({ completion: query.completion === v ? undefined : v })}>{t.labels.completion[v]}</button>)}
         </div>
       </Group>
-
       <Group title={t.listings.style}>
         <div className="flex flex-wrap gap-2">
           {ARCH_STYLES.map((s: ArchStyle) => <button key={s} type="button" className="chip" aria-pressed={!!query.styles?.includes(s)} onClick={() => onChange({ styles: toggle(query.styles, s) })}>{t.labels.style[s]}</button>)}
         </div>
       </Group>
-
       <Group title={t.listings.amenities}>
         <div className="flex flex-wrap gap-2">
           {AMENITIES.map((a: Amenity) => <button key={a} type="button" className="chip" aria-pressed={!!query.amenities?.includes(a)} onClick={() => onChange({ amenities: toggle(query.amenities, a) })}>{t.labels.amenity[a]}</button>)}
         </div>
       </Group>
+      */}
     </div>
   );
 }

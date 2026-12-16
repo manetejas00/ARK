@@ -1,36 +1,154 @@
-export const featuredDevelopments = [
+export const CONFIRM = "Confirm with developer";
+
+export type Project = {
+  slug: string;
+  name: string;
+  developer: string;
+  /** Specific verified location, such as "Mira Road East". */
+  locality: string;
+  /** One of the four public areas. */
+  areaSlug: "bhayandar" | "mira-road" | "borivali" | "kandivali";
+  area: string;
+  startingPrice: string;
+  bhk: string;
+  carpetArea: string;
+  constructionStatus: string;
+  possession: string;
+  rera: string;
+  pricePerSqft: string;
+  amenities: string;
+  connectivity: string;
+  description: string;
+  sourceUrl: string;
+  /**
+   * Verified WGS84 only. Leave unset when coordinates are not confirmed.
+   * Do not invent a pin.
+   */
+  coordinates?: { lat: number; lng: number };
+  image: string;
+  imageAlt: string;
+};
+
+/**
+ * Image inventory — each project has its own file. Do not point two projects at the same path.
+ * aaradhya-parkwood -> /images/projects/aaradhya-parkwood/placeholder.svg
+ * oberoi-sky-city -> /images/projects/oberoi-sky-city/placeholder.svg
+ * salasar-kasturi-solitaire -> /images/projects/salasar-kasturi-solitaire/placeholder.svg
+ * godrej-reserve -> /images/projects/godrej-reserve/placeholder.svg
+ * Parked AI illustrations. Do not use these as project photographs:
+ * /images/ark/mumbai-malabar-villa.webp
+ * /images/ark/mumbai-worli-tower.webp
+ * /images/ark/mumbai-bandra-apartments.webp
+ * /images/ark/mumbai-seafront-living.webp
+ * /images/ark/mumbai-waterfront-hero.webp
+ * /images/ark/mumbai-borivali-gardens.webp
+ * /images/ark/mumbai-chembur-residences.webp
+ */
+export const featuredDevelopments: Project[] = [
   {
     slug: "aaradhya-parkwood",
     name: "Aaradhya Parkwood",
-    locality: "Mira Road East",
     developer: "MICL",
-    description: "A residential development by MICL in Mira Road East, Thane.",
+    locality: "Mira Road East",
+    areaSlug: "mira-road",
+    area: "Mira Road",
+    startingPrice: CONFIRM,
+    bhk: CONFIRM,
+    carpetArea: CONFIRM,
+    constructionStatus: CONFIRM,
+    possession: CONFIRM,
+    rera: CONFIRM,
+    pricePerSqft: CONFIRM,
+    amenities: CONFIRM,
+    connectivity: CONFIRM,
+    description: "Aaradhya Parkwood by MICL in Mira Road East.",
+    // parked: earlier description added "Thane", which is not in the verified fact list.
+    // description: "A residential development by MICL in Mira Road East, Thane.",
     sourceUrl: "https://www.micl.com/project/aaradhya-parkwood/",
+    image: "/images/projects/aaradhya-parkwood/placeholder.svg",
+    imageAlt: "Aaradhya Parkwood. Photograph not available.",
   },
   {
     slug: "oberoi-sky-city",
     name: "Sky City",
-    locality: "Borivali East",
     developer: "Oberoi Realty",
-    description: "Oberoi Realty’s residential development off the Western Express Highway in Borivali East.",
+    locality: "Borivali East",
+    areaSlug: "borivali",
+    area: "Borivali",
+    startingPrice: CONFIRM,
+    bhk: CONFIRM,
+    carpetArea: CONFIRM,
+    constructionStatus: CONFIRM,
+    possession: CONFIRM,
+    rera: CONFIRM,
+    pricePerSqft: CONFIRM,
+    amenities: CONFIRM,
+    connectivity: CONFIRM,
+    description: "Sky City by Oberoi Realty in Borivali East.",
+    // parked: earlier description named the Western Express Highway, which is not in the verified fact list.
+    // description: "Oberoi Realty’s residential development off the Western Express Highway in Borivali East.",
     sourceUrl: "https://stockdiscovery.s3.amazonaws.com/insight/india/6363/Annual%20Report/AR-25.pdf#page=35",
+    image: "/images/projects/oberoi-sky-city/placeholder.svg",
+    imageAlt: "Sky City. Photograph not available.",
   },
   {
     slug: "salasar-kasturi-solitaire",
     name: "Salasar Kasturi Solitaire",
-    locality: "Bhayandar West",
     developer: "Salasar Group",
-    description: "A residential development in Bhayandar West listed by Salasar Group with 1 and 2 BHK homes.",
+    locality: "Bhayandar West",
+    areaSlug: "bhayandar",
+    area: "Bhayandar",
+    startingPrice: CONFIRM,
+    bhk: "1 and 2 BHK",
+    carpetArea: CONFIRM,
+    constructionStatus: CONFIRM,
+    possession: CONFIRM,
+    rera: CONFIRM,
+    pricePerSqft: CONFIRM,
+    amenities: CONFIRM,
+    connectivity: CONFIRM,
+    description: "Salasar Kasturi Solitaire by Salasar Group in Bhayandar West. 1 and 2 BHK.",
     sourceUrl: "https://www.salasarbuilders.com/projects",
+    image: "/images/projects/salasar-kasturi-solitaire/placeholder.svg",
+    imageAlt: "Salasar Kasturi Solitaire. Photograph not available.",
   },
   {
     slug: "godrej-reserve",
     name: "Godrej Reserve",
-    locality: "Kandivali East",
     developer: "Godrej Properties",
-    description: "A residential development by Godrej Properties on Akurli Road in Kandivali East.",
+    locality: "Kandivali East",
+    areaSlug: "kandivali",
+    area: "Kandivali",
+    startingPrice: CONFIRM,
+    bhk: CONFIRM,
+    carpetArea: CONFIRM,
+    constructionStatus: CONFIRM,
+    possession: CONFIRM,
+    rera: CONFIRM,
+    pricePerSqft: CONFIRM,
+    amenities: CONFIRM,
+    connectivity: CONFIRM,
+    description: "Godrej Reserve by Godrej Properties in Kandivali East.",
+    // parked: earlier description named Akurli Road, which is not in the verified fact list.
+    // description: "A residential development by Godrej Properties on Akurli Road in Kandivali East.",
     sourceUrl: "https://www.godrejproperties.com/mumbai/residential/godrej-reserve",
+    image: "/images/projects/godrej-reserve/placeholder.svg",
+    imageAlt: "Godrej Reserve. Photograph not available.",
   },
 ];
 
-export type FeaturedDevelopment = (typeof featuredDevelopments)[number];
+export type FeaturedDevelopment = Project;
+
+export const PROJECT_COMPARE_ROWS: { key: keyof Project; label: string }[] = [
+  { key: "developer", label: "Developer" },
+  { key: "locality", label: "Location" },
+  { key: "startingPrice", label: "Starting price" },
+  { key: "pricePerSqft", label: "Price per square foot" },
+  { key: "bhk", label: "BHK configurations" },
+  { key: "carpetArea", label: "Carpet area" },
+  { key: "possession", label: "Possession date" },
+  { key: "constructionStatus", label: "Construction status" },
+  { key: "amenities", label: "Amenities" },
+  { key: "connectivity", label: "Connectivity" },
+  { key: "rera", label: "RERA registration" },
+];

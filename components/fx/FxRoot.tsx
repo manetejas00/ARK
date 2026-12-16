@@ -44,8 +44,12 @@ export function FxRoot() {
       document.querySelectorAll("h1.display, h2.display, .fx-reveal").forEach((el) => {
         if (seen.has(el) || el.closest("#hero,[data-fx-skip]")) return;
         seen.add(el);
-        el.classList.add("fx-head");
-        io.observe(el);
+        // Wait until React has hydrated this node. Adding the class earlier
+        // makes the server HTML disagree with the client render.
+        window.setTimeout(() => {
+          el.classList.add("fx-head");
+          io.observe(el);
+        }, 50);
       });
     };
     scan();

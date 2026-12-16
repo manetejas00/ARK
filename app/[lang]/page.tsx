@@ -47,7 +47,14 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
     featured.length ? Promise.resolve([]) : listDevelopments(),
     listArticles(),
   ]);
-  const data: HomeData = { properties: props.items, neighborhoods, agents, developments, articles };
+  const data: HomeData = {
+    properties: props.items,
+    neighborhoods,
+    // parked: agent bios named Juhu, Bandra West and other localities outside the four areas.
+    agents: agents.map((agent) => ({ ...agent, bio: { en: "" }, neighborhoods: [] })),
+    developments,
+    articles,
+  };
   // What the interactive (client) sections receive. Long-form fields they never render are stripped so the
   // homepage HTML stays small; server sections below keep the full `data`.
   const slim: HomeData = {
@@ -66,6 +73,15 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <JsonLd data={siteJsonLd(lang)} />
       <HomeDataProvider data={slim}>
       <Hero />
+      {featured.length ? (
+        <section id="projects" className="wrap section" aria-label={d.nav.developments}>
+          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="display h-lg">Properties</h2>
+            <Link href={href(lang, "/buy")} className="btn">{d.home2.shape.all}</Link>
+          </div>
+          <FeaturedDevelopmentCards items={featured} lang={lang} />
+        </section>
+      ) : null}
       <StatsBand data={data} lang={lang} developmentCount={featured.length || developments.length} />
       <FindCoordinates data={data} lang={lang} />
       <HomeAtlas data={data} lang={lang} />
@@ -77,15 +93,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <NewToAtlas data={data} lang={lang} />
       <AboveTheCity data={data} lang={lang} />
       <SlowerLiving data={data} lang={lang} />
-      {featured.length ? (
-        <section id="spaces-taking-shape" className="wrap section" aria-label={d.nav.developments}>
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="display h-lg">{d.nav.developments}</h2>
-            <Link href={href(lang, "/developments")} className="btn">{d.home2.shape.all}</Link>
-          </div>
-          <FeaturedDevelopmentCards items={featured} lang={lang} />
-        </section>
-      ) : <SpacesTakingShape data={data} lang={lang} />}
+      {/* parked: sample “spaces taking shape” block, replaced by the four verified projects above.
+      <SpacesTakingShape data={data} lang={lang} />
+      */}
       <FindNeighborhood data={data} lang={lang} />
       <NumbersBehind data={data} lang={lang} />
       <NextChapter data={data} lang={lang} />

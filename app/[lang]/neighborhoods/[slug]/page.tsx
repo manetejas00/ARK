@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -31,6 +32,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/neighborho
   return { title, description, openGraph: { title, description, images: [{ url: n.image.src, width: n.image.width, height: n.image.height, alt: tr(n.image.alt, lang) }] } };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="Neighbourhood" />;
+}
+
+/* parked: neighbourhood essays are off the public site
 export default async function NeighborhoodPage({ params }: PageProps<"/[lang]/neighborhoods/[slug]">) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
@@ -99,3 +107,5 @@ export default async function NeighborhoodPage({ params }: PageProps<"/[lang]/ne
     </>
   );
 }
+
+*/

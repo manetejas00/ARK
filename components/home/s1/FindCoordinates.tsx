@@ -18,6 +18,7 @@ import { ContourBg } from "./ContourBg";
 /** Price steps for the sample Indian sale and monthly rental catalogue. */
 const STEPS: Record<Purpose, number[]> = {
   sale: [5_000_000, 7_500_000, 10_000_000, 15_000_000, 20_000_000, 30_000_000, 50_000_000, 80_000_000],
+  sell: [5_000_000, 7_500_000, 10_000_000, 15_000_000, 20_000_000, 30_000_000, 50_000_000, 80_000_000],
   rent: [10_000, 15_000, 20_000, 30_000, 40_000, 60_000, 80_000, 120_000],
 };
 
@@ -75,12 +76,17 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
           <fieldset className="grid gap-2">
             <legend className="label">{t.listings.purpose}</legend>
             <div className="grid grid-cols-2 border border-ink" role="radiogroup">
-              {(["sale", "rent"] as const).map((p) => (
+              {(["sale", "sell"] as const).map((p) => (
                 <label key={p} className={`flex min-h-12 cursor-pointer items-center justify-center text-sm font-semibold tracking-wide transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--copper)] ${purpose === p ? "bg-ink text-paper" : "hover:bg-paper2"}`}>
                   <input type="radio" name="purpose" value={p} checked={purpose === p} onChange={() => switchPurpose(p)} className="sr-only" />
-                  {p === "sale" ? t.labels.purpose.saleShort : t.labels.purpose.rentShort}
+                  {p === "sale" ? t.labels.purpose.saleShort : t.labels.purpose.sellShort}
                 </label>
               ))}
+              {/* parked: rent sample listings.
+              {(["sale", "rent"] as const).map((p) => (
+                <label key={p}>...</label>
+              ))}
+              */}
             </div>
           </fieldset>
 

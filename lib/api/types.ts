@@ -1,6 +1,6 @@
 import type { L } from "@/lib/i18n/config";
 
-export type Purpose = "sale" | "rent";
+export type Purpose = "sale" | "rent" | "sell";
 export type PropertyType =
   | "villa"
   | "apartment"
@@ -114,6 +114,8 @@ export interface Property {
   virtualTourUrl?: string;
   /** Always true in the demo catalog. */
   isDemo: boolean;
+  /** Price, area, BHK and status are not verified. Show “Confirm with developer”. */
+  unconfirmed?: boolean;
 }
 
 export interface Neighborhood {

@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ValuationForm } from "@/components/forms/forms";
@@ -15,6 +16,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/valuation"
   return { title: m.title, description: m.description };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="Valuation" />;
+}
+
+/* parked: valuation is off the public site
 export default async function ValuationPage({ params }: PageProps<"/[lang]/valuation">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -45,3 +53,5 @@ export default async function ValuationPage({ params }: PageProps<"/[lang]/valua
     </>
   );
 }
+
+*/

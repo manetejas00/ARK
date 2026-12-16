@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,6 +18,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/about">): 
   return { title: m.title, description: m.description };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="About" />;
+}
+
+/* parked: a short trust line moved to the footer. This page stays parked
 export default async function AboutPage({ params }: PageProps<"/[lang]/about">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -95,3 +103,5 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
     </>
   );
 }
+
+*/

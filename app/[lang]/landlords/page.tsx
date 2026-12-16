@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Check } from "lucide-react";
@@ -13,6 +14,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/landlords"
   return { title: m.title, description: m.description };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="Landlords" />;
+}
+
+/* parked: landlord services are off the public site
 export default async function LandlordsPage({ params }: PageProps<"/[lang]/landlords">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -67,3 +75,5 @@ export default async function LandlordsPage({ params }: PageProps<"/[lang]/landl
     </>
   );
 }
+
+*/

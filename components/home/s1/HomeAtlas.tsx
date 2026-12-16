@@ -17,8 +17,9 @@ import { fmt } from "@/lib/i18n";
 import type { Property } from "@/lib/api/types";
 import type { HomeData } from "../types";
 import { coordLabel } from "./pick";
+import { publicAreas } from "@/data/projects/areas";
 
-type Filter = "all" | "sale" | "rent";
+type Filter = "all" | "sale" | "sell";
 
 export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
   const { t, lang, href } = useApp();
@@ -38,7 +39,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
   const areaObj = data.neighborhoods.find((n) => n.slug === area) ?? null;
   const list = useMemo(() => {
     const pool = area ? visible.filter((p) => p.neighborhood === area) : [...visible].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
-    return pool.slice(0, 5);
+    return pool;
   }, [visible, area]);
 
   const pickProperty = (id: string | null) => setSelectedId(id);
@@ -53,9 +54,9 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
           <div className="reveal"><SectionHead num="C / 03" eyebrow={h.eyebrow} title={<span id="atlas-title">{h.title}</span>} intro={h.intro} /></div>
           <div className="reveal flex flex-wrap items-center gap-3">
             <div className="flex gap-1.5" role="group" aria-label={t.listings.purpose}>
-              {(["all", "sale", "rent"] as const).map((k) => (
+              {(["all", "sale", "sell"] as const).map((k) => (
                 <button key={k} type="button" className="chip" aria-pressed={filter === k} onClick={() => { setFilter(k); setSelectedId(null); }}>
-                  {k === "all" ? t.common.all : k === "sale" ? t.labels.purpose.saleShort : t.labels.purpose.rentShort}
+                  {k === "all" ? t.common.all : k === "sale" ? t.labels.purpose.saleShort : t.labels.purpose.sellShort}
                 </button>
               ))}
             </div>
@@ -68,7 +69,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
             <MapView
               className="h-full w-full"
               markers={markers}
-              areas={data.neighborhoods}
+              areas={publicAreas}
               selectedId={selectedId}
               onSelect={pickProperty}
               activeArea={area}
@@ -80,11 +81,18 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
           <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5 lg:max-h-[720px] lg:overflow-y-auto lg:pe-1">
             {/* neighborhood quick-pick */}
             <div className="no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto px-1 pb-1" role="group" aria-label={h.areas}>
+              {publicAreas.map((n) => (
+                <button key={n.slug} type="button" className="chip shrink-0" aria-pressed={area === n.slug} onClick={() => pickArea(area === n.slug ? null : n.slug)}>
+                  {tr(n.name, lang)}
+                </button>
+              ))}
+              {/* parked: sample localities outside the four areas.
               {data.neighborhoods.map((n) => (
                 <button key={n.slug} type="button" className="chip shrink-0" aria-pressed={area === n.slug} onClick={() => pickArea(area === n.slug ? null : n.slug)}>
                   {tr(n.name, lang)}
                 </button>
               ))}
+              */}
             </div>
 
             <div aria-live="polite">
@@ -115,7 +123,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
             </div>
 
             <div className="grid grid-cols-[minmax(0,1fr)] gap-2">
-              <p className="annot">{area ? fmt(h.inArea, { area: tr(areaObj?.name, lang) }) : h.featuredList}</p>
+              <p className="annot">{area ? fmt(h.inArea, { area: tr(areaObj?.name ?? publicAreas.find((n) => n.slug === area)?.name, lang) }) : h.featuredList}</p>
               {list.length === 0 && <p className="text-sm text-soft">{h.noneHere}</p>}
               {list.map((p) => (
                 <PropertyCard key={p.id} p={p} variant="compact" selected={p.id === selectedId} onSelect={(id) => pickProperty(id)} onHover={undefined} />

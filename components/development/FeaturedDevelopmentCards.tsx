@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow";
+import { CompareButton } from "@/components/property/PropertyBits";
 import { href, type Locale } from "@/lib/i18n/config";
 import type { FeaturedDevelopment } from "@/lib/api/developments";
 
@@ -11,9 +12,12 @@ export function FeaturedDevelopmentCards({ items, lang }: { items: FeaturedDevel
           <p className="annot !text-copper">{project.locality}</p>
           <h2 className="display h-md">{project.name}</h2>
           <p className="text-soft">{project.developer}</p>
-          <Link href={href(lang, `/developments/${project.slug}`)} className="btn btn-sm mt-auto">
-            <span>View project<span className="sr-only">: {project.name}</span></span><Arrow />
-          </Link>
+          <div className="mt-auto flex flex-wrap items-center gap-2">
+            <Link href={href(lang, `/properties/${project.slug}`)} className="btn btn-sm">
+              <span>View project<span className="sr-only">: {project.name}</span></span><Arrow />
+            </Link>
+            <CompareButton id={`sale-${project.slug}`} label />
+          </div>
         </li>
       ))}
     </ul>

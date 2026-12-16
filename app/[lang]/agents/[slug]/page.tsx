@@ -1,3 +1,4 @@
+import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -29,6 +30,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/agents/[sl
   return { title: tr(a.name, lang), description: `${tr(a.role, lang)} — ${tr(a.bio, lang)}` };
 }
 
+export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  return <ParkedNotice title="Agent" />;
+}
+
+/* parked: sample agent profiles are off the public site
 export default async function AgentPage({ params }: PageProps<"/[lang]/agents/[slug]">) {
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
@@ -101,3 +109,5 @@ export default async function AgentPage({ params }: PageProps<"/[lang]/agents/[s
     </>
   );
 }
+
+*/

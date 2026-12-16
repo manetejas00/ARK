@@ -2,25 +2,25 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/SectionHead";
-import { listNeighborhoods } from "@/lib/api/locations";
+import { publicAreas } from "@/data/projects/areas";
 import { listProperties } from "@/lib/api/properties";
 import { serializeQuery } from "@/lib/search";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import type { Property, Purpose } from "@/lib/api/types";
 import { getDictionary } from "@/lib/i18n";
-import { isLocale, type Locale } from "@/lib/i18n/config";
+import { href, isLocale, type Locale } from "@/lib/i18n/config";
 import { ListingsExperience } from "./ListingsExperience";
 
-type Kind = "all" | "buy" | "rent";
-const PURPOSE: Record<Kind, Purpose | undefined> = { all: undefined, buy: "sale", rent: "rent" };
-const PATH: Record<Kind, string> = { all: "properties", buy: "buy", rent: "rent" };
+type Kind = "all" | "buy" | "rent" | "sell";
+const PURPOSE: Record<Kind, Purpose | undefined> = { all: undefined, buy: "sale", rent: "rent", sell: "sell" };
+const PATH: Record<Kind, string> = { all: "properties", buy: "buy", rent: "rent", sell: "sell" };
 
 export async function listingsMetadata(langParam: string, kind: Kind): Promise<Metadata> {
   if (!isLocale(langParam)) return {};
   const t = getDictionary(langParam);
-  const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : t.nav.listings;
+  const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.nav.listings;
   const path = PATH[kind];
-  return { title, description: t.listings.intro, alternates: { canonical: `/${langParam}/${path}` } };
+  return { title, description: t.listings.intro, alternates: { canonical: href(langParam, `/${path}`) } };
 }
 
 /** Server-rendered first page shown until the interactive listings hydrate (keeps LCP out of the JS critical path). */
@@ -39,12 +39,15 @@ export async function ListingsShell({ langParam, kind }: { langParam: string; ki
   if (!isLocale(langParam)) notFound();
   const lang: Locale = langParam;
   const t = getDictionary(lang);
-  const [areas, first] = await Promise.all([listNeighborhoods(), listProperties({ purpose: PURPOSE[kind], pageSize: 12 })]);
+  // parked: sample neighbourhood essays are not the public location filter.
+  // const areas = await listNeighborhoods();
+  const areas = publicAreas;
+  const first = await listProperties({ purpose: PURPOSE[kind], pageSize: 12 });
   const initialKey = serializeQuery({ purpose: PURPOSE[kind], page: 1, pageSize: 12 }).toString();
-  const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : t.listings.title;
+  const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.listings.title;
   return (
     <>
-      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={t.listings.intro} />
+      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro="Buy and sell properties in Bhayandar, Mira Road, Borivali and Kandivali. Sample homes are parked." />
       <Suspense fallback={<Fallback items={first.items} />}>
         <ListingsExperience areas={areas} lockPurpose={PURPOSE[kind]} initial={{ key: initialKey, data: first }} />
       </Suspense>

@@ -1,22 +1,14 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
-import { Check } from "lucide-react";
-import { InquiryForm } from "@/components/forms/forms";
-import { Contour } from "@/components/ui/Contour";
-import { Arrow } from "@/components/ui/Arrow";
-import { PageHeader } from "@/components/ui/SectionHead";
-import { Steps } from "@/components/pages/Steps";
-import { getDictionary } from "@/lib/i18n";
-import { href, isLocale } from "@/lib/i18n/config";
+import { ListingsShell, listingsMetadata } from "@/components/listings/ListingsShell";
 
-export async function generateMetadata({ params }: PageProps<"/[lang]/sell">): Promise<Metadata> {
-  const { lang } = await params;
-  if (!isLocale(lang)) return {};
-  const m = getDictionary(lang).pages.sell.meta;
-  return { title: m.title, description: m.description };
+export async function generateMetadata({ params }: PageProps<"/[lang]/sell">) {
+  return listingsMetadata((await params).lang, "sell");
 }
 
+export default async function Page({ params }: PageProps<"/[lang]/sell">) {
+  return <ListingsShell langParam={(await params).lang} kind="sell" />;
+}
+
+/* parked: sell page is off the public site
 export default async function SellPage({ params }: PageProps<"/[lang]/sell">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
@@ -60,3 +52,5 @@ export default async function SellPage({ params }: PageProps<"/[lang]/sell">) {
     </>
   );
 }
+
+*/

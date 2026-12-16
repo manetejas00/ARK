@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { Check, Circle } from "lucide-react";
 import { getDevelopment, getFeaturedDevelopment, listFeaturedDevelopments, listPublicDevelopmentSlugs } from "@/lib/api/developments";
 import { listProperties } from "@/lib/api/properties";
@@ -13,7 +13,7 @@ import { Chevron } from "@/components/ui/Arrow";
 import { MapView } from "@/components/atlas/MapView";
 import { InquiryForm } from "@/components/forms/forms";
 import { PropertyCard } from "@/components/property/PropertyCard";
-import { FeaturedDevelopmentDetail } from "@/components/development/FeaturedDevelopmentDetail";
+import { ProjectDetail } from "@/components/projects/ProjectDetail";
 import { ProgressBar, StatusBadge } from "@/components/development/DevelopmentBits";
 
 // Fully static route: unknown slugs wait for the static render, so notFound()
@@ -31,8 +31,9 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/developmen
   const featured = getFeaturedDevelopment(slug);
   if (featured) return {
     title: featured.name,
-    description: featured.description,
+    description: `${featured.name} by ${featured.developer} in ${featured.locality}.`,
     alternates: { canonical: hrefFor(lang, `/developments/${featured.slug}`) },
+    openGraph: { title: featured.name, description: `${featured.name} by ${featured.developer} in ${featured.locality}.`, url: hrefFor(lang, `/developments/${featured.slug}`) },
   };
   if (listFeaturedDevelopments().length) return { title: getDictionary(lang).property.notFoundDevTitle };
   const dev = await getDevelopment(slug);
@@ -44,7 +45,8 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/developmen
   return {
     title,
     description,
-    alternates: { canonical: `/${lang}/developments/${dev.slug}`, languages: Object.fromEntries(locales.map((l) => [l, `/${l}/developments/${dev.slug}`])) },
+    alternates: { canonical: hrefFor(lang, `/developments/${dev.slug}`) },
+    // parked: languages: Object.fromEntries(locales.map((l) => [l, `/${l}/developments/${dev.slug}`])),
     openGraph: { title, description, images: cover ? [{ url: cover.src, width: cover.width, height: cover.height, alt: tr(cover.alt, lang) }] : undefined },
   };
 }
@@ -53,7 +55,15 @@ export default async function DevelopmentPage({ params }: PageProps<"/[lang]/dev
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const featured = getFeaturedDevelopment(slug);
-  if (featured) return <FeaturedDevelopmentDetail project={featured} lang={lang} />;
+  if (featured) redirect(hrefFor(lang, `/properties/${featured.slug}`));
+  notFound();
+  /* parked: project detail page. The property details page is used instead.
+  if (featured) return <ProjectDetail project={featured} lang={lang} />;
+  */
+}
+
+/* parked: sample development detail with shared AI-labelled photos.
+
   if (listFeaturedDevelopments().length) notFound();
   const dev = await getDevelopment(slug);
   if (!dev) notFound();
@@ -197,4 +207,4 @@ export default async function DevelopmentPage({ params }: PageProps<"/[lang]/dev
       </section>
     </article>
   );
-}
+*/
