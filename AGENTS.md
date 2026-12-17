@@ -14,6 +14,8 @@ Read the project guidance and inspect the affected route, component, service, or
 
 Keep app changes within the requested scope. Preserve the App Router and `lib/api` boundaries, the demo and remote data paths, and locale behavior. Use the existing CI and Playwright checks for the affected flows. Review the diff and report which checks ran and what blocked any remaining checks.
 
+Project skills live in `.cursor/skills/`. Read the matching `SKILL.md` before frontend, UI, SEO, or Git work. Git, branch, and pull-request work follows `.cursor/skills/git-workflow/SKILL.md` and [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Do not push, merge, or deploy unless the user asks. Architecture and operating docs are listed in [DEVELOPMENT.md](DEVELOPMENT.md).
+
 <!-- BEGIN:nextjs-agent-upgrade -->
 
 ## Next.js upgrade reminders
