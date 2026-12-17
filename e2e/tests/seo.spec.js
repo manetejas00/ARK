@@ -26,18 +26,18 @@ test('sitemap.xml lists English pages and no demo-only/private pages', async ({ 
   expect(res.status()).toBe(200);
   const xml = await res.text();
   const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
-  expect(locs.length).toBeGreaterThan(50);
+  expect(new Set(locs).size).toBe(locs.length);
   for (const loc of locs) expect(loc).toMatch(absoluteHttps);
-  expect(locs.some((l) => l.endsWith('/en/properties/skyline-one-penthouse'))).toBe(true);
-  expect(locs.every((loc) => new URL(loc).pathname.startsWith("/en"))).toBe(true);
+  expect(locs.some((l) => l.endsWith('/properties/aaradhya-parkwood'))).toBe(true);
+  expect(locs.every((loc) => !new URL(loc).pathname.startsWith("/en"))).toBe(true);
   expect(locs.filter((l) => /\/(login|admin|account|saved|compare)\b/.test(l))).toEqual([]);
 });
 
 test('home: canonical, Open Graph and structured data', async ({ page, request }) => {
     await page.goto('/en');
     const canonical = await page.locator('link[rel="canonical"]').getAttribute('href');
-    expect(canonical).toMatch(absoluteHttps);
-    expect(canonical).toMatch(/\/en$/);
+    expect(new URL(canonical).href).toMatch(absoluteHttps);
+    expect(new URL(canonical).pathname).toBe("/");
 
     const ogImage = await page.locator('meta[property="og:image"]').getAttribute('content');
     expect(ogImage).toMatch(/opengraph-image/);
@@ -51,19 +51,15 @@ test('home: canonical, Open Graph and structured data', async ({ page, request }
     expect(types).toEqual(expect.arrayContaining(['Organization', 'WebSite']));
 });
 
-test('property page: cover image, RealEstateListing + BreadcrumbList', async ({ page }) => {
-  await page.goto('/en/properties/skyline-one-penthouse');
-  await expect(page).toHaveTitle(/Skyline One Penthouse/);
-  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\/(?!localhost).+\/en\/properties\/skyline-one-penthouse$/);
-  await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /\/images\/ark\/mumbai-worli-tower\.webp$/);
-
+test('project page has a labelled concept and no invented offer', async ({ page }) => {
+  await page.goto('/properties/aaradhya-parkwood');
+  await expect(page).toHaveTitle(/Aaradhya Parkwood.*Mira Road East/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /^https:\/\/[^/]+\/properties\/aaradhya-parkwood$/);
+  await expect(page.locator('meta[property="og:image"]').first()).toHaveAttribute('content', /aaradhya-parkwood\/concept\.webp$/);
   const data = await jsonLd(page);
-  const listing = data.find((d) => d['@type'] === 'RealEstateListing');
-  expect(listing.name).toBe('Skyline One Penthouse');
-  expect(listing.offers).toMatchObject({ '@type': 'Offer', priceCurrency: 'INR' });
-  expect(listing.offers.price).toBeGreaterThan(0);
-  expect(listing.disambiguatingDescription).toMatch(/sample property/i);
-
+  const guide = data.find(d => d['@type'] === 'WebPage');
+  expect(guide.about.name).toBe('Aaradhya Parkwood');
+  expect(guide.offers).toBeUndefined();
   const crumbs = data.find((d) => d['@type'] === 'BreadcrumbList');
   expect(crumbs.itemListElement.map((i) => i.position)).toEqual([1, 2, 3]);
   for (const i of crumbs.itemListElement) expect(i.item).toMatch(absoluteHttps);

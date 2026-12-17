@@ -65,3 +65,10 @@ export function useAsync<T>(key: string, fn: (signal: AbortSignal) => Promise<T>
     error: fresh ? state.error : undefined,
   };
 }
+
+const subscribeHydration = () => () => {};
+
+/** Defer browser-only saved selections until hydration completes. */
+export function useHydrated() {
+  return useSyncExternalStore(subscribeHydration, () => true, () => false);
+}

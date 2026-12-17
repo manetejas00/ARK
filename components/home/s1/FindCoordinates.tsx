@@ -104,19 +104,19 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
               <label htmlFor="fc-type" className="label">{t.listings.propertyType}</label>
               <select id="fc-type" name="type" className="field" value={type} onChange={(e) => setType(e.target.value)}>
                 <option value="">{t.common.any}</option>
-                {PROPERTY_TYPES.map((k) => <option key={k} value={k}>{t.labels.type[k]}</option>)}
+                {PROPERTY_TYPES.filter(k => data.properties.some(p => p.type === k)).map((k) => <option key={k} value={k}>{t.labels.type[k]}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="fc-min" className="label">{t.listings.minPrice}{purpose === "rent" ? ` ${t.common.perMonth}` : ""}</label>
-              <select id="fc-min" name="minPrice" className="field num" value={min} onChange={(e) => setMin(e.target.value)}>
+              <select disabled={data.properties.every(p => p.unconfirmed)} id="fc-min" name="minPrice" className="field num" value={min} onChange={(e) => setMin(e.target.value)}>
                 <option value="">{t.common.any}</option>
                 {steps.filter((s) => !max || s < Number(max)).map((s) => <option key={s} value={s}>{money(s)}</option>)}
               </select>
             </div>
             <div>
               <label htmlFor="fc-max" className="label">{t.listings.maxPrice}{purpose === "rent" ? ` ${t.common.perMonth}` : ""}</label>
-              <select id="fc-max" name="maxPrice" className="field num" value={max} onChange={(e) => setMax(e.target.value)}>
+              <select disabled={data.properties.every(p => p.unconfirmed)} id="fc-max" name="maxPrice" className="field num" value={max} onChange={(e) => setMax(e.target.value)}>
                 <option value="">{t.common.any}</option>
                 {steps.filter((s) => !min || s > Number(min)).map((s) => <option key={s} value={s}>{money(s)}</option>)}
               </select>

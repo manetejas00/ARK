@@ -1,3 +1,5 @@
+import { ProjectGuide } from "@/components/property/ProjectGuide";
+import { getFeaturedDevelopment } from "@/lib/api/developments";
 import { ParkedNotice } from "@/components/ui/ParkedNotice";
 import { apiConfig } from "@/lib/api/config";
 import type { Metadata } from "next";
@@ -42,7 +44,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/properties
   const p = await getProperty(slug);
   const t = getDictionary(lang);
   if (!p) return { title: t.property.notFoundTitle };
-  const title = tr(p.title, lang);
+  const title = p.unconfirmed ? `${p.purpose === "sell" ? "Sell at " : ""}${tr(p.title, lang)} · ${tr(p.location, lang)}` : tr(p.title, lang);
   const summary = tr(p.summary, lang) || t.property.metaFallback;
   const description = p.isDemo ? "Sample property. " + summary : summary;
   const cover = p.images[0];
@@ -75,6 +77,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
   const p = await getProperty(slug);
   if (!p) notFound();
 
+  const project = p.unconfirmed && p.developmentId ? getFeaturedDevelopment(p.developmentId) : undefined;
   const [agent, hood, similar, dev] = await Promise.all([
     p.agentId ? getAgent(p.agentId) : Promise.resolve(null),
     getNeighborhood(p.neighborhood),
@@ -97,6 +100,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
           ]),
         ]}
       />
+      {project ? <ProjectGuide project={project} selling={p.purpose === "sell"} /> : (
       <article className="pd-root">
         <PropertyHero />
         <SectionIndex items={sections} />
@@ -125,7 +129,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
             </div>
           </section>
         )}
-      </article>
+      </article>)}
       <MobileActionBar />
     </PropertyDetailProvider>
   );

@@ -77,7 +77,7 @@ export function CompareStudio() {
               <th scope="col" className="sticky start-0 z-10 bg-paper p-3 text-start"><span className="sr-only">{t.compare.title}</span></th>
               {items.map((p) => (
                 <th key={p.id} scope="col" className="border-s border-line p-3 text-start font-normal">
-                  <div className="relative aspect-[4/3] overflow-hidden bg-paper2"><AtlasImage src={p.images[0].src} alt={tr(p.images[0].alt, lang)} fill sizes="(min-width:768px) 30vw, 60vw" className="object-cover" /></div>
+                  <div className="relative aspect-[4/3] overflow-hidden bg-paper2"><AtlasImage src={p.images[0].src} alt={tr(p.images[0].alt, lang)} fill sizes="(min-width:768px) 30vw, 60vw" className="object-cover" />{p.unconfirmed && <span className="absolute bottom-1 end-1 bg-paper px-2 text-xs">AI concept</span>}</div>
                   <div className="mt-3 flex items-start justify-between gap-2">
                     <div><p className="annot">{p.ref}</p><Link href={href(`/properties/${p.slug}`)} className="display h-sm underline-offset-4 hover:underline">{tr(p.title, lang)}</Link></div>
                     <button type="button" className="icon-btn icon-btn-sm shrink-0" onClick={() => toggleCompare(p.id)} aria-label={`${t.compare.remove}: ${tr(p.title, lang)}`}><X size={15} /></button>
@@ -96,7 +96,7 @@ export function CompareStudio() {
                     <span className="label !mb-0">{r.label}</span>
                     {differs && <span className="annot mt-1 block !text-copper">{t.compare.differs}</span>}
                   </th>
-                  {items.map((p) => <td key={p.id} className="border-s border-line p-3 align-top">{r.cell(p)}</td>)}
+                  {items.map((p) => <td key={p.id} className="border-s border-line p-3 align-top">{p.unconfirmed && !["price", "type", "purpose", "location"].includes(r.key) ? "Unconfirmed" : r.cell(p)}</td>)}
                 </tr>
               );
             })}

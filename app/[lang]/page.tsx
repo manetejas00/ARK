@@ -1,3 +1,4 @@
+import { publicAreas } from "@/data/projects/areas";
 import Link from "next/link";
 import { FeaturedDevelopmentCards } from "@/components/development/FeaturedDevelopmentCards";
 import { HomeDataProvider } from "@/components/home/HomeDataContext";
@@ -29,7 +30,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   return {
     title: { absolute: m.title },
     description: m.description,
-    alternates: apiConfig.siteUrl ? { canonical: `/${lang}` } : undefined,
+    alternates: apiConfig.siteUrl ? { canonical: href(lang, "/") } : undefined,
     openGraph: { title: m.title, description: m.description, type: "website", siteName: "ARK", locale: "en_IN" },
     twitter: { card: "summary_large_image", title: m.title, description: m.description },
   };
@@ -59,6 +60,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   // homepage HTML stays small; server sections below keep the full `data`.
   const slim: HomeData = {
     ...data,
+    neighborhoods: featured.length ? publicAreas : neighborhoods,
     properties: data.properties.map((p) => ({
       ...p,
       description: { en: "" },
@@ -76,15 +78,16 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       {featured.length ? (
         <section id="projects" className="wrap section" aria-label={d.nav.developments}>
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="display h-lg">Properties</h2>
+            <h2 className="display h-lg">Residential projects</h2>
             <Link href={href(lang, "/buy")} className="btn">{d.home2.shape.all}</Link>
           </div>
           <FeaturedDevelopmentCards items={featured} lang={lang} />
         </section>
       ) : null}
-      <StatsBand data={data} lang={lang} developmentCount={featured.length || developments.length} />
+      {!featured.length && <StatsBand data={data} lang={lang} developmentCount={developments.length} />}
       <FindCoordinates data={data} lang={lang} />
       <HomeAtlas data={data} lang={lang} />
+      {!featured.length && <>
       <CoordinateMarquee data={data} lang={lang} />
       <PlacesWithPOV data={data} lang={lang} />
       <HomesByCharacter data={data} lang={lang} />
@@ -98,6 +101,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       */}
       <FindNeighborhood data={data} lang={lang} />
       <NumbersBehind data={data} lang={lang} />
+      </>}
       <NextChapter data={data} lang={lang} />
       </HomeDataProvider>
     </DictScope>

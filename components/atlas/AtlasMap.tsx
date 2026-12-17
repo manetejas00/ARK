@@ -78,7 +78,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
     cancelAnimationFrame(raf.current);
     const from = { cx: viewRef.current.cx, cy: viewRef.current.cy, s: viewRef.current.s || fit };
     const to = clamp({ cx: target.cx, cy: target.cy, s: fit * target.z });
-    if (reduce) { raf.current = requestAnimationFrame(() => setView(to)); return; }
+    if (reduce) { raf.current = requestAnimationFrame(() => setView(target.z === 1 ? { ...to, s: 0 } : to)); return; }
     const t0 = performance.now();
     const dur = 650;
     const step = (now: number) => {
@@ -86,6 +86,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
       // interpolate scale geometrically so zooming feels even
       setView({ cx: from.cx + (to.cx - from.cx) * k, cy: from.cy + (to.cy - from.cy) * k, s: from.s * Math.pow(to.s / from.s, k) });
       if (k < 1) raf.current = requestAnimationFrame(step);
+      else if (target.z === 1) setView({ ...to, s: 0 });
     };
     raf.current = requestAnimationFrame(step);
   }, [clamp, fit, reduce]);

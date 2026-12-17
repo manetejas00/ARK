@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/hooks";
 import { Heart, Menu, Moon, Scale, Search, Sun, X } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 
@@ -24,8 +25,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
 
 export function Header() {
   const { t, href, favorites, compare } = useApp();
-  const [stored, setStored] = useState(false);
-  useEffect(() => setStored(true), []);
+  const stored = useHydrated();
   const compared = stored ? compare.length : 0;
   const pathname = usePathname();
   const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/";

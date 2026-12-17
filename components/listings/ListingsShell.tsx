@@ -47,7 +47,7 @@ export async function ListingsShell({ langParam, kind }: { langParam: string; ki
   const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.listings.title;
   return (
     <>
-      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro="Buy and sell properties in Bhayandar, Mira Road, Borivali and Kandivali. Sample homes are parked." />
+      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={first.items.some(p => p.unconfirmed) ? "Browse by locality. Projects without confirmed unit details are excluded from budget, size and bedroom filters." : t.listings.intro} />
       <Suspense fallback={<Fallback items={first.items} />}>
         <ListingsExperience areas={areas} lockPurpose={PURPOSE[kind]} initial={{ key: initialKey, data: first }} />
       </Suspense>

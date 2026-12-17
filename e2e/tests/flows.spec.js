@@ -136,7 +136,7 @@ test.describe('Contact form', () => {
 
 test('unprefixed routes open the English site', async ({ page }) => {
   await page.goto('/contact');
-  await expect(page).toHaveURL(/\/en\/contact$/);
+  await expect(page).toHaveURL(/^[^/]+\/\/[^/]+\/contact$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN');
 });
 
@@ -181,17 +181,17 @@ test('project catalogue shows one sourced development in each requested area', a
     ['Salasar Kasturi Solitaire', 'Bhayandar West', 'salasar-kasturi-solitaire'],
     ['Godrej Reserve', 'Kandivali East', 'godrej-reserve'],
   ];
-  await page.goto('/en/developments', { waitUntil: 'domcontentloaded' });
+  await page.goto('/#projects', { waitUntil: 'domcontentloaded' });
   for (const [name, locality, slug] of projects) {
-    const card = page.getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
+    const card = page.locator('#projects').getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
     await expect(card.getByText(locality, { exact: true })).toBeVisible();
-    await expect(card.getByRole('link', { name: `View project: ${name}` })).toHaveAttribute('href', `/en/developments/${slug}`);
+    await expect(card.getByRole('link', { name: new RegExp(`View project *: ${name}`) })).toHaveAttribute('href', `/properties/${slug}`);
   }
   await expect(page.getByRole('heading', { name: 'Chembur Residences' })).toHaveCount(0);
-  await page.getByRole('link', { name: 'View project: Aaradhya Parkwood' }).click();
+  await page.getByRole('link', { name: /View project *: Aaradhya Parkwood/ }).click();
   await expect(page.getByRole('heading', { level: 1, name: 'Aaradhya Parkwood' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'View project source' })).toHaveAttribute('href', /^https:\/\/www\.micl\.com\//);
-  await expect(page.getByRole('link', { name: 'Open in Google Maps' })).toHaveAttribute('href', /maps\/search/);
+  await expect(page.getByRole('link', { name: /Review MICL/ })).toHaveAttribute('href', /^https:\/\/www\.micl\.com\//);
+  await expect(page.getByRole('link', { name: 'Search Google Maps' })).toHaveAttribute('href', /maps\/search/);
 });
 
 test('street map supports closer zoom and resets to fit', async ({ page }) => {

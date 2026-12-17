@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/hooks";
 import Link from "next/link";
 import { useApp } from "@/components/providers/AppProvider";
 import { PROJECT_COMPARE_ROWS, featuredDevelopments } from "@/data/projects/featured-developments";
 
 export function ProjectCompare() {
   const { href, projectCompare, toggleProject, clearProjects } = useApp();
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const ready = useHydrated();
   const selected = (ready ? projectCompare : [])
     .map((slug) => featuredDevelopments.find((project) => project.slug === slug))
     .filter((project) => project !== undefined);

@@ -31,10 +31,10 @@ export type Project = {
 
 /**
  * Image inventory — each project has its own file. Do not point two projects at the same path.
- * aaradhya-parkwood -> /images/projects/aaradhya-parkwood/placeholder.svg
- * oberoi-sky-city -> /images/projects/oberoi-sky-city/placeholder.svg
- * salasar-kasturi-solitaire -> /images/projects/salasar-kasturi-solitaire/placeholder.svg
- * godrej-reserve -> /images/projects/godrej-reserve/placeholder.svg
+ * aaradhya-parkwood -> /images/projects/aaradhya-parkwood/concept.webp
+ * oberoi-sky-city -> /images/projects/oberoi-sky-city/concept.webp
+ * salasar-kasturi-solitaire -> /images/projects/salasar-kasturi-solitaire/concept.webp
+ * godrej-reserve -> /images/projects/godrej-reserve/concept.webp
  * Parked AI illustrations. Do not use these as project photographs:
  * /images/ark/mumbai-malabar-villa.webp
  * /images/ark/mumbai-worli-tower.webp
@@ -65,8 +65,8 @@ export const featuredDevelopments: Project[] = [
     // parked: earlier description added "Thane", which is not in the verified fact list.
     // description: "A residential development by MICL in Mira Road East, Thane.",
     sourceUrl: "https://www.micl.com/project/aaradhya-parkwood/",
-    image: "/images/projects/aaradhya-parkwood/placeholder.svg",
-    imageAlt: "Aaradhya Parkwood. Photograph not available.",
+    image: "/images/projects/aaradhya-parkwood/concept.webp",
+    imageAlt: "AI concept — Cane chair and sage accents in a compact lounge",
   },
   {
     slug: "oberoi-sky-city",
@@ -87,9 +87,9 @@ export const featuredDevelopments: Project[] = [
     description: "Sky City by Oberoi Realty in Borivali East.",
     // parked: earlier description named the Western Express Highway, which is not in the verified fact list.
     // description: "Oberoi Realty’s residential development off the Western Express Highway in Borivali East.",
-    sourceUrl: "https://stockdiscovery.s3.amazonaws.com/insight/india/6363/Annual%20Report/AR-25.pdf#page=35",
-    image: "/images/projects/oberoi-sky-city/placeholder.svg",
-    imageAlt: "Sky City. Photograph not available.",
+    sourceUrl: "https://nsearchives.nseindia.com/corporate/OBEROIRLTY_06062025190419_Signed_Final_AnnualReport_Notice_intimation.pdf#page=35",
+    image: "/images/projects/oberoi-sky-city/concept.webp",
+    imageAlt: "AI concept — Sunlit high-rise living room with carved wood and patterned textiles",
   },
   {
     slug: "salasar-kasturi-solitaire",
@@ -109,8 +109,8 @@ export const featuredDevelopments: Project[] = [
     connectivity: CONFIRM,
     description: "Salasar Kasturi Solitaire by Salasar Group in Bhayandar West. 1 and 2 BHK.",
     sourceUrl: "https://www.salasarbuilders.com/projects",
-    image: "/images/projects/salasar-kasturi-solitaire/placeholder.svg",
-    imageAlt: "Salasar Kasturi Solitaire. Photograph not available.",
+    image: "/images/projects/salasar-kasturi-solitaire/concept.webp",
+    imageAlt: "AI concept — Dining nook with a round wooden table and terracotta floor",
   },
   {
     slug: "godrej-reserve",
@@ -132,8 +132,8 @@ export const featuredDevelopments: Project[] = [
     // parked: earlier description named Akurli Road, which is not in the verified fact list.
     // description: "A residential development by Godrej Properties on Akurli Road in Kandivali East.",
     sourceUrl: "https://www.godrejproperties.com/mumbai/residential/godrej-reserve",
-    image: "/images/projects/godrej-reserve/placeholder.svg",
-    imageAlt: "Godrej Reserve. Photograph not available.",
+    image: "/images/projects/godrej-reserve/concept.webp",
+    imageAlt: "AI concept — Family lounge with bookshelves and a woven rug",
   },
 ];
 

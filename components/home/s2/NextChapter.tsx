@@ -31,14 +31,15 @@ export function NextChapter({ data, lang }: { data?: HomeData; lang: Locale }) {
     developers: dev ? { src: dev.src, alt: tr(dev.alt, lang) } : pick(sale[2] ?? props[4]),
   };
 
-  const rows: ChapterRow[] = ROUTES.map(([k, path]) => ({
+  const guides = props.length > 0 && props.every(p => p.unconfirmed);
+  const rows: ChapterRow[] = ROUTES.filter(([key]) => !guides || key === "buy" || key === "sell").map(([k, path]) => ({
     key: k,
     to: href(lang, path),
     k: t.items[k].k,
     label: t.items[k].label,
     note: t.items[k].note,
     blurb: t.items[k].blurb,
-    image: photos[k],
+    image: guides ? null : photos[k],
   }));
 
   return (
@@ -48,15 +49,15 @@ export function NextChapter({ data, lang }: { data?: HomeData; lang: Locale }) {
         <header className="grid gap-4">
           <div className="annot flex items-baseline gap-4 !text-onforest/70"><span>{t.num}</span><span>{t.eyebrow}</span></div>
           <h2 id="next-h" className="display h-xl max-w-[14ch] text-balance">{t.title}</h2>
-          <p className="max-w-[48ch] text-onforest/80">{t.intro}</p>
+          <p className="max-w-[48ch] text-onforest/80">{guides ? "Browse a project as a buyer or prepare to sell your home." : t.intro}</p>
         </header>
 
         <ChapterNav rows={rows} tagline={t.tagline} />
 
         <div className="mt-12 flex flex-wrap items-center justify-between gap-x-8 gap-y-6 md:mt-16">
-          <p className="max-w-[36ch] text-onforest/80">{t.contact}</p>
+          <p className="max-w-[36ch] text-onforest/80">{guides ? "Enquiry forms are in preview." : t.contact}</p>
           <Link href={href(lang, "/contact")} data-magnetic className="btn btn-copper min-h-16 px-8 text-base">
-            {t.advisor}<Arrow />
+            {guides ? "Contact options" : t.advisor}<Arrow />
           </Link>
         </div>
       </div>

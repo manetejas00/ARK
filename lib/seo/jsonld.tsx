@@ -54,6 +54,11 @@ const ACCOMMODATION: Record<Property["type"], string> = {
 /** RealEstateListing for a property detail page, built only from the (sample) listing data. */
 export function listingJsonLd(p: Property, lang: Locale): Json {
   const url = abs(href(lang, `/properties/${p.slug}`));
+  if (p.unconfirmed) return {
+    "@context": "https://schema.org", "@type": "WebPage", url,
+    name: tr(p.title, lang), description: tr(p.summary, lang),
+    about: { "@type": "ApartmentComplex", name: tr(p.title, lang), address: tr(p.location, lang) },
+  };
   const isLand = p.type === "land";
   return {
     "@context": "https://schema.org",

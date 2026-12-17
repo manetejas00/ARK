@@ -32,7 +32,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
 
   const visible = useMemo(() => data.properties.filter((p) => filter === "all" || p.purpose === filter), [data.properties, filter]);
   const markers = useMemo<MapMarker[]>(
-    () => visible.map((p) => ({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo, label: f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
+    () => visible.map((p) => ({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo || !!p.unconfirmed, label: p.unconfirmed ? tr(p.title, lang) : f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
     [visible, f, lang],
   );
   const selected = visible.find((p) => p.id === selectedId) ?? null;
@@ -106,7 +106,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
                 >
                   {selected ? (
                     <Preview p={selected} label={h.viewProperty} coords={`${h.coords} ${coordLabel(selected)}`} />
-                  ) : areaObj ? (
+                  ) : areaObj?.image.src ? (
                     <AreaPreview
                       name={tr(areaObj.name, lang)}
                       tagline={tr(areaObj.tagline, lang)}
@@ -144,7 +144,7 @@ function Preview({ p, label, coords }: { p: Property; label: string; coords: str
       <div className="relative aspect-[16/11] overflow-hidden bg-paper2">
         <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes="(min-width:1024px) 38vw, 100vw" className="img-hover object-cover" />
         <span className="numeral absolute end-3 top-2 text-6xl text-white/90 [text-shadow:0_2px_24px_rgba(0,0,0,.45)]" aria-hidden>{p.ref}</span>
-        <span className="annot absolute bottom-2 start-2 bg-paper/90 px-1.5 py-0.5 !text-ink">{coords}</span>
+        <span className="annot absolute bottom-2 start-2 bg-paper/90 px-1.5 py-0.5 !text-ink">{p.unconfirmed ? "AI concept" : coords}</span>
       </div>
       <div className="grid gap-3 p-5">
         <p className="annot">{tr(p.location, lang)}</p>

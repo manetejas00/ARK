@@ -118,6 +118,7 @@ export function filterProperties(all: Property[], q: PropertyQuery): Property[] 
     if (q.purpose && p.purpose !== q.purpose) return false;
     if (q.neighborhood && p.neighborhood !== q.neighborhood) return false;
     if (q.types?.length && !q.types.includes(p.type)) return false;
+    if (p.unconfirmed && (q.completion || q.furnished || q.styles?.length || q.minPrice !== undefined || q.maxPrice !== undefined || q.minArea !== undefined || q.maxArea !== undefined || q.beds !== undefined || q.baths !== undefined)) return false;
     if (q.styles?.length && !q.styles.includes(p.style)) return false;
     if (q.minPrice !== undefined && p.price < q.minPrice) return false;
     if (q.maxPrice !== undefined && p.price > q.maxPrice) return false;

@@ -1,3 +1,4 @@
+import { AtlasImage } from "@/components/ui/AtlasImage";
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow";
 import { CompareButton } from "@/components/property/PropertyBits";
@@ -9,6 +10,10 @@ export function FeaturedDevelopmentCards({ items, lang }: { items: FeaturedDevel
     <ul className="grid gap-4 sm:grid-cols-2">
       {items.map((project) => (
         <li key={project.slug} className="flex flex-col items-start gap-3 border border-line bg-surface p-5 sm:p-7">
+          <figure className="relative mb-3 aspect-[16/10] w-full overflow-hidden">
+            <AtlasImage src={project.image} alt={project.imageAlt} fill sizes="(min-width: 640px) 45vw, 90vw" className="object-cover" />
+            <figcaption className="absolute bottom-3 end-3 bg-paper px-2 py-1 text-xs">AI interior concept</figcaption>
+          </figure>
           <p className="annot !text-copper">{project.locality}</p>
           <h2 className="display h-md">{project.name}</h2>
           <p className="text-soft">{project.developer}</p>

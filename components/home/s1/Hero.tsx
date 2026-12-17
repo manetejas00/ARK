@@ -25,7 +25,7 @@ function Headline({ pinned }: { pinned: boolean }) {
       <p className={pinned ? "annot !text-inherit" : "annot !text-copper"}>A / 01 — {t.home.hero.kicker}</p>
       <h1 className="grid gap-4">
         <span className={pinned ? "annot !text-inherit" : "annot !text-ink"}>{t.common.brand}</span>
-        <span className="display h-xl max-w-[15ch] text-balance">{t.common.tagline}</span>
+        <span className={pinned ? "display h-xl max-w-[15ch] text-balance" : "display max-w-[15ch] text-[clamp(2.5rem,6vw,6.8rem)] leading-[1.02] text-balance"}>{t.common.tagline}</span>
       </h1>
       <p className={pinned ? "max-w-[44ch] text-pretty" : "max-w-[44ch] text-pretty text-soft"}>{t.home.hero.sub}</p>
     </div>
@@ -36,7 +36,7 @@ function Pins({ pins, hidden = false }: { pins: Pin[]; hidden?: boolean }) {
   return (
     <>
       {pins.map((a, i) => (
-        <div key={i} className="hero-ann pointer-events-none absolute flex items-center gap-2" style={{ insetInlineStart: `${a.x}%`, top: `${a.y}%`, ...(hidden ? { opacity: 0, visibility: "hidden" as const } : null) }} aria-hidden>
+        <div key={i} className="hero-ann pointer-events-none absolute hidden sm:flex items-center gap-2" style={{ insetInlineStart: `${a.x}%`, top: `${a.y}%`, ...(hidden ? { opacity: 0, visibility: "hidden" as const } : null) }} aria-hidden>
           <span className="size-2 shrink-0 rounded-full bg-copper ring-4 ring-[color-mix(in_srgb,var(--copper)_30%,transparent)]" />
           <span className="annot whitespace-nowrap bg-paper/90 px-1.5 py-0.5 !text-ink">{a.text}</span>
         </div>
@@ -73,17 +73,19 @@ function HeroStatic({ pins }: { pins: Pin[] }) {
   return (
     <section id="hero" aria-label={t.common.brand} className="relative overflow-hidden">
       <div className="absolute inset-0 opacity-70" aria-hidden><HeroContours className="h-full w-full" /></div>
-      <div className="wrap relative pt-14 pb-10 md:pt-24">
+      <div className="wrap relative grid items-center gap-8 py-12 lg:grid-cols-2 lg:py-20">
+      <div className="min-w-0">
         <Headline pinned={false} />
         <Discovery className="mt-8" />
       </div>
-      <div className="wrap relative pb-14 md:pb-24">
-        <figure className="relative aspect-[4/5] overflow-hidden bg-paper2 sm:aspect-[16/10]">
-          <AtlasImage src={arkImages.hero.src} alt={tr(arkImages.hero.alt, lang)} fill priority sizes="(min-width:1440px) 1330px, 94vw" className="object-cover" />
+      <div className="relative min-w-0">
+        <figure className="relative aspect-[4/5] overflow-hidden bg-paper2 sm:aspect-[16/10] lg:aspect-[4/5]">
+          <AtlasImage src={arkImages.hero.src} alt={tr(arkImages.hero.alt, lang)} fill priority sizes="(min-width:1024px) 46vw, 94vw" className="object-cover" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" aria-hidden />
           <Pins pins={pins} />
           <figcaption className="annot absolute bottom-3 start-3 bg-paper/90 px-1.5 py-0.5 !text-ink">{t.home.hero.photoCaption}</figcaption>
         </figure>
+      </div>
       </div>
     </section>
   );
@@ -231,7 +233,7 @@ function HeroPinned({ pins }: { pins: Pin[] }) {
 export function Hero() {
   const { t } = useApp();
   const pins = [
-    { x: 59, y: 34, text: t.home.hero.balconies },
+    { x: 46, y: 34, text: t.home.hero.balconies },
     { x: 42, y: 62, text: t.home.hero.courtyard },
   ];
   const pinned = usePinned();

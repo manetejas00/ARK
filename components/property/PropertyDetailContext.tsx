@@ -63,6 +63,7 @@ export function PropertyDetailProvider({ property, agent, children }: { property
       )}
       <Modal open={dialog !== null} onClose={closeDialog} title={title}>
         <div className="p-5 md:p-6">
+          {property.unconfirmed && <p className="mb-4 border-s-2 border-copper ps-3">Preview only. This form does not send a message or book a visit.</p>}
           {dialog === "viewing" && <ViewingForm propertyId={property.id} />}
           {dialog === "contact" && <InquiryForm kind="agent" propertyId={property.id} agentId={agent?.id ?? property.agentId} />}
           {dialog === "info" && <InquiryForm kind="details" propertyId={property.id} agentId={agent?.id ?? property.agentId} />}

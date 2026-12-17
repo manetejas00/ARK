@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useHydrated } from "@/lib/hooks";
 import Link from "next/link";
 import { Scale, X } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
@@ -10,8 +10,7 @@ import { Arrow } from "@/components/ui/Arrow";
 /** Floating comparison tray (appears once at least one property is selected). */
 export function CompareTray() {
   const { compare, clearCompare, t, href } = useApp();
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const ready = useHydrated();
   if (!ready || !compare.length) return null;
   return (
     <div className="safe-b fixed inset-x-0 bottom-3 z-[60] flex justify-center px-3" role="region" aria-label={t.compare.title}>

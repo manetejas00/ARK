@@ -56,11 +56,12 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
       ) : (
         <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={imgSizes} priority={priority} className="img-hover object-cover" />
       )}
+      {p.unconfirmed && cover.caption && <span className="absolute bottom-2 end-2 z-10 bg-paper/95 px-2 py-1 text-xs text-ink">{tr(cover.caption, lang)}</span>}
       {/* architectural annotation — decorative, revealed on hover/focus */}
-      <div className="pointer-events-none absolute inset-0 flex items-start justify-between p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden>
+      {!p.unconfirmed && <div className="pointer-events-none absolute inset-0 flex items-start justify-between p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden>
         <span className="annot bg-paper/85 px-1.5 py-0.5 !text-ink">{`${(p.geo.x / 10).toFixed(1)}, ${(p.geo.y / 10).toFixed(1)}`}</span>
         <span className="annot bg-paper/85 px-1.5 py-0.5 !text-ink">{p.images.length} img</span>
-      </div>
+      </div>}
       {selected && (
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3 pt-10 text-sm text-white" aria-hidden>
           {tr(p.summary, lang)}
