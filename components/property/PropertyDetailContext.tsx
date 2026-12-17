@@ -45,7 +45,7 @@ export function PropertyDetailProvider({ property, agent, children }: { property
   const openDialog = useCallback((d: Exclude<Dialog, null>) => { remember(); setDialog(d); }, []);
   const goPlan = useCallback(() => {
     setTab("plan");
-    const el = document.getElementById("gallery");
+    const el = document.getElementById("gallery") ?? document.getElementById("plans");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     el?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
   }, []);

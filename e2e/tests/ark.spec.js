@@ -12,7 +12,8 @@ for (const project of projects) {
       page.on('pageerror', e => errors.push(e.message));
       expect((await page.goto(path)).status()).toBe(200);
       const article = page.locator('article').first();
-      await expect(article.getByText('Price on request')).toBeVisible();
+      await expect(article.getByText('Sample asking price')).toBeVisible();
+      await expect(article.getByRole('heading', { name: 'Sample unit' })).toBeVisible();
       await expect(article).not.toContainText(/₹0\b|NaN|Infinity/);
       await expect(article.locator('img').first()).toHaveJSProperty('complete', true);
       expect(await article.locator('img').first().evaluate(img => img.naturalWidth)).toBeGreaterThan(0);

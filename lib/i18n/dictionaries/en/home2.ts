@@ -112,8 +112,8 @@ export const home2 = {
   stories: {
     num: "X / 09",
     eyebrow: "Stories of place",
-    title: "Reading the city, one street at a time",
-    intro: "Essays and field notes on architecture, neighbourhoods and living well.",
+    title: "Field notes from Mumbai's northern suburbs",
+    intro: "Sample essays on Mira Road, Bhayandar, Borivali and Kandivali.",
     minutes: "{n} min read",
     read: "Read the story",
     cta: "Open the journal",

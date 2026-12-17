@@ -46,10 +46,10 @@ export const pages = {
   },
 
   journal: {
-    meta: { title: "Journal", description: "Essays on architecture, design, moving and finance basics. Sample editorial content from ARK." },
+    meta: { title: "Journal", description: "Sample essays on buying and living in Mira Road, Bhayandar, Borivali and Kandivali. Not advice." },
     eyebrow: "The Journal",
-    title: "Notes on houses, streets and the people who choose them.",
-    intro: "Sample essays written for this demo. They are editorial placeholders, not advice.",
+    title: "Notes on Mira Road, Bhayandar, Borivali and Kandivali.",
+    intro: "Sample essays about the four Mumbai suburbs ARK covers. They are not advice, and a sample price on a project page is not a flat's price.",
     featured: "Featured",
     latest: "Latest",
     all: "All",

@@ -1,0 +1,717 @@
+{
+  "properties": [
+    {
+      "slug": "aaradhya-parkwood",
+      "name": "Aaradhya Parkwood",
+      "developer": "MICL",
+      "locality": "Mira Road East",
+      "areaSlug": "mira-road",
+      "area": "Mira Road",
+      "description": "Aaradhya Parkwood by MICL in Mira Road East. Sample 1 and 2 BHK apartments.",
+      "sourceUrl": "https://www.micl.com/project/aaradhya-parkwood/",
+      "image": "/images/projects/aaradhya-parkwood/concept.webp",
+      "imageAlt": "AI concept — Cane chair and sage accents in a compact lounge",
+      "unit": {
+        "bhkLabel": "1 and 2 BHK",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 1,
+        "carpetSqFt": 685,
+        "builtUpSqFt": 820,
+        "wing": "Sample Wing A",
+        "maintenance": "Sample ₹4,500 per month",
+        "price": 12193000,
+        "priceLabel": "Sample ₹1.22 crore",
+        "rateLabel": "Sample ₹17,800 per sq ft",
+        "floor": 8,
+        "totalFloors": 22,
+        "facing": "East",
+        "parking": "1 covered car park",
+        "furnished": "unfurnished",
+        "furnishingLabel": "Unfurnished",
+        "completion": "under-construction",
+        "completionDate": "2027-12-01",
+        "availability": "available",
+        "possession": "Sample December 2027",
+        "status": "Sample under construction",
+        "amenities": [
+          "pool",
+          "gym",
+          "garden",
+          "parking",
+          "security",
+          "elevator",
+          "balcony"
+        ],
+        "amenityText": "Pool, gym, garden, covered parking, security and lifts. Sample list.",
+        "connectivity": "Sample walk to Mira Road station and the Western Express Highway. Confirm the route from the wing.",
+        "ownership": "Sample freehold apartment",
+        "description": "Sample 2 BHK of 685 sq ft carpet on the 8th floor of a 22-storey wing, facing east, with one balcony and one covered car park. The project also lists 1 BHK homes. These figures are invented for the preview."
+      },
+      "floorPlan": {
+        "demo": true,
+        "floors": [
+          {
+            "id": "floor",
+            "label": {
+              "en": "Sample floor 8"
+            },
+            "viewBox": [
+              30,
+              27.4
+            ],
+            "rooms": [
+              {
+                "id": "f-kitchen",
+                "name": {
+                  "en": "Kitchen"
+                },
+                "x": 0,
+                "y": 0,
+                "w": 6.73,
+                "h": 10.4,
+                "areaM2": 6.5032128000058735
+              },
+              {
+                "id": "f-living",
+                "name": {
+                  "en": "Living and dining"
+                },
+                "x": 6.73,
+                "y": 0,
+                "w": 18.27,
+                "h": 10.4,
+                "areaM2": 17.651577600015944
+              },
+              {
+                "id": "f-primary",
+                "name": {
+                  "en": "Primary bedroom"
+                },
+                "x": 0,
+                "y": 10.4,
+                "w": 18.45,
+                "h": 8.4,
+                "areaM2": 14.399971200013006
+              },
+              {
+                "id": "f-bath1",
+                "name": {
+                  "en": "Bathroom 1"
+                },
+                "x": 18.45,
+                "y": 10.4,
+                "w": 6.55,
+                "h": 8.4,
+                "areaM2": 5.1096672000046155
+              },
+              {
+                "id": "f-bed2",
+                "name": {
+                  "en": "Bedroom 2"
+                },
+                "x": 0,
+                "y": 18.8,
+                "w": 13.95,
+                "h": 8.6,
+                "areaM2": 11.14836480001007
+              },
+              {
+                "id": "f-bath2",
+                "name": {
+                  "en": "Bathroom 2"
+                },
+                "x": 13.95,
+                "y": 18.8,
+                "w": 5.58,
+                "h": 8.6,
+                "areaM2": 4.4593459200040275
+              },
+              {
+                "id": "f-entry",
+                "name": {
+                  "en": "Entry"
+                },
+                "x": 19.53,
+                "y": 18.8,
+                "w": 5.47,
+                "h": 8.6,
+                "areaM2": 4.366442880003944
+              },
+              {
+                "id": "f-balcony-living",
+                "name": {
+                  "en": "East balcony"
+                },
+                "x": 25,
+                "y": 0,
+                "w": 5,
+                "h": 10.4,
+                "areaM2": 4.830958080004364
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "oberoi-sky-city",
+      "name": "Sky City",
+      "developer": "Oberoi Realty",
+      "locality": "Borivali East",
+      "areaSlug": "borivali",
+      "area": "Borivali",
+      "description": "Sky City by Oberoi Realty in Borivali East. Sample 3 BHK apartment.",
+      "sourceUrl": "https://nsearchives.nseindia.com/corporate/OBEROIRLTY_06062025190419_Signed_Final_AnnualReport_Notice_intimation.pdf#page=35",
+      "image": "/images/projects/oberoi-sky-city/concept.webp",
+      "imageAlt": "AI concept — Sunlit high-rise living room with carved wood and patterned textiles",
+      "unit": {
+        "bhkLabel": "3 BHK",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "carpetSqFt": 1140,
+        "builtUpSqFt": 1420,
+        "wing": "Sample Tower 3",
+        "maintenance": "Sample ₹12,000 per month",
+        "price": 40128000,
+        "priceLabel": "Sample ₹4.01 crore",
+        "rateLabel": "Sample ₹35,200 per sq ft",
+        "floor": 22,
+        "totalFloors": 48,
+        "facing": "West",
+        "parking": "2 covered car parks",
+        "furnished": "semi",
+        "furnishingLabel": "Semi-furnished",
+        "completion": "ready",
+        "availability": "available",
+        "possession": "Sample ready to move",
+        "status": "Sample ready",
+        "amenities": [
+          "pool",
+          "gym",
+          "garden",
+          "parking",
+          "security",
+          "elevator",
+          "concierge",
+          "balcony"
+        ],
+        "amenityText": "Pool, gym, garden, concierge, two covered parks and lifts. Sample list.",
+        "connectivity": "Sample access to Sky City Mall, Magathane and the Western Express Highway. Confirm the tower entrance.",
+        "ownership": "Sample freehold apartment",
+        "description": "Sample 3 BHK of 1,140 sq ft carpet on the 22nd floor, facing west, with two balconies and two covered car parks. These figures are invented for the preview."
+      },
+      "floorPlan": {
+        "demo": true,
+        "floors": [
+          {
+            "id": "floor",
+            "label": {
+              "en": "Sample floor 22"
+            },
+            "viewBox": [
+              41.89,
+              31.66
+            ],
+            "rooms": [
+              {
+                "id": "f-living",
+                "name": {
+                  "en": "Living room"
+                },
+                "x": 5.89,
+                "y": 0,
+                "w": 18.82,
+                "h": 12.22,
+                "areaM2": 21.3676992000193
+              },
+              {
+                "id": "f-dining",
+                "name": {
+                  "en": "Dining"
+                },
+                "x": 24.71,
+                "y": 0,
+                "w": 9.82,
+                "h": 12.22,
+                "areaM2": 11.14836480001007
+              },
+              {
+                "id": "f-kitchen",
+                "name": {
+                  "en": "Kitchen"
+                },
+                "x": 34.53,
+                "y": 0,
+                "w": 7.36,
+                "h": 12.22,
+                "areaM2": 8.361273600007552
+              },
+              {
+                "id": "f-primary",
+                "name": {
+                  "en": "Primary bedroom"
+                },
+                "x": 5.89,
+                "y": 12.22,
+                "w": 17.5,
+                "h": 10,
+                "areaM2": 16.258032000014683
+              },
+              {
+                "id": "f-bath1",
+                "name": {
+                  "en": "Bathroom 1"
+                },
+                "x": 23.39,
+                "y": 12.22,
+                "w": 5.5,
+                "h": 10,
+                "areaM2": 5.1096672000046155
+              },
+              {
+                "id": "f-bed2",
+                "name": {
+                  "en": "Bedroom 2"
+                },
+                "x": 28.89,
+                "y": 12.22,
+                "w": 13,
+                "h": 10,
+                "areaM2": 12.077395200010908
+              },
+              {
+                "id": "f-bed3",
+                "name": {
+                  "en": "Bedroom 3"
+                },
+                "x": 5.89,
+                "y": 22.22,
+                "w": 13.24,
+                "h": 9.44,
+                "areaM2": 11.61288000001049
+              },
+              {
+                "id": "f-bath2",
+                "name": {
+                  "en": "Bathroom 2"
+                },
+                "x": 19.13,
+                "y": 22.22,
+                "w": 5.29,
+                "h": 9.44,
+                "areaM2": 4.645152000004195
+              },
+              {
+                "id": "f-bath3",
+                "name": {
+                  "en": "Bathroom 3"
+                },
+                "x": 24.42,
+                "y": 22.22,
+                "w": 4.76,
+                "h": 9.44,
+                "areaM2": 4.180636800003776
+              },
+              {
+                "id": "f-entry",
+                "name": {
+                  "en": "Entry"
+                },
+                "x": 29.19,
+                "y": 22.22,
+                "w": 5.82,
+                "h": 9.44,
+                "areaM2": 5.1096672000046155
+              },
+              {
+                "id": "f-passage",
+                "name": {
+                  "en": "Passage"
+                },
+                "x": 35.01,
+                "y": 22.22,
+                "w": 6.88,
+                "h": 9.44,
+                "areaM2": 6.038697600005454
+              },
+              {
+                "id": "f-balcony-living",
+                "name": {
+                  "en": "West balcony"
+                },
+                "x": 0,
+                "y": 0,
+                "w": 5.89,
+                "h": 12.22,
+                "areaM2": 6.689018880006042
+              },
+              {
+                "id": "f-balcony-primary",
+                "name": {
+                  "en": "West bedroom balcony"
+                },
+                "x": 0.39,
+                "y": 12.22,
+                "w": 5.5,
+                "h": 10,
+                "areaM2": 5.1096672000046155
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "salasar-kasturi-solitaire",
+      "name": "Salasar Kasturi Solitaire",
+      "developer": "Salasar Group",
+      "locality": "Bhayandar West",
+      "areaSlug": "bhayandar",
+      "area": "Bhayandar",
+      "description": "Salasar Kasturi Solitaire by Salasar Group in Bhayandar West. Sample 1 and 2 BHK apartments.",
+      "sourceUrl": "https://www.salasarbuilders.com/projects",
+      "image": "/images/projects/salasar-kasturi-solitaire/concept.webp",
+      "imageAlt": "AI concept — Dining nook with a round wooden table and terracotta floor",
+      "unit": {
+        "bhkLabel": "1 and 2 BHK",
+        "bedrooms": 2,
+        "bathrooms": 2,
+        "balconies": 1,
+        "carpetSqFt": 620,
+        "builtUpSqFt": 760,
+        "wing": "Sample Wing B",
+        "maintenance": "Sample ₹3,800 per month",
+        "price": 10230000,
+        "priceLabel": "Sample ₹1.02 crore",
+        "rateLabel": "Sample ₹16,500 per sq ft",
+        "floor": 5,
+        "totalFloors": 18,
+        "facing": "North",
+        "parking": "1 covered car park",
+        "furnished": "unfurnished",
+        "furnishingLabel": "Unfurnished",
+        "completion": "under-construction",
+        "completionDate": "2028-06-01",
+        "availability": "coming-soon",
+        "possession": "Sample June 2028",
+        "status": "Sample under construction",
+        "amenities": [
+          "gym",
+          "parking",
+          "security",
+          "elevator",
+          "balcony"
+        ],
+        "amenityText": "Gym, covered parking, security and lifts. Sample list.",
+        "connectivity": "Sample approach from Maxus Mall. Confirm the site entrance and locality before visiting.",
+        "ownership": "Sample freehold apartment",
+        "description": "Sample 2 BHK of 620 sq ft carpet on the 5th floor of an 18-storey wing, facing north, with one balcony and one covered car park. The project table also lists 1 BHK homes. These figures are invented for the preview."
+      },
+      "floorPlan": {
+        "demo": true,
+        "floors": [
+          {
+            "id": "floor",
+            "label": {
+              "en": "Sample floor 5"
+            },
+            "viewBox": [
+              26,
+              28.96
+            ],
+            "rooms": [
+              {
+                "id": "f-living",
+                "name": {
+                  "en": "Living and dining"
+                },
+                "x": 0,
+                "y": 5.12,
+                "w": 18.57,
+                "h": 8.08,
+                "areaM2": 13.935456000012588
+              },
+              {
+                "id": "f-kitchen",
+                "name": {
+                  "en": "Kitchen"
+                },
+                "x": 18.57,
+                "y": 5.12,
+                "w": 7.43,
+                "h": 8.08,
+                "areaM2": 5.574182400005035
+              },
+              {
+                "id": "f-primary",
+                "name": {
+                  "en": "Primary bedroom"
+                },
+                "x": 0,
+                "y": 13.19,
+                "w": 19.81,
+                "h": 8.08,
+                "areaM2": 14.864486400013426
+              },
+              {
+                "id": "f-bath1",
+                "name": {
+                  "en": "Bathroom 1"
+                },
+                "x": 19.81,
+                "y": 13.19,
+                "w": 6.19,
+                "h": 8.08,
+                "areaM2": 4.645152000004195
+              },
+              {
+                "id": "f-bed2",
+                "name": {
+                  "en": "Bedroom 2"
+                },
+                "x": 0,
+                "y": 21.27,
+                "w": 14.3,
+                "h": 7.69,
+                "areaM2": 10.219334400009231
+              },
+              {
+                "id": "f-bath2",
+                "name": {
+                  "en": "Bathroom 2"
+                },
+                "x": 14.3,
+                "y": 21.27,
+                "w": 5.46,
+                "h": 7.69,
+                "areaM2": 3.9019276800035243
+              },
+              {
+                "id": "f-entry",
+                "name": {
+                  "en": "Entry"
+                },
+                "x": 19.76,
+                "y": 21.27,
+                "w": 6.24,
+                "h": 7.69,
+                "areaM2": 4.4593459200040275
+              },
+              {
+                "id": "f-balcony-living",
+                "name": {
+                  "en": "North balcony"
+                },
+                "x": 0,
+                "y": 0,
+                "w": 18.57,
+                "h": 5.12,
+                "areaM2": 8.825788800007972
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "slug": "godrej-reserve",
+      "name": "Godrej Reserve",
+      "developer": "Godrej Properties",
+      "locality": "Kandivali East",
+      "areaSlug": "kandivali",
+      "area": "Kandivali",
+      "description": "Godrej Reserve by Godrej Properties in Kandivali East. Sample 3 BHK apartment.",
+      "sourceUrl": "https://www.godrejproperties.com/mumbai/residential/godrej-reserve",
+      "image": "/images/projects/godrej-reserve/concept.webp",
+      "imageAlt": "AI concept — Family lounge with bookshelves and a woven rug",
+      "unit": {
+        "bhkLabel": "3 BHK",
+        "bedrooms": 3,
+        "bathrooms": 3,
+        "balconies": 2,
+        "carpetSqFt": 1280,
+        "builtUpSqFt": 1560,
+        "wing": "Sample Wing C",
+        "maintenance": "Sample ₹9,500 per month",
+        "price": 40640000,
+        "priceLabel": "Sample ₹4.06 crore",
+        "rateLabel": "Sample ₹31,750 per sq ft",
+        "floor": 12,
+        "totalFloors": 36,
+        "facing": "South",
+        "parking": "2 covered car parks",
+        "furnished": "unfurnished",
+        "furnishingLabel": "Unfurnished",
+        "completion": "under-construction",
+        "completionDate": "2028-06-01",
+        "availability": "available",
+        "possession": "Sample June 2028",
+        "status": "Sample under construction",
+        "amenities": [
+          "pool",
+          "garden",
+          "gym",
+          "parking",
+          "security",
+          "elevator",
+          "balcony"
+        ],
+        "amenityText": "Landscaped open space, pools, gym, covered parking, security and lifts. Sample list.",
+        "connectivity": "Sample access to Metro Line 7 at Akurli and the Western Express Highway. Confirm the walk from the wing.",
+        "ownership": "Sample freehold apartment",
+        "description": "Sample 3 BHK of 1,280 sq ft carpet on the 12th floor, facing south, with two balconies and two covered car parks. These figures are invented for the preview."
+      },
+      "floorPlan": {
+        "demo": true,
+        "floors": [
+          {
+            "id": "floor",
+            "label": {
+              "en": "Sample floor 12"
+            },
+            "viewBox": [
+              40,
+              37.27
+            ],
+            "rooms": [
+              {
+                "id": "f-bed2",
+                "name": {
+                  "en": "Bedroom 2"
+                },
+                "x": 0,
+                "y": 0,
+                "w": 15.85,
+                "h": 9.15,
+                "areaM2": 13.470940800012167
+              },
+              {
+                "id": "f-bath2",
+                "name": {
+                  "en": "Bathroom 2"
+                },
+                "x": 15.85,
+                "y": 0,
+                "w": 5.25,
+                "h": 9.15,
+                "areaM2": 4.4593459200040275
+              },
+              {
+                "id": "f-bed3",
+                "name": {
+                  "en": "Bedroom 3"
+                },
+                "x": 21.09,
+                "y": 0,
+                "w": 13.99,
+                "h": 9.15,
+                "areaM2": 11.89158912001074
+              },
+              {
+                "id": "f-bath3",
+                "name": {
+                  "en": "Bathroom 3"
+                },
+                "x": 35.08,
+                "y": 0,
+                "w": 4.92,
+                "h": 9.15,
+                "areaM2": 4.180636800003776
+              },
+              {
+                "id": "f-kitchen",
+                "name": {
+                  "en": "Kitchen"
+                },
+                "x": 0,
+                "y": 9.15,
+                "w": 11.05,
+                "h": 9.05,
+                "areaM2": 9.29030400000839
+              },
+              {
+                "id": "f-dining",
+                "name": {
+                  "en": "Dining"
+                },
+                "x": 11.05,
+                "y": 9.15,
+                "w": 17.13,
+                "h": 9.05,
+                "areaM2": 14.399971200013006
+              },
+              {
+                "id": "f-entry",
+                "name": {
+                  "en": "Entry"
+                },
+                "x": 28.18,
+                "y": 9.15,
+                "w": 5.75,
+                "h": 9.05,
+                "areaM2": 4.830958080004364
+              },
+              {
+                "id": "f-bath1",
+                "name": {
+                  "en": "Bathroom 1"
+                },
+                "x": 33.92,
+                "y": 9.15,
+                "w": 6.08,
+                "h": 9.05,
+                "areaM2": 5.1096672000046155
+              },
+              {
+                "id": "f-living",
+                "name": {
+                  "en": "Living and dining"
+                },
+                "x": 0,
+                "y": 18.2,
+                "w": 21.01,
+                "h": 13.8,
+                "areaM2": 26.941881600024335
+              },
+              {
+                "id": "f-primary",
+                "name": {
+                  "en": "Primary bedroom"
+                },
+                "x": 21.01,
+                "y": 18.2,
+                "w": 18.99,
+                "h": 13.8,
+                "areaM2": 24.340596480021986
+              },
+              {
+                "id": "f-balcony-living",
+                "name": {
+                  "en": "South balcony"
+                },
+                "x": 0,
+                "y": 32,
+                "w": 21.01,
+                "h": 5.23,
+                "areaM2": 10.219334400009231
+              },
+              {
+                "id": "f-balcony-primary",
+                "name": {
+                  "en": "South bedroom balcony"
+                },
+                "x": 21.01,
+                "y": 32,
+                "w": 18.99,
+                "h": 5.27,
+                "areaM2": 9.29030400000839
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

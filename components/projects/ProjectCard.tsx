@@ -5,10 +5,13 @@ import type { Project } from "@/data/projects/featured-developments";
 
 const facts: { key: keyof Project; label: string }[] = [
   { key: "startingPrice", label: "Starting price" },
+  { key: "pricePerSqft", label: "Price per sq ft" },
   { key: "bhk", label: "BHK" },
   { key: "carpetArea", label: "Carpet area" },
   { key: "constructionStatus", label: "Construction status" },
   { key: "possession", label: "Possession" },
+  { key: "amenities", label: "Amenities" },
+  { key: "connectivity", label: "Connectivity" },
   { key: "rera", label: "RERA" },
 ];
 

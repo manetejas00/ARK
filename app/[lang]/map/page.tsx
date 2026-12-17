@@ -30,7 +30,7 @@ export default async function Page({ params }: PageProps<"/[lang]/map">) {
       <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
       <header className="wrap pt-10 pb-4">
         <h1 className="display h-lg">Map</h1>
-        <p className="mt-4 max-w-[62ch] text-soft">The map shows residential projects in Bhayandar, Mira Road, Borivali and Kandivali. Pins mark locality centres, not building entrances.</p>
+        <p className="mt-4 max-w-[62ch] text-soft">Pins mark the four properties in Bhayandar, Mira Road, Borivali and Kandivali. Each pin is the locality centre, not the building entrance. Use the location button for your current position.</p>
       </header>
       <div className="wrap pb-16">
         <Suspense fallback={<div className="h-[70dvh] animate-pulse bg-paper2" aria-busy="true" />}>

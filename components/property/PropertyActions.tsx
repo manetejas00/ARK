@@ -67,7 +67,7 @@ export function MobileActionBar() {
         style={{ bottom: lifted ? "calc(4.9rem + env(safe-area-inset-bottom))" : 0 }}
       >
         <div className="flex items-center gap-3 px-4 py-2.5">
-          {p.unconfirmed ? <span className="min-w-0 grow text-sm">Price pending</span> : <Price p={p} compact className="display min-w-0 grow truncate text-xl" />}
+          {p.unconfirmed && p.price <= 0 ? <span className="min-w-0 grow text-sm">Price pending</span> : <Price p={p} compact className="display min-w-0 grow truncate text-xl" />}
           <FavButton id={p.id} className="!h-[44px] !w-[44px] shrink-0" />
           <button type="button" className="btn btn-primary shrink-0 !px-4" onClick={() => openDialog("viewing")}>{p.unconfirmed ? "Plan a visit" : t.common.scheduleViewing}</button>
         </div>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { FeaturedDevelopment } from "@/lib/api/developments";
 import { listFeaturedDevelopments } from "@/lib/api/developments";
 import { research } from "@/data/projects/research";
+import { sampleUnits } from "@/data/projects/sample-units";
+// import { LazyFloorPlanViewer } from "./LazyFloorPlanViewer";
 import { AtlasImage } from "@/components/ui/AtlasImage";
 import type { Property } from "@/lib/api/types";
 import { ExpandConcept, PrimaryActions, UtilityActions } from "./PropertyActions";
@@ -9,7 +11,29 @@ import { LightStudy } from "./LightStudy";
 
 export function ProjectGuide({ project, selling, property }: { project: FeaturedDevelopment; selling: boolean; property: Property }) {
   const info = research[project.slug];
+  const unit = sampleUnits[project.slug];
   const conflicted = project.slug === "salasar-kasturi-solitaire";
+  const facts: [string, string][] = [
+    ["Configuration", `${unit.bhkLabel}. This sample flat is ${unit.bedrooms} BHK.`],
+    ["Bathrooms", String(unit.bathrooms)],
+    ["Balconies", String(unit.balconies)],
+    ["Carpet area", `${unit.carpetSqFt.toLocaleString("en-IN")} sq ft`],
+    ["Built-up area", `${unit.builtUpSqFt.toLocaleString("en-IN")} sq ft`],
+    ["Wing", unit.wing],
+    ["Rate", unit.rateLabel],
+    ["Floor", `${unit.floor} of ${unit.totalFloors}`],
+    ["Maintenance", unit.maintenance],
+    ["Facing", unit.facing],
+    ["Parking", unit.parking],
+    ["Furnishing", unit.furnishingLabel],
+    ["Status", unit.status],
+    ["Possession", unit.possession],
+    ["Availability", unit.availability === "coming-soon" ? "Coming soon" : "Available"],
+    ["Ownership", unit.ownership],
+    ["Amenities", unit.amenityText],
+    ["Connectivity", unit.connectivity],
+    ["RERA", "Sample only. Not a MahaRERA number."],
+  ];
   const paths = listFeaturedDevelopments().filter(item => item.slug !== project.slug);
   return (
     <article className="wrap pb-20 pt-12">
@@ -38,22 +62,33 @@ export function ProjectGuide({ project, selling, property }: { project: Featured
             </div>
           </section>
           <section className="grid gap-4 border-t border-line pt-6">
-            <h2 className="display h-md">What to verify</h2>
-            <p>Request the registered plan and a dated cost sheet for the exact flat. The following details remain unconfirmed.</p>
-            <ul className="grid list-disc gap-2 ps-5 text-soft">
-              <li>Wing, floor and total floors, bedrooms, bathrooms, balconies and furnishing</li>
-              <li>Carpet area, built-up area, super built-up area and contract saleable area, each in sq ft</li>
-              <li>Ownership, age, availability, possession date, parking and access to amenities</li>
-            </ul>
+            <h2 className="display h-md">Sample unit</h2>
+            <p>{unit.description}</p>
+            <dl className="grid gap-3 sm:grid-cols-2">
+              {facts.map(([label, value]) => (
+                <div key={label} className="border-t border-line pt-3">
+                  <dt className="text-sm text-soft">{label}</dt>
+                  <dd className="mt-1">{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {/* {property.floorPlan && (
+              <div id="plans" className="scroll-mt-28">
+                <p className="text-sm text-soft">Sample plan of this {unit.bedrooms} BHK on floor {unit.floor}. Indoor rooms are a sample split of the {unit.carpetSqFt.toLocaleString("en-IN")} sq ft carpet. The {unit.facing.toLowerCase()} {unit.balconies === 1 ? "balcony sits" : "balconies sit"} outside that carpet. Covered parking is not on this drawing.</p>
+                <div className="mt-3">
+                  <LazyFloorPlanViewer plan={property.floorPlan} propertyTitle={project.name} />
+                </div>
+              </div>
+            )} */}
             <a className="underline underline-offset-4" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">Review {project.developer}’s project information</a>
           </section>
           <UtilityActions />
         </div>
         <aside className="row-start-2 grid min-w-0 gap-5 border border-line bg-surface p-5 sm:p-7 lg:col-start-2 lg:row-start-1">
           <div>
-            <p className="annot">Owner asking price</p>
-            <p className="display h-md mt-2">Price on request</p>
-            <p className="mt-2 text-sm text-soft">Unit rate and comparison pending a quote and matching area basis.</p>
+            <p className="annot">Sample asking price</p>
+            <p className="display h-md mt-2">{unit.priceLabel}</p>
+            <p className="mt-2 text-sm text-soft">{unit.rateLabel} on {unit.carpetSqFt.toLocaleString("en-IN")} sq ft carpet. Invented for this preview, not an owner quote.</p>
           </div>
           <section className="grid gap-3 border-y border-line py-5">
             <h2 className="display h-sm">{info.area} rates</h2>

@@ -9,10 +9,11 @@ import { tr } from "@/lib/i18n/config";
 export function Price({ p, className = "", compact = false }: { p: Property; className?: string; compact?: boolean }) {
   const { t } = useApp();
   const f = useFormat();
-  if (p.unconfirmed) return <span className={className}>Price on request</span>;
+  if (p.unconfirmed && p.price <= 0) return <span className={className}>Price on request</span>;
   return (
     <span className={`num ${className}`}>
       {f.money(p.price, p.currency, { compact })}
+      {p.unconfirmed && <span className="ms-1 text-[0.65em] font-normal tracking-normal text-soft">sample</span>}
       {p.purpose === "rent" && <span className="ms-1 text-[0.7em] text-mute">{p.pricePeriod === "year" ? t.common.perYear : t.common.perMonth}</span>}
     </span>
   );
@@ -21,7 +22,7 @@ export function Price({ p, className = "", compact = false }: { p: Property; cla
 export function Specs({ p, className = "" }: { p: Property; className?: string }) {
   const f = useFormat();
   const { t } = useApp();
-  if (p.unconfirmed) return <span className={`text-sm text-soft ${className}`}>Unit details pending</span>;
+  if (p.unconfirmed && p.bedrooms <= 0 && p.area <= 0) return <span className={`text-sm text-soft ${className}`}>Unit details pending</span>;
   const land = p.type === "land";
   return (
     <ul className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-soft ${className}`}>
@@ -32,6 +33,7 @@ export function Specs({ p, className = "" }: { p: Property; className?: string }
         </>
       )}
       <li className="flex items-center gap-1.5" title={t.common.area}><Ruler size={15} aria-hidden /><span className="num">{f.area(p.area)}</span></li>
+      {p.unconfirmed && <li>Sample</li>}
     </ul>
   );
 }
@@ -76,13 +78,13 @@ export function Badges({ p }: { p: Property }) {
 export const propTitle = (p: Property, lang: "en") => tr(p.title, lang);
 
 /** Miniature, illustrative floor plan used on cards and in the map panel. */
-export function MiniPlan({ p, className = "" }: { p: Property; className?: string }) {
-  const floor = p.floorPlan?.floors[0];
-  if (!floor) return null;
-  const [w, h] = floor.viewBox;
+export function MiniPlan({ p, floor, className = "" }: { p?: Property; floor?: NonNullable<Property["floorPlan"]>["floors"][number]; className?: string }) {
+  const drawn = floor ?? p?.floorPlan?.floors[0];
+  if (!drawn) return null;
+  const [w, h] = drawn.viewBox;
   return (
     <svg viewBox={`-2 -2 ${w + 4} ${h + 4}`} className={className} role="img" aria-label="Illustrative floor plan" fill="none" stroke="currentColor" strokeWidth="0.6">
-      {floor.rooms.map((r) => (
+      {drawn.rooms.map((r) => (
         <rect key={r.id} x={r.x} y={r.y} width={r.w} height={r.h} />
       ))}
       <rect x="0" y="0" width={w} height={h} strokeWidth="1.4" />

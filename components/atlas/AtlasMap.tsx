@@ -1,12 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Minus, Plus, LocateFixed } from "lucide-react";
+import { Minus, Plus, LocateFixed, RotateCcw } from "lucide-react";
 import type { Geo, Neighborhood } from "@/lib/api/types";
 import { useApp } from "@/components/providers/AppProvider";
 import { tr } from "@/lib/i18n/config";
 import { useReducedMotion } from "@/lib/hooks";
-import { visibleTiles } from "./mumbai";
+import { projectMumbai, visibleTiles } from "./mumbai";
 
 export interface MapMarker extends Geo {
   id: string;
@@ -50,6 +50,8 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
   const [size, setSize] = useState({ w: 800, h: 600 });
   const fit = Math.min(size.w, size.h) / W0;
   const [view, setView] = useState({ cx: 500, cy: 500, s: 0 }); // s: px per unit; 0 = "fit"
+  const [here, setHere] = useState<{ x: number; y: number } | null>(null);
+  const [locNote, setLocNote] = useState<string | null>(null);
   const s = view.s || fit;
   const zoom = s / fit;
   const maxZoom = geographic ? 24 : 6;
@@ -110,6 +112,20 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
 
   const zoomBy = (f: number) => setView((v) => clamp({ ...v, s: (v.s || fit) * f }));
   const reset = () => { onSelect?.(null); onArea?.(null); flyTo({ cx: 500, cy: 500, z: 1 }); };
+  const locate = () => {
+    if (!navigator.geolocation) { setLocNote(t.listings.locationDenied); return; }
+    navigator.geolocation.getCurrentPosition((pos) => {
+      const point = projectMumbai({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+      if (!point || point.x < -40 || point.x > 1040 || point.y < -40 || point.y > 1040) {
+        setHere(null);
+        setLocNote(t.listings.locationOutside);
+        return;
+      }
+      setHere(point);
+      setLocNote(null);
+      flyTo({ cx: point.x, cy: point.y, z: Math.min(maxZoom, 8) });
+    }, () => { setHere(null); setLocNote(t.listings.locationDenied); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 20000 });
+  };
 
   /* ---------- gestures ---------- */
   const onPointerDown = (e: React.PointerEvent) => {
@@ -290,6 +306,15 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
           </g>
         ))}
 
+        {here && (
+          <g transform={`translate(${here.x} ${here.y}) scale(${inv})`} role="img" aria-label={t.listings.youAreHere}>
+            <circle r="16" fill="none" stroke="#1d4ed8" strokeWidth="1.5" opacity="0.7">
+              <animate attributeName="r" values="8;20;8" dur="2.4s" repeatCount="indefinite" />
+            </circle>
+            <circle r="6" fill="#1d4ed8" stroke="#fff" strokeWidth="2" />
+          </g>
+        )}
+
         {/* markers (selected / hovered rendered last so they sit on top) */}
         {[...singles].sort((a, b) => Number(a.id === selectedId || a.id === hoverId) - Number(b.id === selectedId || b.id === hoverId)).map((m) => {
           const on = m.id === selectedId;
@@ -319,6 +344,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
       {(geographic || (badge && disclosure)) && (
         <div className="absolute start-3 grid max-w-[70%] gap-1 text-xs text-ink" style={{ bottom: 12 + bottomInset }}>
           {badge && disclosure && <span className="w-fit bg-paper/95 px-2 py-1">{disclosure}</span>}
+          {locNote && <span className="w-fit bg-paper/95 px-2 py-1" role="status">{locNote}</span>}
           {geographic && <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="w-fit bg-paper/95 px-2 py-1 underline">© OpenStreetMap contributors</a>}
         </div>
       )}
@@ -326,7 +352,8 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
         <div className="absolute end-3 top-3 z-10 grid gap-1.5">
           <button type="button" className="icon-btn" onClick={() => zoomBy(1.4)} aria-label={t.listings.zoomIn}><Plus size={18} /></button>
           <button type="button" className="icon-btn" onClick={() => zoomBy(1 / 1.4)} aria-label={t.listings.zoomOut}><Minus size={18} /></button>
-          <button type="button" className="icon-btn" onClick={reset} aria-label={t.listings.resetMap}><LocateFixed size={18} /></button>
+          <button type="button" className="icon-btn" onClick={locate} aria-label={t.listings.myLocation}><LocateFixed size={18} /></button>
+          <button type="button" className="icon-btn" onClick={reset} aria-label={t.listings.resetMap}><RotateCcw size={18} /></button>
         </div>
       )}
     </div>

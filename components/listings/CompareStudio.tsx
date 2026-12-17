@@ -15,6 +15,7 @@ import { Price } from "@/components/property/PropertyBits";
 import { Arrow } from "@/components/ui/Arrow";
 import { CONFIRM, featuredDevelopments } from "@/data/projects/featured-developments";
 import { research } from "@/data/projects/research";
+import { sampleUnits } from "@/data/projects/sample-units";
 
 const ADVERTISED_AMENITIES: Record<string, string> = {
   "aaradhya-parkwood": "Infinity pool advertised. Confirm what the wing includes.",
@@ -45,7 +46,7 @@ function projectFacts(p: Property) {
 }
 
 function shown(p: Property, row: { key: string; cell: (p: Property) => React.ReactNode }) {
-  if (!p.unconfirmed || ["price", "type", "purpose", "location", "developer", "address", "nearby"].includes(row.key)) return row.cell(p);
+  if (!p.unconfirmed || p.price > 0 || ["price", "type", "purpose", "location", "developer", "address", "nearby"].includes(row.key)) return row.cell(p);
   const facts = projectFacts(p);
   if (row.key === "bedrooms") return facts.bhk;
   if (row.key === "ppm") return facts.rate;
@@ -88,15 +89,21 @@ export function CompareStudio() {
     { key: "type", label: t.compare.row.type, cell: (p) => t.labels.type[p.type], value: (p) => p.type },
     { key: "purpose", label: t.compare.row.purpose, cell: (p) => t.labels.purpose[p.purpose], value: (p) => p.purpose },
     { key: "style", label: t.compare.row.style, cell: (p) => t.labels.style[p.style], value: (p) => p.style },
-    { key: "bedrooms", label: t.compare.row.bedrooms, cell: (p) => (p.unconfirmed ? projectFacts(p).bhk : p.type === "land" ? "—" : f.num(p.bedrooms)), value: (p) => (p.unconfirmed ? projectFacts(p).bhk : String(p.bedrooms)) },
+    { key: "bedrooms", label: t.compare.row.bedrooms, cell: (p) => (p.price > 0 ? `${f.num(p.bedrooms)} BHK · ${projectFacts(p).bhk}` : p.unconfirmed ? projectFacts(p).bhk : p.type === "land" ? "—" : f.num(p.bedrooms)), value: (p) => (p.price > 0 ? `${p.bedrooms}` : p.unconfirmed ? projectFacts(p).bhk : String(p.bedrooms)) },
     { key: "bathrooms", label: t.compare.row.bathrooms, cell: (p) => (p.type === "land" ? "—" : f.num(p.bathrooms)), value: (p) => String(p.bathrooms) },
     { key: "area", label: t.compare.row.area, cell: (p) => f.area(p.area), value: (p) => String(p.area) },
-    { key: "ppm", label: t.compare.row.pricePerM2, cell: (p) => (p.unconfirmed ? projectFacts(p).rate : p.area > 0 ? f.money(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M)), p.currency) : "—"), value: (p) => (p.unconfirmed ? projectFacts(p).rate : p.area > 0 ? String(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M))) : "") },
+    { key: "built", label: "Built-up area", cell: (p) => (p.developmentId && sampleUnits[p.developmentId] ? `${sampleUnits[p.developmentId].builtUpSqFt.toLocaleString("en-IN")} sq ft sample` : CONFIRM), value: (p) => (p.developmentId && sampleUnits[p.developmentId] ? String(sampleUnits[p.developmentId].builtUpSqFt) : "") },
+    { key: "wing", label: "Wing", cell: (p) => sampleUnits[p.developmentId ?? ""]?.wing ?? CONFIRM, value: (p) => sampleUnits[p.developmentId ?? ""]?.wing ?? "" },
+    { key: "floor", label: "Floor", cell: (p) => { const u = sampleUnits[p.developmentId ?? ""]; return u ? `${u.floor} of ${u.totalFloors}` : p.floor !== undefined ? String(p.floor) : CONFIRM; }, value: (p) => { const u = sampleUnits[p.developmentId ?? ""]; return u ? String(u.floor) : String(p.floor ?? ""); } },
+    { key: "facing", label: "Facing", cell: (p) => sampleUnits[p.developmentId ?? ""]?.facing ?? CONFIRM, value: (p) => sampleUnits[p.developmentId ?? ""]?.facing ?? "" },
+    { key: "parking", label: "Parking", cell: (p) => sampleUnits[p.developmentId ?? ""]?.parking ?? CONFIRM, value: (p) => sampleUnits[p.developmentId ?? ""]?.parking ?? "" },
+    { key: "maintenance", label: "Maintenance", cell: (p) => sampleUnits[p.developmentId ?? ""]?.maintenance ?? CONFIRM, value: (p) => sampleUnits[p.developmentId ?? ""]?.maintenance ?? "" },
+    { key: "ppm", label: t.compare.row.pricePerM2, cell: (p) => (p.area > 0 && p.price > 0 ? `${f.money(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M)), p.currency)} / sq ft sample` : p.unconfirmed ? projectFacts(p).rate : "—"), value: (p) => (p.area > 0 && p.price > 0 ? String(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M))) : p.unconfirmed ? projectFacts(p).rate : "") },
     { key: "completion", label: t.compare.row.completion, cell: (p) => t.labels.completion[p.completion], value: (p) => p.completion },
     { key: "availability", label: t.compare.row.availability, cell: (p) => t.labels.availability[p.availability], value: (p) => p.availability },
     { key: "furnished", label: t.compare.row.furnished, cell: (p) => t.labels.furnished[p.furnished], value: (p) => p.furnished },
     { key: "monthly", label: t.compare.row.monthly, cell: (p) => <>{monthly(p)}<span className="annot ms-1">{p.purpose === "rent" ? t.common.perMonth : "*"}</span></>, value: (p) => monthly(p) },
-    { key: "amenities", label: t.compare.row.amenities, cell: (p) => (p.unconfirmed ? projectFacts(p).amenities : <ul className="flex flex-wrap gap-1">{p.amenities.map((a) => <li key={a} className="annot border border-line px-1.5 py-0.5">{t.labels.amenity[a]}</li>)}</ul>), value: (p) => (p.unconfirmed ? projectFacts(p).amenities : [...p.amenities].sort().join("|")) },
+    { key: "amenities", label: t.compare.row.amenities, cell: (p) => (p.price > 0 || !p.unconfirmed ? <ul className="flex flex-wrap gap-1">{p.amenities.map((a) => <li key={a} className="annot border border-line px-1.5 py-0.5">{t.labels.amenity[a]}</li>)}</ul> : projectFacts(p).amenities), value: (p) => (p.price > 0 || !p.unconfirmed ? [...p.amenities].sort().join("|") : projectFacts(p).amenities) },
     { key: "nearby", label: "Around the project", cell: (p) => projectFacts(p).nearby, value: (p) => projectFacts(p).nearby },
   ];
   const cols = items.length;
@@ -146,7 +153,7 @@ export function CompareStudio() {
           </tbody>
         </table>
       </div>
-      <p className="annot mt-3">* {t.compare.monthlyNote} A locality rate is not the price of a flat. Confirm every unit detail with the developer.</p>
+      <p className="annot mt-3">* {t.compare.monthlyNote} Prices, areas and payments marked sample are invented for this preview. A locality rate is not the price of a flat.</p>
     </div>
   );
 }
