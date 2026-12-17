@@ -221,7 +221,7 @@ function HeroPinned({ pins }: { pins: Pin[] }) {
 
         <p className="annot absolute bottom-8 end-[clamp(16px,4vw,56px)] hidden items-center gap-2 lg:flex" aria-hidden>{t.home.hero.scroll}</p>
 
-        <button type="button" onClick={skip} className="btn btn-sm absolute end-[clamp(16px,4vw,56px)] top-[calc(var(--header-h)+16px)] z-20 bg-paper/90 backdrop-blur" aria-label={t.home.hero.skipLabel}>
+        <button type="button" onClick={skip} className="btn btn-sm absolute end-[clamp(16px,4vw,56px)] top-[calc(var(--header-h)+16px)] z-20 bg-paper/90 text-ink backdrop-blur hover:bg-ink hover:text-paper" aria-label={t.home.hero.skipLabel}>
           {t.home.hero.skip}
           <Arrow />
         </button>

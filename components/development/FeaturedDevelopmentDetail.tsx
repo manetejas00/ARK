@@ -18,8 +18,8 @@ export function FeaturedDevelopmentDetail({ project, lang }: { project: Featured
       <p className="display h-sm">{project.developer}</p>
       <p className="max-w-xl text-soft">{project.description} Confirm pricing and availability with the developer.</p>
       <div className="flex flex-wrap gap-3">
-        <a href={project.sourceUrl} className="btn btn-primary">View project source</a>
-        <a href={`https://www.google.com/maps/search/?${params}`} className="btn">Open in Google Maps</a>
+        <a href={project.sourceUrl} className="btn btn-primary" target="_blank" rel="noopener noreferrer">View project source</a>
+        <a href={`https://www.google.com/maps/search/?${params}`} className="btn" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
       </div>
     </article>
   );

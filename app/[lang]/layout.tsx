@@ -13,6 +13,7 @@ import { Preloader } from "@/components/fx/Preloader";
 import { isLocale, locales } from "@/lib/i18n/config";
 import { getDictionary, type Dict } from "@/lib/i18n";
 import { apiConfig } from "@/lib/api/config";
+import { ExternalLinks } from "@/components/ui/ExternalLinks";
 
 const fraunces = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], weight: "400", display: "swap" });
 const manrope = Manrope({ variable: "--font-manrope", subsets: ["latin"], display: "swap" });
@@ -61,6 +62,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
       </head>
       <body>
         <AppProvider lang={lang} dict={dict}>
+          <ExternalLinks />
           <a href="#main" className="skip-link">{dict.common.skipToContent}</a>
           <Header />
           <main id="main">{children}</main>

@@ -319,7 +319,7 @@ export function AtlasMap({ markers, areas = [], selectedId, hoverId, onSelect, a
       {(geographic || (badge && disclosure)) && (
         <div className="absolute start-3 grid max-w-[70%] gap-1 text-xs text-ink" style={{ bottom: 12 + bottomInset }}>
           {badge && disclosure && <span className="w-fit bg-paper/95 px-2 py-1">{disclosure}</span>}
-          {geographic && <a href="https://www.openstreetmap.org/copyright" className="w-fit bg-paper/95 px-2 py-1 underline">© OpenStreetMap contributors</a>}
+          {geographic && <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" className="w-fit bg-paper/95 px-2 py-1 underline">© OpenStreetMap contributors</a>}
         </div>
       )}
       {controls && interactive && (
