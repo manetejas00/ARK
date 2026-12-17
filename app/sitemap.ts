@@ -18,10 +18,16 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // parked: ...devs.map((slug) => `/developments/${slug}`),
     ...articles.map((a) => `/journal/${a.slug}`),
   ];
+  const articlePaths = new Map(articles.map((article) => [`/journal/${article.slug}`, article.date]));
   // parked: locale-prefixed sitemap. url: `${apiConfig.siteUrl}/en${p}`
-  return paths.map((p) => ({
-    url: `${apiConfig.siteUrl}${p === "" ? "/" : p}`,
-    changeFrequency: "monthly" as const,
-    priority: p === "" ? 1 : 0.6,
-  }));
+  return paths.map((p) => {
+    const detail = p.startsWith("/properties/") || p.startsWith("/journal/");
+    const lastModified = articlePaths.get(p);
+    return {
+      url: `${apiConfig.siteUrl}${p === "" ? "/" : p}`,
+      changeFrequency: (detail ? "weekly" : "monthly") as "weekly" | "monthly",
+      priority: p === "" ? 1 : detail ? 0.8 : p === "/buy" || p === "/sell" ? 0.7 : 0.5,
+      ...(lastModified ? { lastModified } : {}),
+    };
+  });
 }

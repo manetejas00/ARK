@@ -7,6 +7,9 @@ import { getArticle, listArticles } from "@/lib/api/articles";
 import { fmt, getDictionary } from "@/lib/i18n";
 import { href, isLocale, locales, tr } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd, articleJsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 // Fully static route: unknown slugs wait for the static render, so notFound()
 // returns a real 404 on the first request (see properties/[slug]/page.tsx).
@@ -24,12 +27,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/journal/[s
   if (!a) return {};
   const title = tr(a.title, lang);
   const description = tr(a.excerpt, lang);
-  return {
+  return pageMetadata({
+    lang,
     title,
     description,
-    openGraph: { type: "article", title, description, publishedTime: a.date, images: [{ url: a.image.src, width: a.image.width, height: a.image.height, alt: tr(a.image.alt, lang) }] },
-    twitter: { card: "summary_large_image", title, description, images: [a.image.src] },
-  };
+    path: `/journal/${a.slug}`,
+    openGraphType: "article",
+    publishedTime: a.date,
+    images: [{ url: a.image.src, width: a.image.width, height: a.image.height, alt: tr(a.image.alt, lang) }],
+  });
 }
 
 export default async function ArticlePage({ params }: PageProps<"/[lang]/journal/[slug]">) {
@@ -42,9 +48,16 @@ export default async function ArticlePage({ params }: PageProps<"/[lang]/journal
   const body = a.body[lang].length ? a.body[lang] : a.body.en;
   const all = await listArticles();
   const related = [...all.filter((x) => x.slug !== a.slug && x.category.en === a.category.en), ...all.filter((x) => x.slug !== a.slug && x.category.en !== a.category.en)].slice(0, 3);
+  const crumbs: [string, string][] = [
+    [t.nav.home, href(lang, "/")],
+    [p.title, href(lang, "/journal")],
+    [tr(a.title, lang), href(lang, `/journal/${a.slug}`)],
+  ];
 
   return (
     <article>
+      <JsonLd data={[articleJsonLd(a, lang), breadcrumbJsonLd(crumbs)]} />
+      <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
       <header className="wrap pt-12 md:pt-20">
         <Link href={href(lang, "/journal")} className="annot inline-flex items-center gap-2 hover:text-ink"><Arrow className="rotate-180" />{p.back}</Link>
         <p className="annot mt-8 !text-copper">{tr(a.category, lang)}</p>

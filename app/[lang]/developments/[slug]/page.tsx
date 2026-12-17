@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { Check, Circle } from "lucide-react";
 import { getDevelopment, getFeaturedDevelopment, listFeaturedDevelopments, listPublicDevelopmentSlugs } from "@/lib/api/developments";
 import { listProperties } from "@/lib/api/properties";
@@ -29,12 +30,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/developmen
   const { lang, slug } = await params;
   if (!isLocale(lang)) return {};
   const featured = getFeaturedDevelopment(slug);
-  if (featured) return {
+  if (featured) return pageMetadata({
+    lang,
     title: featured.name,
     description: `${featured.name} by ${featured.developer} in ${featured.locality}.`,
-    alternates: { canonical: hrefFor(lang, `/developments/${featured.slug}`) },
-    openGraph: { title: featured.name, description: `${featured.name} by ${featured.developer} in ${featured.locality}.`, url: hrefFor(lang, `/developments/${featured.slug}`) },
-  };
+    path: `/properties/${featured.slug}`,
+    index: false,
+  });
   if (listFeaturedDevelopments().length) return { title: getDictionary(lang).property.notFoundDevTitle };
   const dev = await getDevelopment(slug);
   const t = getDictionary(lang);
@@ -55,7 +57,7 @@ export default async function DevelopmentPage({ params }: PageProps<"/[lang]/dev
   const { lang, slug } = await params;
   if (!isLocale(lang)) notFound();
   const featured = getFeaturedDevelopment(slug);
-  if (featured) redirect(hrefFor(lang, `/properties/${featured.slug}`));
+  if (featured) permanentRedirect(hrefFor(lang, `/properties/${featured.slug}`));
   notFound();
   /* parked: project detail page. The property details page is used instead.
   if (featured) return <ProjectDetail project={featured} lang={lang} />;

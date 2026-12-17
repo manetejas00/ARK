@@ -6,9 +6,9 @@ import { DictScope } from "@/components/providers/DictScope";
 import { CoordinateMarquee, StatsBand } from "@/components/fx/AtlasBands";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { apiConfig } from "@/lib/api/config";
 import { href, isLocale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { listProperties } from "@/lib/api/properties";
 import { listNeighborhoods } from "@/lib/api/locations";
 import { listAgents } from "@/lib/api/agents";
@@ -27,13 +27,13 @@ export async function generateMetadata({ params }: PageProps<"/[lang]">): Promis
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const m = getDictionary(lang).home.meta;
-  return {
+  return pageMetadata({
+    lang,
     title: { absolute: m.title },
     description: m.description,
-    alternates: apiConfig.siteUrl ? { canonical: href(lang, "/") } : undefined,
-    openGraph: { title: m.title, description: m.description, type: "website", siteName: "ARK", locale: "en_IN" },
-    twitter: { card: "summary_large_image", title: m.title, description: m.description },
-  };
+    path: "/",
+    canonicalWhenConfigured: true,
+  });
 }
 
 export default async function HomePage({ params }: PageProps<"/[lang]">) {
@@ -102,6 +102,12 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <FindNeighborhood data={data} lang={lang} />
       <NumbersBehind data={data} lang={lang} />
       </>}
+      <section className="wrap section" aria-labelledby="what-is-ark">
+        <h2 id="what-is-ark" className="display h-sm">What is ARK?</h2>
+        <p className="mt-4 max-w-[62ch] leading-relaxed text-soft">
+          ARK compares residential projects in Mira Road, Bhayandar, Borivali and Kandivali. Review locality prices and check project details before a visit.
+        </p>
+      </section>
       <NextChapter data={data} lang={lang} />
       </HomeDataProvider>
     </DictScope>

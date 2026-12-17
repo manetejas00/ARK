@@ -1,6 +1,6 @@
 import { toSquareFeet } from "@/lib/i18n/format";
 import { apiConfig } from "@/lib/api/config";
-import type { Property } from "@/lib/api/types";
+import type { Article, Property } from "@/lib/api/types";
 import { href, tr, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n";
 
@@ -12,9 +12,10 @@ export function JsonLd({ data }: { data: Json | Json[] }) {
 }
 
 const abs = (path: string) => `${apiConfig.siteUrl}${path}`;
-const DEMO_NOTE = "ARK preview catalogue with sample properties and prices.";
+/** Matches the sentence shown in the footer. Do not add offices, phones or awards that are not on the page. */
+const LABEL_NOTE = "Sample figures, illustrative maps and generated plans are always labelled as such.";
 
-/** Organization + WebSite for the home page. The brand is fictional, so no contact details are claimed. */
+/** Organization + WebSite for the home page. Contact details stay empty until they are published. */
 export function siteJsonLd(lang: Locale): Json[] {
   const t = getDictionary(lang);
   const orgId = abs("/#organization");
@@ -25,9 +26,10 @@ export function siteJsonLd(lang: Locale): Json[] {
       "@id": orgId,
       name: t.common.brand,
       url: abs(href(lang, "/")),
-      description: t.footer.blurb,
-      disambiguatingDescription: DEMO_NOTE,
+      description: t.home.meta.description,
+      disambiguatingDescription: LABEL_NOTE,
       image: abs("/opengraph-image"),
+      areaServed: ["Mira Road", "Bhayandar", "Borivali", "Kandivali"].map((name) => ({ "@type": "Place", name })),
     },
     {
       "@context": "https://schema.org",
@@ -35,6 +37,7 @@ export function siteJsonLd(lang: Locale): Json[] {
       "@id": abs("/#website"),
       name: t.common.brand,
       url: abs(href(lang, "/")),
+      description: t.home.meta.description,
       inLanguage: "en-IN",
       publisher: { "@id": orgId },
       potentialAction: {
@@ -96,7 +99,73 @@ export function listingJsonLd(p: Property, lang: Locale): Json {
   };
 }
 
-/** BreadcrumbList from [name, path] pairs (paths are locale-prefixed, e.g. "/en/properties"). */
+/** FAQPage. Pass only questions that are visible on the same page. */
+export function faqJsonLd(items: { q: string; a: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a },
+    })),
+  };
+}
+
+/** BlogPosting for a journal essay. The author string already says when the byline is a sample. */
+export function articleJsonLd(article: Article, lang: Locale): Json {
+  const url = abs(href(lang, `/journal/${article.slug}`));
+  const image = article.image.src.startsWith("/") ? abs(article.image.src) : article.image.src;
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": url,
+    mainEntityOfPage: url,
+    headline: tr(article.title, lang),
+    description: tr(article.excerpt, lang),
+    datePublished: article.date,
+    dateModified: article.date,
+    inLanguage: "en-IN",
+    image,
+    author: { "@type": "Person", name: tr(article.author, lang) },
+    publisher: { "@id": abs("/#organization") },
+    isPartOf: { "@id": abs("/#website") },
+    disambiguatingDescription: "Sample editorial content from ARK. It is not professional advice.",
+  };
+}
+
+/** HowTo for a procedure that is written out on the page. */
+export function howToJsonLd(input: { name: string; description: string; steps: { name: string; text: string }[] }): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    name: input.name,
+    description: input.description,
+    step: input.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      position: index + 1,
+      name: step.name,
+      text: step.text,
+    })),
+  };
+}
+
+/** ItemList of public URLs. Names and links only — no prices. */
+export function itemListJsonLd(name: string, items: { name: string; path: string }[]): Json {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      url: abs(item.path),
+    })),
+  };
+}
+
+/** BreadcrumbList from [name, path] pairs (paths are public, e.g. "/properties"). */
 export function breadcrumbJsonLd(items: [string, string][]): Json {
   return {
     "@context": "https://schema.org",

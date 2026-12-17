@@ -65,10 +65,24 @@ test('project page has a labelled concept and no invented offer', async ({ page 
   for (const i of crumbs.itemListElement) expect(i.item).toMatch(absoluteHttps);
 });
 
-test('FAQ page exposes FAQPage structured data', async ({ page }) => {
-  await page.goto('/en/faq');
+test('contact page exposes the questions that are visible on the page', async ({ page }) => {
+  await page.goto('/contact');
   const faq = (await jsonLd(page)).find((d) => d['@type'] === 'FAQPage');
   expect(faq.mainEntity.length).toBeGreaterThan(0);
+  const question = await page.getByText(faq.mainEntity[0].name).first();
+  await expect(question).toBeVisible();
+});
+
+test('parked FAQ route is noindex', async ({ page }) => {
+  await page.goto('/faq');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+});
+
+test('mortgage calculator exposes HowTo steps that are on the page', async ({ page }) => {
+  await page.goto('/mortgage-calculator');
+  const howTo = (await jsonLd(page)).find((d) => d['@type'] === 'HowTo');
+  expect(howTo.step.length).toBeGreaterThan(0);
+  await expect(page.getByRole('heading', { name: 'How do you estimate a monthly payment?' })).toBeVisible();
 });
 
 for (const path of ['/en/login', '/en/admin', '/en/account']) {

@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { InquiryForm } from "@/components/forms/forms";
 import { PageHeader } from "@/components/ui/SectionHead";
 import { getDictionary } from "@/lib/i18n";
-import { isLocale } from "@/lib/i18n/config";
+import { href, isLocale } from "@/lib/i18n/config";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd, breadcrumbJsonLd, faqJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/contact">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const m = getDictionary(lang).pages.contact.meta;
-  return { title: m.title, description: m.description };
+  return pageMetadata({ lang, title: m.title, description: m.description, path: "/contact" });
 }
 
 export default async function ContactPage({ params }: PageProps<"/[lang]/contact">) {
@@ -18,9 +22,12 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
   const t = getDictionary(lang);
   const p = t.pages.contact;
   const faq = [t.pages.faq.items[1], t.pages.faq.items[2], t.pages.faq.items[4], t.pages.faq.items[8]];
+  const crumbs: [string, string][] = [[t.nav.home, href(lang, "/")], [p.title, href(lang, "/contact")]];
 
   return (
     <>
+      <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(faq)]} />
+      <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
       <PageHeader eyebrow={p.eyebrow} title={p.title} intro={p.intro} />
       <div className="wrap grid gap-14 pb-24 lg:grid-cols-12">
         <section className="lg:col-span-7" aria-labelledby="contact-form">
@@ -60,7 +67,8 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </aside>
 
         <section className="lg:col-span-12" aria-labelledby="contact-faq">
-          <h2 id="contact-faq" className="display h-md mb-4">Questions</h2>
+          <h2 id="contact-faq" className="display h-md mb-4">Questions about searching and estimates</h2>
+          <p className="mb-4 max-w-[62ch] text-soft">ARK answers cover how to search, what the mortgage estimate is, and what happens when you submit a form.</p>
           <div className="border-t border-line">
             {faq.map((item) => (
               <details key={item.q} className="border-b border-line">
@@ -70,6 +78,14 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
             ))}
           </div>
         </section>
+        <nav className="lg:col-span-12" aria-label="Related pages">
+          <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <li><Link className="hover:underline" href={href(lang, "/buy")}>{t.nav.buy}</Link></li>
+            <li><Link className="hover:underline" href={href(lang, "/map")}>{t.nav.map}</Link></li>
+            <li><Link className="hover:underline" href={href(lang, "/mortgage-calculator")}>{t.nav.mortgage}</Link></li>
+            <li><Link className="hover:underline" href={href(lang, "/journal")}>{t.nav.journal}</Link></li>
+          </ul>
+        </nav>
         {/* parked: sample eight-area map.
         <MapView markers={[]} areas={areas} interactive={false} controls={false} cluster={false} label={p.mapLabel} />
         */}

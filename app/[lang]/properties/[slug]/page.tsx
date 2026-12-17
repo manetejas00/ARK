@@ -1,8 +1,8 @@
 import { ProjectGuide } from "@/components/property/ProjectGuide";
 import { getFeaturedDevelopment } from "@/lib/api/developments";
 import { ParkedNotice } from "@/components/ui/ParkedNotice";
-import { apiConfig } from "@/lib/api/config";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { notFound } from "next/navigation";
 import { getProperty, getPropertySlugs, getSimilarProperties } from "@/lib/api/properties";
 import { getAgent } from "@/lib/api/agents";
@@ -48,20 +48,15 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/properties
   const summary = tr(p.summary, lang) || t.property.metaFallback;
   const description = p.isDemo ? "Sample property. " + summary : summary;
   const cover = p.images[0];
-  return {
+  return pageMetadata({
+    lang,
     title,
     description,
-    alternates: apiConfig.siteUrl ? { canonical: href(lang, `/properties/${p.slug}`) } : undefined,
-    openGraph: {
-      title: title + " — ARK",
-      siteName: "ARK",
-      description,
-      type: "website",
-      locale: "en_IN",
-      images: cover ? [{ url: cover.src, width: cover.width, height: cover.height, alt: tr(cover.alt, lang) }] : undefined,
-    },
-    twitter: { card: "summary_large_image", title: title + " — ARK", description, images: cover ? [cover.src] : undefined },
-  };
+    path: `/properties/${p.slug}`,
+    canonicalWhenConfigured: true,
+    socialTitle: `${title} — ARK`,
+    images: cover ? [{ url: cover.src, width: cover.width, height: cover.height, alt: tr(cover.alt, lang) }] : undefined,
+  });
 }
 
 export default async function PropertyRoute({ params }: PageProps<"/[lang]/properties/[slug]">) {

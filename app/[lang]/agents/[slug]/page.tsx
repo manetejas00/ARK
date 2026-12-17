@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/agents/[sl
   if (!isLocale(lang)) return {};
   const a = await getAgent(slug);
   if (!a) return {};
-  return { title: tr(a.name, lang), description: `${tr(a.role, lang)} — ${tr(a.bio, lang)}` };
+  return { title: tr(a.name, lang), description: `${tr(a.role, lang)} — ${tr(a.bio, lang)}`, robots: { index: false, follow: false } };
 }
 
 export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {

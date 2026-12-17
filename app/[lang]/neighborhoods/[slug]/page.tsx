@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/neighborho
   if (!n) return {};
   const title = tr(n.name, lang);
   const description = `${tr(n.tagline, lang)}. ${tr(n.description, lang)}`;
-  return { title, description, openGraph: { title, description, images: [{ url: n.image.src, width: n.image.width, height: n.image.height, alt: tr(n.image.alt, lang) }] } };
+  return { title, description, robots: { index: false, follow: false } };
 }
 
 export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {

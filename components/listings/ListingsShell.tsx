@@ -8,7 +8,10 @@ import { serializeQuery } from "@/lib/search";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import type { Property, Purpose } from "@/lib/api/types";
 import { getDictionary } from "@/lib/i18n";
-import { href, isLocale, type Locale } from "@/lib/i18n/config";
+import { href, isLocale, tr, type Locale } from "@/lib/i18n/config";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { ListingsExperience } from "./ListingsExperience";
 
 type Kind = "all" | "buy" | "rent" | "sell";
@@ -20,7 +23,7 @@ export async function listingsMetadata(langParam: string, kind: Kind): Promise<M
   const t = getDictionary(langParam);
   const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.nav.listings;
   const path = PATH[kind];
-  return { title, description: t.listings.intro, alternates: { canonical: href(langParam, `/${path}`) } };
+  return pageMetadata({ lang: langParam, title, description: t.listings.intro, path: `/${path}` });
 }
 
 /** Server-rendered first page shown until the interactive listings hydrate (keeps LCP out of the JS critical path). */
@@ -45,8 +48,15 @@ export async function ListingsShell({ langParam, kind }: { langParam: string; ki
   const first = await listProperties({ purpose: PURPOSE[kind], pageSize: 12 });
   const initialKey = serializeQuery({ purpose: PURPOSE[kind], page: 1, pageSize: 12 }).toString();
   const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.listings.title;
+  const path = `/${PATH[kind]}`;
+  const crumbs: [string, string][] = [[t.nav.home, href(lang, "/")], [title, href(lang, path)]];
   return (
     <>
+      <JsonLd data={[
+        breadcrumbJsonLd(crumbs),
+        itemListJsonLd(title, first.items.map((property) => ({ name: tr(property.title, lang), path: href(lang, `/properties/${property.slug}`) }))),
+      ]} />
+      <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
       <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={first.items.some(p => p.unconfirmed) ? "Browse by locality. Projects without confirmed unit details are excluded from budget, size and bedroom filters." : t.listings.intro} />
       <Suspense fallback={<Fallback items={first.items} />}>
         <ListingsExperience areas={areas} lockPurpose={PURPOSE[kind]} initial={{ key: initialKey, data: first }} />

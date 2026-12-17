@@ -10,12 +10,13 @@ import { Steps } from "@/components/pages/Steps";
 import { imgUrl } from "@/data/demo/images";
 import { getDictionary } from "@/lib/i18n";
 import { href, isLocale } from "@/lib/i18n/config";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/about">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const m = getDictionary(lang).pages.about.meta;
-  return { title: m.title, description: m.description };
+  return pageMetadata({ lang, title: m.title, description: m.description, path: "/about", index: false, follow: false });
 }
 
 export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {

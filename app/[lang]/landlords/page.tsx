@@ -6,12 +6,13 @@ import { InquiryForm } from "@/components/forms/forms";
 import { PageHeader } from "@/components/ui/SectionHead";
 import { getDictionary } from "@/lib/i18n";
 import { isLocale } from "@/lib/i18n/config";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/landlords">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const m = getDictionary(lang).pages.landlords.meta;
-  return { title: m.title, description: m.description };
+  return pageMetadata({ lang, title: m.title, description: m.description, path: "/landlords", index: false, follow: false });
 }
 
 export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {

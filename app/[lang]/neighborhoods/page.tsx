@@ -10,13 +10,14 @@ import { listNeighborhoods } from "@/lib/api/locations";
 import { listProperties } from "@/lib/api/properties";
 import { fmt, getDictionary } from "@/lib/i18n";
 import { href, isLocale, tr } from "@/lib/i18n/config";
+import { pageMetadata } from "@/lib/seo/metadata";
 import { formatMoney, SQ_FT_PER_SQ_M } from "@/lib/i18n/format";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/neighborhoods">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const m = getDictionary(lang).pages.neighborhoods.meta;
-  return { title: m.title, description: m.description };
+  return pageMetadata({ lang, title: m.title, description: m.description, path: "/neighborhoods", index: false, follow: false });
 }
 
 export default async function ParkedRoute({ params }: { params: Promise<{ lang: string }> }) {

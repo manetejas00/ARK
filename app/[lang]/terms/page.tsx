@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LegalDoc } from "@/components/pages/LegalDoc";
 import { getDictionary } from "@/lib/i18n";
-import { isLocale } from "@/lib/i18n/config";
+import { href, isLocale } from "@/lib/i18n/config";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/terms">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const m = getDictionary(lang).pages.legal.terms.meta;
-  return { title: m.title, description: m.description };
+  return pageMetadata({ lang, title: m.title, description: m.description, path: "/terms" });
 }
 
 export default async function TermsPage({ params }: PageProps<"/[lang]/terms">) {
@@ -17,8 +20,13 @@ export default async function TermsPage({ params }: PageProps<"/[lang]/terms">) 
   const t = getDictionary(lang);
   const l = t.pages.legal;
   const d = l.terms;
+  const crumbs: [string, string][] = [[t.nav.home, href(lang, "/")], [d.title, href(lang, "/terms")]];
   return (
-    <LegalDoc eyebrow={d.eyebrow} title={d.title} intro={d.intro} banner={l.demoBanner} tocTitle={l.tocTitle}
-      updatedLabel={t.pages.updatedLabel} updated={l.updated} sections={d.sections} />
+    <>
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
+      <LegalDoc eyebrow={d.eyebrow} title={d.title} intro={d.intro} banner={l.demoBanner} tocTitle={l.tocTitle}
+        updatedLabel={t.pages.updatedLabel} updated={l.updated} sections={d.sections} />
+    </>
   );
 }

@@ -2,21 +2,35 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MapPage } from "@/components/projects/MapPage";
+import { Breadcrumbs } from "@/components/seo/Breadcrumbs";
+import { getDictionary } from "@/lib/i18n";
 import { href, isLocale } from "@/lib/i18n/config";
+import { JsonLd, breadcrumbJsonLd } from "@/lib/seo/jsonld";
+import { pageMetadata } from "@/lib/seo/metadata";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/map">): Promise<Metadata> {
   const { lang } = await params;
   if (!isLocale(lang)) return {};
-  return { title: "Map", description: "Projects in Bhayandar, Mira Road, Borivali and Kandivali.", alternates: { canonical: href(lang, "/map") } };
+  return pageMetadata({
+    lang,
+    title: "Map",
+    description: "Projects in Bhayandar, Mira Road, Borivali and Kandivali.",
+    path: "/map",
+  });
 }
 
 export default async function Page({ params }: PageProps<"/[lang]/map">) {
   const { lang } = await params;
   if (!isLocale(lang)) notFound();
+  const t = getDictionary(lang);
+  const crumbs: [string, string][] = [[t.nav.home, href(lang, "/")], ["Map", href(lang, "/map")]];
   return (
     <>
+      <JsonLd data={breadcrumbJsonLd(crumbs)} />
+      <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
       <header className="wrap pt-10 pb-4">
         <h1 className="display h-lg">Map</h1>
+        <p className="mt-4 max-w-[62ch] text-soft">The map shows residential projects in Bhayandar, Mira Road, Borivali and Kandivali. Pins mark locality centres, not building entrances.</p>
       </header>
       <div className="wrap pb-16">
         <Suspense fallback={<div className="h-[70dvh] animate-pulse bg-paper2" aria-busy="true" />}>
