@@ -88,10 +88,11 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
       </Group>
       */}
 
-      <Group title="Budget">
+      <Group title="Rate">
+        <p className="mb-2 text-sm text-soft">₹ per sq ft in the locality. A match means the published range overlaps this band, not that a flat is priced here.</p>
         <div className="grid grid-cols-2 gap-3">
-          <NumInput resetKey={resetKey} label={t.listings.minPrice} value={query.minPrice} onCommit={(n) => onChange({ minPrice: n })} placeholder="0" />
-          <NumInput resetKey={resetKey} label={t.listings.maxPrice} value={query.maxPrice} onCommit={(n) => onChange({ maxPrice: n })} placeholder="∞" />
+          <NumInput resetKey={resetKey} label="Min (₹/sq ft)" value={query.minPrice} onCommit={(n) => onChange({ minPrice: n })} placeholder="0" />
+          <NumInput resetKey={resetKey} label="Max (₹/sq ft)" value={query.maxPrice} onCommit={(n) => onChange({ maxPrice: n })} placeholder="∞" />
         </div>
       </Group>
 

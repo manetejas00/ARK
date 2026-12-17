@@ -116,6 +116,23 @@ export function bhkNumbers(text: string): number[] {
   return [...found].filter((n) => n >= 1 && n <= 10).sort((a, b) => a - b);
 }
 
+/** Housing.com locality range, in ₹ per sq ft. Not a flat's price. */
+export function localityRateRange(developmentId?: string): { low: number; high: number } | undefined {
+  const range = developmentId ? research[developmentId]?.range : undefined;
+  if (!range) return undefined;
+  const [low, high] = range.split(/[–-]/).map((part) => Number(part.replace(/[^\d.]/g, "")));
+  if (!Number.isFinite(low) || !Number.isFinite(high) || low <= 0 || high < low) return undefined;
+  return { low, high };
+}
+
+export function rateOverlaps(range: { low: number; high: number } | undefined, min?: number, max?: number): boolean {
+  if (min === undefined && max === undefined) return true;
+  if (!range) return false;
+  if (min !== undefined && range.high < min) return false;
+  if (max !== undefined && range.low > max) return false;
+  return true;
+}
+
 /** Confirmed homes use their bedroom count. Unconfirmed projects use only a stated configuration. */
 export function propertyBhk(p: Property): number[] {
   if (!p.unconfirmed) return p.bedrooms > 0 ? [p.bedrooms] : [];
@@ -145,10 +162,16 @@ export function filterProperties(all: Property[], q: PropertyQuery): Property[] 
     if (q.purpose && p.purpose !== q.purpose) return false;
     if (q.neighborhood && p.neighborhood !== q.neighborhood) return false;
     if (q.types?.length && !q.types.includes(p.type)) return false;
-    if (p.unconfirmed && (q.completion || q.furnished || q.styles?.length || q.minPrice !== undefined || q.maxPrice !== undefined || q.minArea !== undefined || q.maxArea !== undefined || q.baths !== undefined)) return false;
+    if (p.unconfirmed && (q.completion || q.furnished || q.styles?.length || q.minArea !== undefined || q.maxArea !== undefined || q.baths !== undefined)) return false;
     if (q.styles?.length && !q.styles.includes(p.style)) return false;
-    if (q.minPrice !== undefined && p.price < q.minPrice) return false;
-    if (q.maxPrice !== undefined && p.price > q.maxPrice) return false;
+    if (q.minPrice !== undefined || q.maxPrice !== undefined) {
+      if (p.unconfirmed) {
+        if (!rateOverlaps(localityRateRange(p.developmentId), q.minPrice, q.maxPrice)) return false;
+      } else {
+        if (q.minPrice !== undefined && p.price < q.minPrice) return false;
+        if (q.maxPrice !== undefined && p.price > q.maxPrice) return false;
+      }
+    }
     if (q.beds !== undefined && !propertyBhk(p).includes(q.beds)) return false;
     if (q.baths !== undefined && p.bathrooms < q.baths) return false;
     if (q.minArea !== undefined && p.area < q.minArea) return false;

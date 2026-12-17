@@ -6,11 +6,7 @@ import { MapView } from "@/components/atlas/MapView";
 import { useApp } from "@/components/providers/AppProvider";
 import { PUBLIC_AREA_OPTIONS } from "@/data/projects/areas";
 import { featuredDevelopments, type Project } from "@/data/projects/featured-developments";
-
-function hasNumber(value: string) {
-  const digits = value.replace(/[^\d.]/g, "");
-  return digits.length > 0 && Number.isFinite(Number(digits));
-}
+import { localityRateRange, rateOverlaps } from "@/lib/search";
 
 export function ProjectMap({ projects = featuredDevelopments, initialArea = "" }: { projects?: Project[]; initialArea?: string }) {
   const { href } = useApp();
@@ -24,12 +20,7 @@ export function ProjectMap({ projects = featuredDevelopments, initialArea = "" }
     const maxN = max.trim() === "" ? undefined : Number(max);
     return projects.filter((project) => {
       if (area && project.areaSlug !== area) return false;
-      if (minN === undefined && maxN === undefined) return true;
-      if (!hasNumber(project.startingPrice)) return true;
-      const price = Number(project.startingPrice.replace(/[^\d.]/g, ""));
-      if (minN !== undefined && price < minN) return false;
-      if (maxN !== undefined && price > maxN) return false;
-      return true;
+      return rateOverlaps(localityRateRange(project.slug), minN, maxN);
     });
   }, [projects, area, min, max]);
 
@@ -59,15 +50,15 @@ export function ProjectMap({ projects = featuredDevelopments, initialArea = "" }
           </select>
         </label>
         <label className="grid gap-1 text-sm">
-          Minimum budget (₹)
+          Min rate (₹/sq ft)
           <input className="field" inputMode="numeric" value={min} onChange={(event) => setMin(event.target.value.replace(/[^\d]/g, ""))} />
         </label>
         <label className="grid gap-1 text-sm">
-          Maximum budget (₹)
+          Max rate (₹/sq ft)
           <input className="field" inputMode="numeric" value={max} onChange={(event) => setMax(event.target.value.replace(/[^\d]/g, ""))} />
         </label>
       </form>
-      <p className="text-sm text-soft">Projects without confirmed coordinates stay in this list and are not pinned. A budget only excludes a project when its starting price is a confirmed number.</p>
+      <p className="text-sm text-soft">Projects without confirmed coordinates stay in this list and are not pinned. The rate filter uses the published locality range in ₹ per sq ft, not a flat&apos;s price.</p>
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(16rem,0.8fr)]">
         <MapView className="h-[28rem] w-full border border-line lg:h-[36rem]" markers={markers} areas={[]} interactive controls cluster={false} label="Project map" selectedId={selected} onSelect={setSelected} />
         <div className="grid content-start gap-3">

@@ -78,8 +78,8 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
     if (query.neighborhood) { const a = areas.find((x) => x.slug === query.neighborhood); c.push({ id: "n", label: a ? tr(a.name, lang) : query.neighborhood, remove: () => update({ neighborhood: undefined }) }); }
     query.types?.forEach((x) => c.push({ id: `t${x}`, label: t.labels.type[x], remove: () => update({ types: query.types!.filter((y) => y !== x) }) }));
     query.styles?.forEach((x) => c.push({ id: `s${x}`, label: t.labels.style[x], remove: () => update({ styles: query.styles!.filter((y) => y !== x) }) }));
-    if (query.minPrice !== undefined) c.push({ id: "minp", label: `${t.listings.minPrice}: ${f.num(query.minPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ minPrice: undefined }); } });
-    if (query.maxPrice !== undefined) c.push({ id: "maxp", label: `${t.listings.maxPrice}: ${f.num(query.maxPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ maxPrice: undefined }); } });
+    if (query.minPrice !== undefined) c.push({ id: "minp", label: `Min ₹/sq ft: ${f.num(query.minPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ minPrice: undefined }); } });
+    if (query.maxPrice !== undefined) c.push({ id: "maxp", label: `Max ₹/sq ft: ${f.num(query.maxPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ maxPrice: undefined }); } });
     if (query.beds !== undefined) c.push({ id: "b", label: fmt(t.listings.bhk, { n: f.num(query.beds) }), remove: () => update({ beds: undefined }) });
     if (query.baths !== undefined) c.push({ id: "ba", label: `${t.listings.bathrooms}: ${fmt(t.listings.bedsPlus, { n: f.num(query.baths) })}`, remove: () => update({ baths: undefined }) });
     if (query.minArea !== undefined) c.push({ id: "mina", label: `${t.listings.minArea}: ${f.area(query.minArea)}`, remove: () => { setResetKey((n) => n + 1); update({ minArea: undefined }); } });
