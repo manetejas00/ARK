@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Arrow } from "@/components/ui/Arrow";
 import { Contour } from "@/components/ui/Contour";
+import { arkImages } from "@/lib/ark-images";
 import { getDictionary } from "@/lib/i18n";
 import { href, tr, type Locale } from "@/lib/i18n/config";
 import type { HomeData } from "../types";
@@ -39,8 +40,14 @@ export function NextChapter({ data, lang }: { data?: HomeData; lang: Locale }) {
     label: t.items[k].label,
     note: t.items[k].note,
     blurb: t.items[k].blurb,
-    image: guides ? null : photos[k],
+    image: guides && (k === "buy" || k === "sell")
+      ? guideImage(k === "buy" ? arkImages.gardens : arkImages.living)
+      : photos[k],
   }));
+
+  function guideImage(image: typeof arkImages.gardens) {
+    return { src: image.src, alt: tr(image.alt, lang), caption: tr(image.caption, lang) };
+  }
 
   return (
     <section id="next-chapter" aria-labelledby="next-h" className="section relative overflow-hidden bg-forest text-onforest">

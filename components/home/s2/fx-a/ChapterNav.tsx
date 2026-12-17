@@ -13,7 +13,7 @@ export interface ChapterRow {
   label: string;
   note: string;
   blurb: string;
-  image: { src: string; alt: string } | null;
+  image: { src: string; alt: string; caption?: string } | null;
 }
 
 const FINE = "md:[@media(hover:hover)_and_(pointer:fine)]";
@@ -100,7 +100,7 @@ export function ChapterNav({ rows, tagline }: { rows: ChapterRow[]; tagline: str
                   placeRef.current?.(e.currentTarget.parentElement as HTMLElement);
                 }}
                 onBlur={() => setActive(null)}
-                className={`group relative grid grid-cols-[auto_1fr_auto] items-center gap-x-4 gap-y-4 py-6 transition-[padding] duration-500 focus-visible:ps-3 ${FINE}:py-9 md:gap-x-8 md:hover:ps-6 md:py-8`}
+                className={`group relative grid grid-cols-[auto_1fr_auto] ${r.image?.caption ? "md:grid-cols-[auto_1fr_40%_auto]" : ""} items-center gap-x-4 gap-y-4 py-6 transition-[padding] duration-500 focus-visible:ps-3 ${FINE}:py-9 md:gap-x-8 md:hover:ps-6 md:py-8`}
               >
                 <span className="annot !text-onforest/70 md:w-10">{r.k}</span>
                 <span className="grid min-w-0">
@@ -110,16 +110,22 @@ export function ChapterNav({ rows, tagline }: { rows: ChapterRow[]; tagline: str
                   </span>
                   <span className="mt-2 text-sm text-onforest/75 md:text-base">{r.note}</span>
                 </span>
+                {r.image?.caption && (
+                  <span className="relative col-span-3 row-start-2 aspect-[16/9] overflow-hidden md:col-span-1 md:col-start-3 md:row-start-1">
+                    <AtlasImage src={r.image.src} alt={r.image.alt} fill sizes="(min-width:768px) 38vw, 94vw" className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:group-hover:scale-105 motion-safe:group-focus-visible:scale-105" />
+                    <span className="absolute bottom-2 end-2 bg-paper/95 px-2 py-1 text-xs text-ink">{r.image.caption}</span>
+                  </span>
+                )}
                 <span className="grid size-12 place-items-center overflow-hidden rounded-full border border-onforest/50 transition-colors duration-300 group-hover:bg-onforest group-hover:text-forest group-focus-visible:bg-onforest group-focus-visible:text-forest md:size-16">
                   <Arrow className="size-6 transition-transform duration-500 ease-[cubic-bezier(.7,0,.2,1)] group-hover:translate-x-1 group-focus-visible:translate-x-1  " />
                 </span>
 
                 {/* touch / narrow: always-visible photo strip */}
-                <span className={`relative col-span-3 block aspect-[16/6] overflow-hidden bg-onforest/10 ${FINE}:hidden`}>
+                {!r.image?.caption && <span className={`relative col-span-3 block aspect-[16/6] overflow-hidden bg-onforest/10 ${FINE}:hidden`}>
                   {r.image && <AtlasImage src={r.image.src} alt="" fill sizes="(min-width:768px) 90vw, 100vw" className="object-cover" />}
                   <span className="absolute inset-0 bg-gradient-to-t from-forest/60 to-transparent" />
                   <span className="absolute bottom-2 start-3 end-3 text-xs text-onforest/90 text-pretty">{r.blurb}</span>
-                </span>
+                </span>}
               </Link>
             </li>
           ))}
@@ -130,9 +136,9 @@ export function ChapterNav({ rows, tagline }: { rows: ChapterRow[]; tagline: str
           ref={previewRef}
           aria-hidden
           style={{ left: 0, top: 0 }}
-          className={`pointer-events-none absolute z-20 hidden aspect-[4/5] w-[clamp(220px,24vw,360px)] overflow-hidden bg-forest transition-[opacity,scale] duration-500 ${FINE}:block ${active === null ? "scale-90 opacity-0" : "scale-100 opacity-100"}`}
+          className={`pointer-events-none absolute z-20 hidden aspect-[4/5] w-[clamp(220px,24vw,360px)] overflow-hidden bg-forest transition-[opacity,scale] duration-500 ${FINE}:block ${active === null || rows[active].image?.caption ? "scale-90 opacity-0" : "scale-100 opacity-100"}`}
         >
-          {rows.map((r, i) => (
+          {rows.map((r, i) => !r.image?.caption && (
             <div key={r.key} className="absolute inset-0 transition-[clip-path] duration-700 ease-[cubic-bezier(.7,0,.2,1)]" style={wipe(active === i)}>
               {r.image && <AtlasImage src={r.image.src} alt="" fill sizes="360px" className="object-cover" />}
               <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
