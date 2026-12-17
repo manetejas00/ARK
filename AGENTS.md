@@ -10,11 +10,11 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## ARK development workflow
 
-Read the project guidance and inspect the affected route, component, service, or workflow before editing. Use [WEBSITE_SKILLS_REGISTRY.md](WEBSITE_SKILLS_REGISTRY.md) to select guidance for the task and [WEBSITE_SKILLS_USAGE_GUIDE.md](WEBSITE_SKILLS_USAGE_GUIDE.md) for project-specific validation. If a relevant skill is installed, read its complete `SKILL.md` and the references it calls for. Follow the installed Next.js documentation for framework behavior. The registry lists the local fallbacks for unavailable skills.
+Read the project guidance and inspect the affected route, component, service, or workflow before editing. Use [WEBSITE_SKILLS_REGISTRY.md](WEBSITE_SKILLS_REGISTRY.md) to select guidance for the task and [WEBSITE_SKILLS_USAGE_GUIDE.md](WEBSITE_SKILLS_USAGE_GUIDE.md) for project-specific validation. If a relevant skill is installed, read its complete `skills/<name>/SKILL.md` and the references it calls for. Follow the installed Next.js documentation for framework behavior. The registry lists the local fallbacks for unavailable skills.
 
 Keep app changes within the requested scope. Preserve the App Router and `lib/api` boundaries, the demo and remote data paths, and locale behavior. Use the existing CI and Playwright checks for the affected flows. Review the diff and report which checks ran and what blocked any remaining checks.
 
-Project skills live in `.cursor/skills/`. Read the matching `SKILL.md` before frontend, UI, SEO, or Git work. Git, branch, and pull-request work follows `.cursor/skills/git-workflow/SKILL.md` and [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Do not push, merge, or deploy unless the user asks. Architecture and operating docs are listed in [DEVELOPMENT.md](DEVELOPMENT.md).
+Project skills live in `skills/<name>/SKILL.md`. Read the matching skill before frontend, UI, SEO, or Git work. Git, branch, and pull-request work follows [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md) and [GIT_WORKFLOW.md](GIT_WORKFLOW.md). Do not push, merge, or deploy unless the user asks. Architecture and operating docs are listed in [DEVELOPMENT.md](DEVELOPMENT.md).
 
 <!-- BEGIN:nextjs-agent-upgrade -->
 

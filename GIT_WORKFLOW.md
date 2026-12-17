@@ -28,4 +28,4 @@ Push and open a pull request only when asked. Use `gh pr create`. Describe what 
 
 Force push, hard reset, `git clean`, deleting branches, merging into `main`, and skipping hooks.
 
-The agent instructions for this flow are in `.cursor/skills/git-workflow/SKILL.md`.
+The agent instructions for this flow are in [skills/git-workflow/SKILL.md](skills/git-workflow/SKILL.md).

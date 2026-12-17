@@ -23,7 +23,7 @@ AEO content that matches visible text:
 
 Skills:
 
-- `.cursor/skills/seo-audit` for a technical or on-page diagnosis
-- `.cursor/skills/seo-geo-aeo` for an AI-search and answer-engine audit
+- [skills/seo-audit/SKILL.md](skills/seo-audit/SKILL.md) for a technical or on-page diagnosis
+- [skills/seo-geo-aeo/SKILL.md](skills/seo-geo-aeo/SKILL.md) for an AI-search and answer-engine audit
 
 Do not mark Core Web Vitals as passing without a PageSpeed Insights or field report for the deployed URL.

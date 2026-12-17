@@ -6,7 +6,7 @@ Ordered by what the current codebase can support. Nothing here is a commitment t
 
 1. Keep public SEO metadata, sitemap, robots, and JSON-LD covered by `e2e/tests/seo.spec.js`.
 2. Run the existing lint, type-check, build, and Playwright path before a release.
-3. Use `.cursor/skills/` for React performance, UI review, SEO audit, GEO/AEO audit, and Git.
+3. Use `skills/` for React performance, UI review, SEO audit, GEO/AEO audit, and Git.
 
 ## Next, only with a product decision
 
