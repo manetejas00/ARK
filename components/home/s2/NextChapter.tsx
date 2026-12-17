@@ -33,10 +33,10 @@ export function NextChapter({ data, lang }: { data?: HomeData; lang: Locale }) {
   };
 
   const guides = props.length > 0 && props.every(p => p.unconfirmed);
-  const rows: ChapterRow[] = ROUTES.filter(([key]) => !guides || key === "buy" || key === "sell").map(([k, path]) => ({
+  const rows: ChapterRow[] = ROUTES.filter(([key]) => !guides || key === "buy" || key === "sell").map(([k, path], index) => ({
     key: k,
     to: href(lang, path),
-    k: t.items[k].k,
+    k: String(index + 1).padStart(2, "0"),
     label: t.items[k].label,
     note: t.items[k].note,
     blurb: t.items[k].blurb,
