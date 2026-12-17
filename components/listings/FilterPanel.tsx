@@ -98,7 +98,7 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
       <Group title="BHK">
         <div className="flex flex-wrap gap-2">
           <button type="button" className="chip" aria-pressed={query.beds === undefined} onClick={() => onChange({ beds: undefined })}>{t.common.any}</button>
-          {step.map((n) => <button key={n} type="button" className="chip num" aria-pressed={query.beds === n} onClick={() => onChange({ beds: query.beds === n ? undefined : n })}>{fmt(t.listings.bedsPlus, { n: n })}</button>)}
+          {step.slice(0, 4).map((n) => <button key={n} type="button" className="chip num" aria-pressed={query.beds === n} onClick={() => onChange({ beds: query.beds === n ? undefined : n })}>{fmt(t.listings.bhk, { n })}</button>)}
         </div>
       </Group>
       {/* parked: bathrooms, area, furnishing, completion, style, and amenities are off the public filter bar.

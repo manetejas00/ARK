@@ -139,6 +139,7 @@ export const listings = {
   minPrice: "Min price (₹)",
   maxPrice: "Max price (₹)",
   bedrooms: "Bedrooms",
+  bhk: "{n} BHK",
   bathrooms: "Bathrooms",
   areaRange: "Area",
   minArea: "Min area (sq ft)",

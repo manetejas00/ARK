@@ -8,10 +8,50 @@ import { fetchProperties } from "@/lib/api/client";
 import { computeMortgage } from "@/lib/finance";
 import { useAsync, useFormat } from "@/lib/hooks";
 import { tr } from "@/lib/i18n/config";
+import { propertyBhk } from "@/lib/search";
 import { useApp } from "@/components/providers/AppProvider";
 import { AtlasImage } from "@/components/ui/AtlasImage";
 import { Price } from "@/components/property/PropertyBits";
 import { Arrow } from "@/components/ui/Arrow";
+import { CONFIRM, featuredDevelopments } from "@/data/projects/featured-developments";
+import { research } from "@/data/projects/research";
+
+const ADVERTISED_AMENITIES: Record<string, string> = {
+  "aaradhya-parkwood": "Infinity pool advertised. Confirm what the wing includes.",
+  "godrej-reserve": "Landscaped open space and pools are marketed. Confirm what is open at handover.",
+};
+
+function bhkLabel(p: Property): string {
+  const project = p.developmentId ? featuredDevelopments.find((item) => item.slug === p.developmentId) : undefined;
+  if (project && project.bhk !== CONFIRM) return project.bhk;
+  const nums = propertyBhk(p);
+  if (!nums.length) return CONFIRM;
+  if (nums.length === 1) return `${nums[0]} BHK`;
+  return `${nums.slice(0, -1).join(", ")} and ${nums[nums.length - 1]} BHK`;
+}
+
+/** Published project facts. Unit price, area and furnishing stay unconfirmed. */
+function projectFacts(p: Property) {
+  const project = p.developmentId ? featuredDevelopments.find((item) => item.slug === p.developmentId) : undefined;
+  const info = p.developmentId ? research[p.developmentId] : undefined;
+  return {
+    developer: project?.developer ?? CONFIRM,
+    bhk: bhkLabel(p),
+    address: info?.address ?? CONFIRM,
+    rate: info ? `₹${info.average} Housing.com locality average · ₹${info.asking} Square Yards asking` : CONFIRM,
+    amenities: (p.developmentId && ADVERTISED_AMENITIES[p.developmentId]) || CONFIRM,
+    nearby: info?.nearby ?? CONFIRM,
+  };
+}
+
+function shown(p: Property, row: { key: string; cell: (p: Property) => React.ReactNode }) {
+  if (!p.unconfirmed || ["price", "type", "purpose", "location", "developer", "address", "nearby"].includes(row.key)) return row.cell(p);
+  const facts = projectFacts(p);
+  if (row.key === "bedrooms") return facts.bhk;
+  if (row.key === "ppm") return facts.rate;
+  if (row.key === "amenities") return facts.amenities;
+  return CONFIRM;
+}
 
 /** Comparison studio: up to three properties, differences highlighted, remove per column. State persists in localStorage. */
 export function CompareStudio() {
@@ -43,18 +83,21 @@ export function CompareStudio() {
   const rows: Row[] = [
     { key: "price", label: t.compare.row.price, cell: (p) => <Price p={p} className="display h-sm" />, value: (p) => `${p.price}${p.currency}` },
     { key: "location", label: t.compare.row.location, cell: (p) => tr(p.location, lang), value: (p) => p.neighborhood },
+    { key: "developer", label: "Developer", cell: (p) => projectFacts(p).developer, value: (p) => projectFacts(p).developer },
+    { key: "address", label: "Address", cell: (p) => projectFacts(p).address, value: (p) => projectFacts(p).address },
     { key: "type", label: t.compare.row.type, cell: (p) => t.labels.type[p.type], value: (p) => p.type },
     { key: "purpose", label: t.compare.row.purpose, cell: (p) => t.labels.purpose[p.purpose], value: (p) => p.purpose },
     { key: "style", label: t.compare.row.style, cell: (p) => t.labels.style[p.style], value: (p) => p.style },
-    { key: "bedrooms", label: t.compare.row.bedrooms, cell: (p) => (p.type === "land" ? "—" : f.num(p.bedrooms)), value: (p) => String(p.bedrooms) },
+    { key: "bedrooms", label: t.compare.row.bedrooms, cell: (p) => (p.unconfirmed ? projectFacts(p).bhk : p.type === "land" ? "—" : f.num(p.bedrooms)), value: (p) => (p.unconfirmed ? projectFacts(p).bhk : String(p.bedrooms)) },
     { key: "bathrooms", label: t.compare.row.bathrooms, cell: (p) => (p.type === "land" ? "—" : f.num(p.bathrooms)), value: (p) => String(p.bathrooms) },
     { key: "area", label: t.compare.row.area, cell: (p) => f.area(p.area), value: (p) => String(p.area) },
-    { key: "ppm", label: t.compare.row.pricePerM2, cell: (p) => (p.area > 0 ? f.money(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M)), p.currency) : "—"), value: (p) => (p.area > 0 ? String(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M))) : "") },
+    { key: "ppm", label: t.compare.row.pricePerM2, cell: (p) => (p.unconfirmed ? projectFacts(p).rate : p.area > 0 ? f.money(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M)), p.currency) : "—"), value: (p) => (p.unconfirmed ? projectFacts(p).rate : p.area > 0 ? String(Math.round(p.price / (p.area * SQ_FT_PER_SQ_M))) : "") },
     { key: "completion", label: t.compare.row.completion, cell: (p) => t.labels.completion[p.completion], value: (p) => p.completion },
     { key: "availability", label: t.compare.row.availability, cell: (p) => t.labels.availability[p.availability], value: (p) => p.availability },
     { key: "furnished", label: t.compare.row.furnished, cell: (p) => t.labels.furnished[p.furnished], value: (p) => p.furnished },
     { key: "monthly", label: t.compare.row.monthly, cell: (p) => <>{monthly(p)}<span className="annot ms-1">{p.purpose === "rent" ? t.common.perMonth : "*"}</span></>, value: (p) => monthly(p) },
-    { key: "amenities", label: t.compare.row.amenities, cell: (p) => <ul className="flex flex-wrap gap-1">{p.amenities.map((a) => <li key={a} className="annot border border-line px-1.5 py-0.5">{t.labels.amenity[a]}</li>)}</ul>, value: (p) => [...p.amenities].sort().join("|") },
+    { key: "amenities", label: t.compare.row.amenities, cell: (p) => (p.unconfirmed ? projectFacts(p).amenities : <ul className="flex flex-wrap gap-1">{p.amenities.map((a) => <li key={a} className="annot border border-line px-1.5 py-0.5">{t.labels.amenity[a]}</li>)}</ul>), value: (p) => (p.unconfirmed ? projectFacts(p).amenities : [...p.amenities].sort().join("|")) },
+    { key: "nearby", label: "Around the project", cell: (p) => projectFacts(p).nearby, value: (p) => projectFacts(p).nearby },
   ];
   const cols = items.length;
 
@@ -96,14 +139,14 @@ export function CompareStudio() {
                     <span className="label !mb-0">{r.label}</span>
                     {differs && <span className="annot mt-1 block !text-copper">{t.compare.differs}</span>}
                   </th>
-                  {items.map((p) => <td key={p.id} className="border-s border-line p-3 align-top">{p.unconfirmed && !["price", "type", "purpose", "location"].includes(r.key) ? "Unconfirmed" : r.cell(p)}</td>)}
+                  {items.map((p) => <td key={p.id} className="border-s border-line p-3 align-top">{shown(p, r)}</td>)}
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className="annot mt-3">* {t.compare.monthlyNote}</p>
+      <p className="annot mt-3">* {t.compare.monthlyNote} A locality rate is not the price of a flat. Confirm every unit detail with the developer.</p>
     </div>
   );
 }

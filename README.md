@@ -203,9 +203,14 @@ Deployed on **Vercel** at **https://new-real-estate-jade.vercel.app**. Import th
 
 ## Documentation
 
-- [`docs/BACKEND_INTEGRATION.md`](docs/BACKEND_INTEGRATION.md) — API contracts, endpoints, environment variables and how to connect a real backend.
-- [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md) — conventions for Cache Components, i18n/RTL, design tokens and shared components.
-- [`IMPLEMENTATION_STATUS.md`](IMPLEMENTATION_STATUS.md) — what is done, how it was validated, and known limitations.
+The maintained product in this checkout is ARK: English at the site root, with Mumbai and Mira Bhayandar projects. Sections above still describe the upstream Atlas Estates demo.
+
+- [`DEVELOPMENT.md`](DEVELOPMENT.md) — how to work in this repo.
+- [`ARCHITECTURE.md`](ARCHITECTURE.md) — current request path and boundaries.
+- [`PROJECT_AUDIT.md`](PROJECT_AUDIT.md) — stack audit.
+- [`GIT_WORKFLOW.md`](GIT_WORKFLOW.md), [`SECURITY.md`](SECURITY.md), [`TESTING.md`](TESTING.md), [`DEPLOYMENT.md`](DEPLOYMENT.md), [`SEO_GEO_AEO.md`](SEO_GEO_AEO.md), [`SKILLS_INVENTORY.md`](SKILLS_INVENTORY.md).
+- [`docs/BACKEND_INTEGRATION.md`](docs/BACKEND_INTEGRATION.md) — API contracts and the remote adapter.
+- [`docs/DEV_GUIDE.md`](docs/DEV_GUIDE.md) — tokens and shared components. Its Arabic route notes are historical.
 
 ## License
 

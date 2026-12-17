@@ -4,6 +4,8 @@ import {
   type PropertyType, type SortKey,
 } from "@/lib/api/types";
 import { publicAreas as neighborhoods } from "@/data/projects/areas";
+import { CONFIRM, featuredDevelopments } from "@/data/projects/featured-developments";
+import { research } from "@/data/projects/research";
 // parked: import { neighborhoods } from "@/data/demo/neighborhoods";
 
 /** Isomorphic helpers shared by the URL layer, the UI and the API service. */
@@ -98,10 +100,35 @@ export function activeFilterKeys(q: PropertyQuery): (keyof PropertyQuery)[] {
 
 const norm = (s: string) => s.toLowerCase().normalize("NFKD");
 
+const BHK_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, four: 4, five: 5 };
+
+/** Configurations named in published project copy, such as "1 and 2 BHK" or "three-bedroom". */
+export function bhkNumbers(text: string): number[] {
+  const found = new Set<number>();
+  const lower = text.toLowerCase();
+  for (const match of lower.matchAll(/(\d+)\s*(?:and\s+(\d+)\s*)?bhk\b/g)) {
+    found.add(Number(match[1]));
+    if (match[2]) found.add(Number(match[2]));
+  }
+  for (const match of lower.matchAll(/\b(one|two|three|four|five)[\s-]bedroom\b/g)) {
+    found.add(BHK_WORDS[match[1]]);
+  }
+  return [...found].filter((n) => n >= 1 && n <= 10).sort((a, b) => a - b);
+}
+
+/** Confirmed homes use their bedroom count. Unconfirmed projects use only a stated configuration. */
+export function propertyBhk(p: Property): number[] {
+  if (!p.unconfirmed) return p.bedrooms > 0 ? [p.bedrooms] : [];
+  const project = p.developmentId ? featuredDevelopments.find((item) => item.slug === p.developmentId) : undefined;
+  if (project && project.bhk !== CONFIRM) return bhkNumbers(project.bhk);
+  const description = p.developmentId ? research[p.developmentId]?.description : undefined;
+  return description ? bhkNumbers(description) : [];
+}
+
 function textScore(p: Property, q: string): number {
   const hood = neighborhoods.find((h) => h.slug === p.neighborhood);
   const hay = norm(
-    [p.title.en, p.location.en, p.ref, p.type, p.style, hood?.name.en].filter(Boolean).join(" "),
+    [p.title.en, p.location.en, p.ref, p.type, p.style, hood?.name.en, ...propertyBhk(p).map((n) => `${n} bhk`)].filter(Boolean).join(" "),
   );
   const terms = norm(q).split(/\s+/).filter(Boolean);
   let score = 0;
@@ -118,11 +145,11 @@ export function filterProperties(all: Property[], q: PropertyQuery): Property[] 
     if (q.purpose && p.purpose !== q.purpose) return false;
     if (q.neighborhood && p.neighborhood !== q.neighborhood) return false;
     if (q.types?.length && !q.types.includes(p.type)) return false;
-    if (p.unconfirmed && (q.completion || q.furnished || q.styles?.length || q.minPrice !== undefined || q.maxPrice !== undefined || q.minArea !== undefined || q.maxArea !== undefined || q.beds !== undefined || q.baths !== undefined)) return false;
+    if (p.unconfirmed && (q.completion || q.furnished || q.styles?.length || q.minPrice !== undefined || q.maxPrice !== undefined || q.minArea !== undefined || q.maxArea !== undefined || q.baths !== undefined)) return false;
     if (q.styles?.length && !q.styles.includes(p.style)) return false;
     if (q.minPrice !== undefined && p.price < q.minPrice) return false;
     if (q.maxPrice !== undefined && p.price > q.maxPrice) return false;
-    if (q.beds !== undefined && p.bedrooms < q.beds) return false;
+    if (q.beds !== undefined && !propertyBhk(p).includes(q.beds)) return false;
     if (q.baths !== undefined && p.bathrooms < q.baths) return false;
     if (q.minArea !== undefined && p.area < q.minArea) return false;
     if (q.maxArea !== undefined && p.area > q.maxArea) return false;

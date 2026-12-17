@@ -95,7 +95,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
           ]),
         ]}
       />
-      {project ? <ProjectGuide project={project} selling={p.purpose === "sell"} /> : (
+      {project ? <ProjectGuide project={project} selling={p.purpose === "sell"} property={p} /> : (
       <article className="pd-root">
         <PropertyHero />
         <SectionIndex items={sections} />

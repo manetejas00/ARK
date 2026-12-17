@@ -118,7 +118,10 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
           </div>
           <div className="flex items-center justify-between gap-2">
             <Price p={p} compact className="font-semibold" />
-            <Specs p={p} className="!text-xs" />
+            <div className="flex min-w-0 items-center justify-end gap-3">
+              <Specs p={p} className="!text-xs" />
+              <Link href={url} className="relative z-10 shrink-0 text-sm underline underline-offset-4" onClick={(e) => e.stopPropagation()}>{t.common.details}</Link>
+            </div>
           </div>
         </div>
       </article>

@@ -57,7 +57,7 @@ export async function ListingsShell({ langParam, kind }: { langParam: string; ki
         itemListJsonLd(title, first.items.map((property) => ({ name: tr(property.title, lang), path: href(lang, `/properties/${property.slug}`) }))),
       ]} />
       <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
-      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={first.items.some(p => p.unconfirmed) ? "Browse by locality. Projects without confirmed unit details are excluded from budget, size and bedroom filters." : t.listings.intro} />
+      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={first.items.some(p => p.unconfirmed) ? "Browse by locality. A BHK filter matches only configurations the project already states. Budget and size filters skip projects whose price or area is unconfirmed." : t.listings.intro} />
       <Suspense fallback={<Fallback items={first.items} />}>
         <ListingsExperience areas={areas} lockPurpose={PURPOSE[kind]} initial={{ key: initialKey, data: first }} />
       </Suspense>

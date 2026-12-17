@@ -11,7 +11,7 @@ import { tr } from "@/lib/i18n/config";
 
 export function ExpandConcept() {
   const { openLightbox } = usePropertyDetail();
-  return <button type="button" className="btn btn-sm absolute bottom-3 end-3 bg-paper" onClick={() => openLightbox(0)}>Enlarge AI concept</button>;
+  return <button type="button" className="btn btn-sm absolute bottom-3 end-3 bg-paper text-ink hover:bg-ink hover:text-paper" onClick={() => openLightbox(0)}>Enlarge AI concept</button>;
 }
 
 /** Primary calls to action: viewing, contact agent, request information. */
