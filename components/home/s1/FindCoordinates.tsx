@@ -17,10 +17,17 @@ import { ContourBg } from "./ContourBg";
 
 const PRICE_STEPS = [5_000_000, 7_500_000, 10_000_000, 15_000_000, 25_000_000, 50_000_000, 100_000_000, 200_000_000, 400_000_000];
 
+const STATUS_OPTIONS = [
+  { value: "", label: "All Properties" },
+  { value: "available", label: "Available for Sale" },
+  { value: "sold", label: "Sold Properties" },
+] as const;
+
 export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
   const { t, lang, href } = useApp();
   const f = useFormat();
   const router = useRouter();
+  const [status, setStatus] = useState<(typeof STATUS_OPTIONS)[number]["value"]>("");
   const [hood, setHood] = useState("");
   const [type, setType] = useState("");
   const [min, setMin] = useState("");
@@ -28,9 +35,13 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
 
   const counts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const p of data.properties) m.set(p.neighborhood, (m.get(p.neighborhood) ?? 0) + 1);
+    for (const p of data.properties) {
+      if (!status || p.availability === status) {
+        m.set(p.neighborhood, (m.get(p.neighborhood) ?? 0) + 1);
+      }
+    }
     return m;
-  }, [data.properties]);
+  }, [data.properties, status]);
   const total = useMemo(() => [...counts.values()].reduce((a, b) => a + b, 0), [counts]);
 
   const steps = PRICE_STEPS;
@@ -40,12 +51,13 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const q = serializeQuery({
+      availability: status || undefined,
       neighborhood: hood || undefined,
       types: type ? [type as PropertyType] : undefined,
       minPrice: min ? Number(min) : undefined,
       maxPrice: max ? Number(max) : undefined,
     });
-    router.push(`${href("/properties")}?${q.toString()}`);
+    router.push(`${href("/properties")}${q.size ? `?${q}` : ""}`);
   };
 
   const h = t.home.coordinates;
@@ -64,6 +76,18 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
         </Reveal>
 
         <form onSubmit={onSubmit} action={href("/properties")} method="get" className="grid gap-6 border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-8" aria-label={h.formLabel}>
+          <fieldset className="grid gap-2">
+            <legend className="label">Property status</legend>
+            <div className="grid grid-cols-3 divide-x divide-line border border-ink">
+              {STATUS_OPTIONS.map(({ value, label }) => (
+                <label key={value} className={`flex min-h-12 cursor-pointer items-center justify-center px-1.5 py-2 text-center text-xs font-semibold transition-colors focus-within:z-10 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-copper sm:px-3 sm:text-sm ${status === value ? "bg-ink text-paper" : "hover:bg-paper2"}`}>
+                  <input type="radio" name="availability" value={value} checked={status === value} onChange={() => setStatus(value)} className="sr-only" />
+                  {label}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="fc-hood" className="label">{t.listings.location}</label>
