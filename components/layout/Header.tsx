@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -73,10 +74,12 @@ export function Header() {
     <>
       <header className="sticky top-0 z-50 border-b border-line bg-paper safe-t" style={{ height: "var(--header-h)" }}>
         <div className="wrap flex h-full items-center justify-between gap-4">
-          <Link href={href("/")} className="flex items-baseline gap-2">
-            <span className="display text-xl tracking-[0.18em] sm:text-2xl" dir="ltr">{t.common.brand}</span>
-            <span className="annot hidden !text-copper sm:inline">{"Real Estate"}</span>
-            <span className="sr-only"> — {t.nav.home}</span>
+          <Link href={href("/")} className="flex shrink-0 items-center gap-2" aria-label={`ARK Infra Groups - ${t.nav.home}`}>
+            <Image src="/brand/ark-mark.webp" alt="" width={40} height={40} className="size-9 sm:size-10" unoptimized />
+            <span className="grid gap-0.5 leading-none" dir="ltr">
+              <span className="display text-lg tracking-[0.12em] sm:text-xl">ARK</span>
+              <span className="text-[10px] font-medium uppercase tracking-wide text-soft">Infra Groups</span>
+            </span>
           </Link>
 
           <nav aria-label={t.nav.primary} className="hidden items-center gap-6 lg:flex">
