@@ -36,12 +36,13 @@ function Group({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = false }: {
+export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = false, sampleCatalogue = false }: {
   query: PropertyQuery;
   onChange: (patch: Partial<PropertyQuery>) => void;
   areas: Neighborhood[];
   resetKey: number;
   hidePurpose?: boolean;
+  sampleCatalogue?: boolean;
 }) {
   const { t, lang } = useApp();
   const qTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -88,11 +89,19 @@ export function FilterPanel({ query, onChange, areas, resetKey, hidePurpose = fa
       </Group>
       */}
 
-      <Group title="Rate">
-        <p className="mb-2 text-sm text-soft">₹ per sq ft in the locality. A match means the published range overlaps this band, not that a flat is priced here.</p>
+      {sampleCatalogue && <Group title={t.listings.propertyType}>
+        <div className="flex flex-wrap gap-2">
+          {(["apartment", "land", "commercial"] as const).map((type) => (
+            <button key={type} type="button" className="chip" aria-pressed={!!query.types?.includes(type)} onClick={() => onChange({ types: toggle(query.types, type) })}>{t.labels.type[type]}</button>
+          ))}
+        </div>
+      </Group>}
+
+      <Group title={sampleCatalogue ? "Sample price" : "Rate"}>
+        {!sampleCatalogue && <p className="mb-2 text-sm text-soft">₹ per sq ft in the locality. A match means the published range overlaps this band, not that a flat is priced here.</p>}
         <div className="grid grid-cols-2 gap-3">
-          <NumInput resetKey={resetKey} label="Min (₹/sq ft)" value={query.minPrice} onCommit={(n) => onChange({ minPrice: n })} placeholder="0" />
-          <NumInput resetKey={resetKey} label="Max (₹/sq ft)" value={query.maxPrice} onCommit={(n) => onChange({ maxPrice: n })} placeholder="∞" />
+          <NumInput resetKey={resetKey} label={sampleCatalogue ? "Min (₹)" : "Min (₹/sq ft)"} value={query.minPrice} onCommit={(n) => onChange({ minPrice: n })} placeholder="0" />
+          <NumInput resetKey={resetKey} label={sampleCatalogue ? "Max (₹)" : "Max (₹/sq ft)"} value={query.maxPrice} onCommit={(n) => onChange({ maxPrice: n })} placeholder="∞" />
         </div>
       </Group>
 

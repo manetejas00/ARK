@@ -1,3 +1,4 @@
+import { InquiryForm, ViewingForm } from "@/components/forms/forms";
 import { ProjectGuide } from "@/components/property/ProjectGuide";
 import { getFeaturedDevelopment } from "@/lib/api/developments";
 import { ParkedNotice } from "@/components/ui/ParkedNotice";
@@ -11,7 +12,6 @@ import { getDevelopment, listFeaturedDevelopments } from "@/lib/api/developments
 import { getDictionary } from "@/lib/i18n";
 import { href, isLocale, locales, tr } from "@/lib/i18n/config";
 import { PARKED_PROPERTY_SLUGS } from "@/data/demo/properties";
-import { catalogueProperties } from "@/data/projects/catalogue-properties";
 import { PropertyCard } from "@/components/property/PropertyCard";
 import { PropertyDetailProvider } from "@/components/property/PropertyDetailContext";
 import { PropertyHero } from "@/components/property/PropertyHero";
@@ -31,8 +31,8 @@ import "@/components/property/property-fx.css";
 export const ensureStatic = "navigation";
 
 export async function generateStaticParams() {
-  const slugs = [...PARKED_PROPERTY_SLUGS, ...catalogueProperties.map((property) => property.slug)];
-  return locales.flatMap((lang) => slugs.map((slug) => ({ lang, slug })));
+  const slugs = new Set([...PARKED_PROPERTY_SLUGS, ...await getPropertySlugs()]);
+  return locales.flatMap((lang) => Array.from(slugs, (slug) => ({ lang, slug })));
 }
 
 export async function generateMetadata({ params }: PageProps<"/[lang]/properties/[slug]">): Promise<Metadata> {
@@ -54,6 +54,7 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/properties
     description,
     path: `/properties/${p.slug}`,
     canonicalWhenConfigured: true,
+    index: !p.isDemo,
     socialTitle: `${title} — ARK`,
     images: cover ? [{ url: cover.src, width: cover.width, height: cover.height, alt: tr(cover.alt, lang) }] : undefined,
   });
@@ -87,7 +88,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
     <PropertyDetailProvider property={p} agent={agent}>
       <JsonLd
         data={[
-          listingJsonLd(p, lang),
+          ...(!p.isDemo ? [listingJsonLd(p, lang)] : []),
           breadcrumbJsonLd([
             [t.nav.home, href(lang, "/")],
             [t.nav.listings, href(lang, "/properties")],
@@ -100,6 +101,21 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
         <PropertyHero />
         <SectionIndex items={sections} />
         <PropertyGallery />
+        {p.slug === "man-opus" && <section className="wrap py-12" aria-labelledby="man-opus-flats">
+          <h2 className="display h-md" id="man-opus-flats">MAN Opus flat configurations</h2>
+          <p className="mt-3 max-w-prose text-soft">MAN Realty lists 1, 1.5 and 2 BHK flats in Mira Road East. The developer describes a clubhouse, gym, play area and high-speed lifts. The figures below illustrate possible listings. Ask ARK to confirm the carpet area, price and availability of a specific flat.</p>
+          <table className="mt-5 w-full max-w-2xl text-start text-sm">
+            <thead><tr className="border-b border-line text-start">
+              <th className="py-3 text-start" scope="col">Configuration</th>
+              <th className="py-3 text-start" scope="col">Sample carpet area</th>
+              <th className="py-3 text-start" scope="col">Sample asking price</th>
+            </tr></thead>
+            <tbody>{[["1 BHK", "420", "75 lakh"], ["1.5 BHK", "530", "92 lakh"], ["2 BHK", "690", "1.15 crore"]].map(([type, area, price]) => (
+              <tr key={type} className="border-b border-line"><th scope="row" className="py-3 text-start font-medium">{type}</th><td>{area} sq ft</td><td>{"₹"}{price}</td></tr>
+            ))}</tbody>
+          </table>
+          <a className="mt-5 inline-block underline underline-offset-4" href="https://www.manrealty.in/man_opus.html">See the developer's project details and floor plans</a>
+        </section>}
         <div className="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">
             <EssentialsSection p={p} lang={lang} num={nums.essentials} />
@@ -112,6 +128,20 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
           </div>
           <div className="hidden pt-24 lg:block"><SideCard /></div>
         </div>
+        {p.purpose === "sale" && p.availability === "available" && !p.unconfirmed && (
+          <div className="wrap grid gap-8 py-12 md:grid-cols-2">
+            <section className="scroll-mt-28 border border-line bg-surface p-5" id="purchase-enquiry" aria-labelledby="enquiry-heading">
+              <h2 className="display h-sm mb-4" id="enquiry-heading">Purchase enquiry</h2>
+              {p.isDemo && <p className="mb-4 text-sm text-soft">This listing uses sample details. Form delivery depends on the configured enquiry service.</p>}
+              <InquiryForm kind="details" propertyId={p.id} agentId={agent?.id || undefined} />
+            </section>
+            <section className="scroll-mt-28 border border-line bg-surface p-5" id="site-visit" aria-labelledby="site-visit-heading">
+              <h2 className="display h-sm mb-4" id="site-visit-heading">Schedule site visit</h2>
+              <p className="mb-4 text-sm text-soft">Choose a preferred date and time. A request does not confirm an appointment.</p>
+              <ViewingForm propertyId={p.id} />
+            </section>
+          </div>
+        )}
         <div className="wrap"><AgentBlock /></div>
         {similar.length > 0 && (
           <section aria-labelledby="similar-h" className="wrap section border-t border-line">
@@ -125,7 +155,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
           </section>
         )}
       </article>)}
-      <MobileActionBar />
+      {p.availability !== "sold" && <MobileActionBar />}
     </PropertyDetailProvider>
   );
 }

@@ -14,14 +14,14 @@ import { JsonLd, breadcrumbJsonLd, itemListJsonLd } from "@/lib/seo/jsonld";
 import { pageMetadata } from "@/lib/seo/metadata";
 import { ListingsExperience } from "./ListingsExperience";
 
-type Kind = "all" | "buy" | "rent" | "sell";
-const PURPOSE: Record<Kind, Purpose | undefined> = { all: undefined, buy: "sale", rent: "rent", sell: "sell" };
-const PATH: Record<Kind, string> = { all: "properties", buy: "buy", rent: "rent", sell: "sell" };
+type Kind = "all" | "rent";
+const PURPOSE: Record<Kind, Purpose | undefined> = { all: undefined, rent: "rent" };
+const PATH: Record<Kind, string> = { all: "properties", rent: "rent" };
 
 export async function listingsMetadata(langParam: string, kind: Kind): Promise<Metadata> {
   if (!isLocale(langParam)) return {};
   const t = getDictionary(langParam);
-  const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.nav.listings;
+  const title = kind === "rent" ? t.listings.titleRent : t.nav.listings;
   const path = PATH[kind];
   return pageMetadata({ lang: langParam, title, description: t.listings.intro, path: `/${path}` });
 }
@@ -44,22 +44,26 @@ export async function ListingsShell({ langParam, kind }: { langParam: string; ki
   const t = getDictionary(lang);
   // parked: sample neighbourhood essays are not the public location filter.
   // const areas = await listNeighborhoods();
-  const areas = publicAreas;
   const first = await listProperties({ purpose: PURPOSE[kind], pageSize: 12 });
+  const sample = first.items.some((p) => p.isDemo);
+  const areas = sample ? publicAreas.filter((a) => first.items.some((p) => p.neighborhood === a.slug)) : publicAreas;
   const initialKey = serializeQuery({ purpose: PURPOSE[kind], page: 1, pageSize: 12 }).toString();
-  const title = kind === "buy" ? t.listings.titleBuy : kind === "rent" ? t.listings.titleRent : kind === "sell" ? "Properties to sell" : t.listings.title;
+  const title = kind === "rent" ? t.listings.titleRent : t.nav.listings;
+  const intro = sample
+    ? "Browse flats, land and commercial buildings. Sample transactions, prices and illustrations are marked throughout the catalogue."
+    : t.listings.intro;
   const path = `/${PATH[kind]}`;
   const crumbs: [string, string][] = [[t.nav.home, href(lang, "/")], [title, href(lang, path)]];
   return (
     <>
       <JsonLd data={[
         breadcrumbJsonLd(crumbs),
-        itemListJsonLd(title, first.items.map((property) => ({ name: tr(property.title, lang), path: href(lang, `/properties/${property.slug}`) }))),
+        itemListJsonLd(title, first.items.filter((p) => !p.isDemo).map((property) => ({ name: tr(property.title, lang), path: href(lang, `/properties/${property.slug}`) }))),
       ]} />
       <Breadcrumbs label={t.property.breadcrumb} items={crumbs.map(([name, href]) => ({ name, href }))} />
-      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={first.items.some(p => p.unconfirmed) ? "Browse by locality. A BHK filter matches stated configurations. The rate filter uses the published locality range in ₹ per sq ft, not a flat's price." : t.listings.intro} />
+      <PageHeader eyebrow={t.listings.eyebrowAll} title={title} intro={intro} />
       <Suspense fallback={<Fallback items={first.items} />}>
-        <ListingsExperience areas={areas} lockPurpose={PURPOSE[kind]} initial={{ key: initialKey, data: first }} />
+        <ListingsExperience areas={areas} lockPurpose={PURPOSE[kind]} initial={{ key: initialKey, data: first }} sampleCatalogue={sample} />
       </Suspense>
     </>
   );

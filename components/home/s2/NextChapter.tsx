@@ -8,9 +8,8 @@ import type { HomeData } from "../types";
 import { ChapterNav, type ChapterRow } from "./fx-a/ChapterNav";
 
 const ROUTES = [
-  ["buy", "/buy"],
+  ["listings", "/properties"],
   ["rent", "/rent"],
-  ["sell", "/sell"],
   ["landlords", "/landlords"],
   ["developers", "/developments"],
 ] as const;
@@ -25,23 +24,23 @@ export function NextChapter({ data, lang }: { data?: HomeData; lang: Locale }) {
   const pick = (p?: (typeof props)[number]) => (p?.images[0] ? { src: p.images[0].src, alt: tr(p.images[0].alt, lang) } : null);
   const dev = data?.developments[0]?.images[0];
   const photos = {
-    buy: pick(sale[0] ?? props[0]),
+    listings: pick(sale[0] ?? props[0]),
     rent: pick(rent[0] ?? props[1]),
-    sell: pick(sale[1] ?? sale[0] ?? props[2]),
     landlords: pick(rent[1] ?? rent[0] ?? props[3]),
     developers: dev ? { src: dev.src, alt: tr(dev.alt, lang) } : pick(sale[2] ?? props[4]),
   };
 
   const guides = props.length > 0 && props.every(p => p.unconfirmed);
-  const rows: ChapterRow[] = ROUTES.filter(([key]) => !guides || key === "buy" || key === "sell").map(([k, path], index) => ({
+  const catalogueOnly = guides || props.some((p) => p.isDemo);
+  const rows: ChapterRow[] = ROUTES.filter(([key]) => !catalogueOnly || key === "listings").map(([k, path], index) => ({
     key: k,
     to: href(lang, path),
     k: String(index + 1).padStart(2, "0"),
-    label: t.items[k].label,
-    note: t.items[k].note,
-    blurb: t.items[k].blurb,
-    image: guides && (k === "buy" || k === "sell")
-      ? guideImage(k === "buy" ? arkImages.gardens : arkImages.living)
+    label: k === "listings" ? "Properties" : t.items[k].label,
+    note: k === "listings" ? "Flats, land and buildings" : t.items[k].note,
+    blurb: k === "listings" ? "Browse properties for sale and recent sample transactions." : t.items[k].blurb,
+    image: guides && k === "listings"
+      ? guideImage(arkImages.gardens)
       : photos[k],
   }));
 
@@ -56,7 +55,7 @@ export function NextChapter({ data, lang }: { data?: HomeData; lang: Locale }) {
         <header className="grid gap-4">
           <div className="annot flex items-baseline gap-4 !text-onforest/70"><span>{t.num}</span><span>{t.eyebrow}</span></div>
           <h2 id="next-h" className="display h-xl max-w-[14ch] text-balance">{t.title}</h2>
-          <p className="max-w-[48ch] text-onforest/80">{guides ? "Browse a project as a buyer or prepare to sell your home." : t.intro}</p>
+          <p className="max-w-[48ch] text-onforest/80">{guides ? "Explore residential and commercial properties." : t.intro}</p>
         </header>
 
         <ChapterNav rows={rows} tagline={t.tagline} />

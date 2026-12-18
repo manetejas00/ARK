@@ -51,7 +51,7 @@ export function siteJsonLd(lang: Locale): Json[] {
 
 const ACCOMMODATION: Record<Property["type"], string> = {
   villa: "House", house: "House", townhouse: "House", apartment: "Apartment",
-  penthouse: "Apartment", residence: "Residence", land: "Place",
+  penthouse: "Apartment", residence: "Residence", land: "Place", commercial: "Place",
 };
 
 /** RealEstateListing for a property detail page, built only from the (sample) listing data. */
@@ -79,7 +79,7 @@ export function listingJsonLd(p: Property, lang: Locale): Json {
       price: p.price,
       priceCurrency: p.currency,
       businessFunction: p.purpose === "rent" ? "http://purl.org/goodrelations/v1#LeaseOut" : "http://purl.org/goodrelations/v1#Sell",
-      availability: p.availability === "available" ? "https://schema.org/InStock" : p.availability === "coming-soon" ? "https://schema.org/PreOrder" : "https://schema.org/LimitedAvailability",
+      availability: p.availability === "sold" ? "https://schema.org/SoldOut" : p.availability === "available" ? "https://schema.org/InStock" : p.availability === "coming-soon" ? "https://schema.org/PreOrder" : "https://schema.org/LimitedAvailability",
       ...(p.purpose === "rent" && p.pricePeriod
         ? { priceSpecification: { "@type": "UnitPriceSpecification", price: p.price, priceCurrency: p.currency, unitCode: p.pricePeriod === "year" ? "ANN" : "MON" } }
         : {}),

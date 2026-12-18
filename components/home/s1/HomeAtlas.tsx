@@ -19,7 +19,7 @@ import type { HomeData } from "../types";
 import { coordLabel } from "./pick";
 import { publicAreas } from "@/data/projects/areas";
 
-type Filter = "all" | "sale" | "sell";
+type Filter = "all" | "available" | "sold";
 
 export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
   const { t, lang, href } = useApp();
@@ -30,7 +30,7 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
   const [selectedId, setSelectedId] = useState<string | null>(() => (data.properties.find((p) => p.featured) ?? data.properties[0])?.id ?? null);
   const [area, setArea] = useState<string | null>(null);
 
-  const visible = useMemo(() => data.properties.filter((p) => filter === "all" || p.purpose === filter), [data.properties, filter]);
+  const visible = useMemo(() => data.properties.filter((p) => filter === "all" || p.availability === filter), [data.properties, filter]);
   const markers = useMemo<MapMarker[]>(
     () => visible.map((p) => ({ id: p.id, ...p.geo, neighborhood: p.neighborhood, approximate: p.isDemo || !!p.unconfirmed, label: p.unconfirmed ? tr(p.title, lang) : f.money(p.price, p.currency, { compact: true }), title: tr(p.title, lang) })),
     [visible, f, lang],
@@ -54,9 +54,9 @@ export function HomeAtlas({ data }: { data: HomeData; lang: Locale }) {
           <div className="reveal"><SectionHead num="C / 03" eyebrow={h.eyebrow} title={<span id="atlas-title">{h.title}</span>} intro={h.intro} /></div>
           <div className="reveal flex flex-wrap items-center gap-3">
             <div className="flex gap-1.5" role="group" aria-label={t.listings.purpose}>
-              {(["all", "sale", "sell"] as const).map((k) => (
+              {(["all", "available", "sold"] as const).map((k) => (
                 <button key={k} type="button" className="chip" aria-pressed={filter === k} onClick={() => { setFilter(k); setSelectedId(null); }}>
-                  {k === "all" ? t.common.all : k === "sale" ? t.labels.purpose.saleShort : t.labels.purpose.sellShort}
+                  {k === "all" ? t.common.all : t.labels.availability[k]}
                 </button>
               ))}
             </div>

@@ -33,11 +33,13 @@ const COMPLETIONS: Completion[] = ["ready", "under-construction", "off-plan"];
 
 export function parseQuery(raw: Raw): PropertyQuery {
   const purpose = get(raw, "purpose");
+  const availability = get(raw, "availability");
   const sort = get(raw, "sort") as SortKey | undefined;
   const furn = get(raw, "furnished") as Furnished | undefined;
   const comp = get(raw, "completion") as Completion | undefined;
   return {
     purpose: purpose === "sale" || purpose === "rent" || purpose === "sell" ? purpose : undefined,
+    availability: availability === "available" || availability === "sold" || availability === "under-offer" || availability === "coming-soon" ? availability : undefined,
     q: get(raw, "q")?.trim() || undefined,
     neighborhood: get(raw, "neighborhood") || undefined,
     types: list<PropertyType>(get(raw, "type"), PROPERTY_TYPES),
@@ -67,6 +69,7 @@ export function serializeQuery(q: PropertyQuery): URLSearchParams {
     p.set(k, Array.isArray(v) ? v.join(",") : String(v));
   };
   set("purpose", q.purpose);
+  set("availability", q.availability);
   set("q", q.q);
   set("neighborhood", q.neighborhood);
   set("type", q.types);
@@ -91,7 +94,7 @@ export function serializeQuery(q: PropertyQuery): URLSearchParams {
 
 /** Number of active filters (excluding purpose / sort / paging). */
 export function activeFilterKeys(q: PropertyQuery): (keyof PropertyQuery)[] {
-  const keys: (keyof PropertyQuery)[] = ["q", "neighborhood", "types", "styles", "minPrice", "maxPrice", "beds", "baths", "minArea", "maxArea", "furnished", "amenities", "completion", "developmentId", "featured"];
+  const keys: (keyof PropertyQuery)[] = ["q", "neighborhood", "types", "availability", "styles", "minPrice", "maxPrice", "beds", "baths", "minArea", "maxArea", "furnished", "amenities", "completion", "developmentId", "featured"];
   return keys.filter((k) => {
     const v = q[k];
     return v !== undefined && !(Array.isArray(v) && !v.length);
@@ -160,6 +163,7 @@ export function filterProperties(all: Property[], q: PropertyQuery): Property[] 
   let out = all.filter((p) => {
     if (q.ids && !q.ids.includes(p.id) && !q.ids.includes(p.slug)) return false;
     if (q.purpose && p.purpose !== q.purpose) return false;
+    if (q.availability && p.availability !== q.availability) return false;
     if (q.neighborhood && p.neighborhood !== q.neighborhood) return false;
     if (q.types?.length && !q.types.includes(p.type)) return false;
     if (p.unconfirmed && (q.completion || q.furnished || q.styles?.length || q.minArea !== undefined || q.maxArea !== undefined || q.baths !== undefined)) return false;

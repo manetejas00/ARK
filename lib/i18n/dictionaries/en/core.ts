@@ -64,7 +64,7 @@ export const nav = {
   home: "Home",
   buy: "Buy",
   rent: "Rent",
-  listings: "All listings",
+  listings: "Properties",
   map: "Map explorer",
   neighborhoods: "Neighbourhoods",
   developments: "New developments",
@@ -96,11 +96,11 @@ export const nav = {
 export const labels = {
   type: {
     villa: "Villa", apartment: "Apartment", penthouse: "Penthouse", townhouse: "Townhouse",
-    residence: "Residence", house: "Family house", land: "Land",
+    residence: "Residence", house: "Family house", land: "Land", commercial: "Commercial building",
   },
   typePlural: {
     villa: "Villas", apartment: "Apartments", penthouse: "Penthouses", townhouse: "Townhouses",
-    residence: "Residences", house: "Family houses", land: "Land",
+    residence: "Residences", house: "Family houses", land: "Land", commercial: "Commercial buildings",
   },
   purpose: { sale: "For sale", rent: "For rent", sell: "Sell", saleShort: "Buy", rentShort: "Rent", sellShort: "Sell" },
   style: {
@@ -114,7 +114,7 @@ export const labels = {
     concierge: "Concierge", rooftop: "Rooftop", fireplace: "Fireplace",
   },
   completion: { ready: "Ready", "under-construction": "Under construction", "off-plan": "Off-plan" },
-  availability: { available: "Available", "under-offer": "Under offer", "coming-soon": "Coming soon" },
+  availability: { available: "Available", "under-offer": "Under offer", "coming-soon": "Coming soon", sold: "Sold" },
   furnished: { furnished: "Furnished", semi: "Semi-furnished", unfurnished: "Unfurnished", na: "—" },
   sort: { relevance: "Relevance", "price-asc": "Price: low to high", "price-desc": "Price: high to low", newest: "Newest" },
 };

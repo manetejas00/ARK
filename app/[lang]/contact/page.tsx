@@ -80,7 +80,7 @@ export default async function ContactPage({ params }: PageProps<"/[lang]/contact
         </section>
         <nav className="lg:col-span-12" aria-label="Related pages">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <li><Link className="hover:underline" href={href(lang, "/buy")}>{t.nav.buy}</Link></li>
+            <li><Link className="hover:underline" href={href(lang, "/properties")}>{t.nav.listings}</Link></li>
             <li><Link className="hover:underline" href={href(lang, "/map")}>{t.nav.map}</Link></li>
             <li><Link className="hover:underline" href={href(lang, "/mortgage-calculator")}>{t.nav.mortgage}</Link></li>
             <li><Link className="hover:underline" href={href(lang, "/journal")}>{t.nav.journal}</Link></li>

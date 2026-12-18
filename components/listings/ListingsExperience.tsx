@@ -23,7 +23,7 @@ const SORTS: SortKey[] = ["relevance", "newest", "price-asc", "price-desc"];
  * The listings engine behind /properties, /buy, /rent and /map.
  * All state lives in the URL (shareable searches); every control changes the query sent to /api/properties.
  */
-export function ListingsExperience({ areas, lockPurpose, variant = "listings", initial }: { areas: Neighborhood[]; lockPurpose?: Purpose; variant?: "listings" | "explorer"; initial?: { key: string; data: Paged<Property> } }) {
+export function ListingsExperience({ areas, lockPurpose, variant = "listings", initial, sampleCatalogue = false }: { areas: Neighborhood[]; lockPurpose?: Purpose; variant?: "listings" | "explorer"; initial?: { key: string; data: Paged<Property> }; sampleCatalogue?: boolean }) {
   const { t, lang, searches, saveSearch } = useApp();
   const f = useFormat();
   const router = useRouter();
@@ -32,7 +32,7 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
 
   const spKey = sp.toString();
   const parsed = parseQuery(sp);
-  const query: PropertyQuery = { ...parsed, purpose: lockPurpose ?? parsed.purpose };
+  const query: PropertyQuery = { ...parsed, neighborhood: parsed.neighborhood ?? sp.get("area") ?? undefined, purpose: lockPurpose ?? parsed.purpose };
   const view = ((sp.get("view") as View | null) ?? (variant === "explorer" ? "map" : "grid")) as View;
   const pages = Math.max(1, parsed.page ?? 1);
   const explorer = variant === "explorer";
@@ -74,12 +74,14 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
   /* ---------- active-filter chips ---------- */
   const chips = useMemo(() => {
     const c: { id: string; label: string; remove: () => void }[] = [];
+    if (query.availability) c.push({ id: "status", label: t.labels.availability[query.availability], remove: () => update({ availability: undefined }) });
     if (query.q) c.push({ id: "q", label: `“${query.q}”`, remove: () => { setResetKey((n) => n + 1); update({ q: undefined }); } });
     if (query.neighborhood) { const a = areas.find((x) => x.slug === query.neighborhood); c.push({ id: "n", label: a ? tr(a.name, lang) : query.neighborhood, remove: () => update({ neighborhood: undefined }) }); }
     query.types?.forEach((x) => c.push({ id: `t${x}`, label: t.labels.type[x], remove: () => update({ types: query.types!.filter((y) => y !== x) }) }));
     query.styles?.forEach((x) => c.push({ id: `s${x}`, label: t.labels.style[x], remove: () => update({ styles: query.styles!.filter((y) => y !== x) }) }));
-    if (query.minPrice !== undefined) c.push({ id: "minp", label: `Min ₹/sq ft: ${f.num(query.minPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ minPrice: undefined }); } });
-    if (query.maxPrice !== undefined) c.push({ id: "maxp", label: `Max ₹/sq ft: ${f.num(query.maxPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ maxPrice: undefined }); } });
+    const priceUnit = sampleCatalogue ? "₹" : "₹/sq ft";
+    if (query.minPrice !== undefined) c.push({ id: "minp", label: `Min ${priceUnit}: ${f.num(query.minPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ minPrice: undefined }); } });
+    if (query.maxPrice !== undefined) c.push({ id: "maxp", label: `Max ${priceUnit}: ${f.num(query.maxPrice)}`, remove: () => { setResetKey((n) => n + 1); update({ maxPrice: undefined }); } });
     if (query.beds !== undefined) c.push({ id: "b", label: fmt(t.listings.bhk, { n: f.num(query.beds) }), remove: () => update({ beds: undefined }) });
     if (query.baths !== undefined) c.push({ id: "ba", label: `${t.listings.bathrooms}: ${fmt(t.listings.bedsPlus, { n: f.num(query.baths) })}`, remove: () => update({ baths: undefined }) });
     if (query.minArea !== undefined) c.push({ id: "mina", label: `${t.listings.minArea}: ${f.area(query.minArea)}`, remove: () => { setResetKey((n) => n + 1); update({ minArea: undefined }); } });
@@ -91,7 +93,7 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
     if (query.featured) c.push({ id: "feat", label: t.common.featured, remove: () => update({ featured: undefined }) });
     return c;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [spKey, lang, areas, lockPurpose]);
+  }, [spKey, lang, areas, lockPurpose, sampleCatalogue]);
 
   const doSave = () => {
     const params = serializeQuery({ ...query, page: undefined });
@@ -99,6 +101,18 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
     setSaveOpen(false);
     setSaveName("");
   };
+
+  const propertyFilters = !lockPurpose && (
+    <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Property categories and status">
+      <button type="button" className="chip" aria-pressed={!query.types?.length && !query.availability} onClick={() => update({ types: undefined, availability: undefined, purpose: undefined })}>All Properties</button>
+      {([["apartment", "Residential Flats"], ["land", "Land & Plots"], ["commercial", "Commercial Buildings"]] as const).map(([type, label]) => (
+        <button key={type} type="button" className="chip" aria-pressed={query.types?.length === 1 && query.types[0] === type} onClick={() => update({ types: [type], purpose: undefined })}>{label}</button>
+      ))}
+      {([["available", "Available for Sale"], ["sold", "Sold Properties"]] as const).map(([status, label]) => (
+        <button key={status} type="button" className="chip" aria-pressed={query.availability === status} onClick={() => update({ availability: query.availability === status ? undefined : status, purpose: undefined })}>{label}</button>
+      ))}
+    </div>
+  );
 
   /* ---------- toolbar ---------- */
   const toolbar = (
@@ -110,11 +124,6 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
         {loading && !data ? t.common.loading : total === 1 ? t.listings.resultsOne : fmt(t.listings.resultsCount, { n: f.num(total) })}
       </p>
       <div className="ms-auto flex flex-wrap items-center gap-2">
-        {!lockPurpose && explorer && (
-          <div className="flex" role="group" aria-label={t.listings.purpose}>
-            {([undefined, "sale", "rent"] as (Purpose | undefined)[]).map((p) => <button key={p ?? "a"} type="button" className="chip" aria-pressed={query.purpose === p} onClick={() => update({ purpose: p })}>{p ? t.labels.purpose[p === "sale" ? "saleShort" : "rentShort"] : t.common.all}</button>)}
-          </div>
-        )}
         {!explorer && (
           <label className="flex items-center gap-2 text-sm"><span className="sr-only">{t.listings.sortBy}</span>
             <select className="field !min-h-9 !py-1" value={query.sort ?? "relevance"} onChange={(e) => update({ sort: e.target.value as SortKey })}>
@@ -191,7 +200,7 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
   const filtersModal = (
     <Modal open={filtersOpen} onClose={() => setFiltersOpen(false)} title={t.listings.fullscreenFilters} fullscreen className="md:!h-auto md:!max-h-[92dvh] md:!w-[min(92vw,560px)] md:border md:border-line">
       <div className="p-5">
-        <FilterPanel query={query} onChange={(p) => update(p)} areas={areas} resetKey={resetKey} hidePurpose={!!lockPurpose} />
+        <FilterPanel query={query} onChange={(p) => update(p)} areas={areas} resetKey={resetKey} hidePurpose={!!lockPurpose} sampleCatalogue={sampleCatalogue} />
       </div>
       <div className="safe-b sticky bottom-0 flex gap-2 border-t border-line bg-paper p-4">
         <button type="button" className="btn" onClick={clearAll}>{t.listings.clearAll}</button>
@@ -213,6 +222,7 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
   if (explorer) {
     return (
       <div className="flex h-[calc(100dvh-var(--header-h))] min-h-[560px] flex-col">
+        {propertyFilters}
         {toolbar}
         {chipRow}
         <AtlasWorkspace className="min-h-0 flex-1" items={items} areas={areas} selectedId={selectedId} onSelect={setSelectedId} loading={loading} />
@@ -226,9 +236,10 @@ export function ListingsExperience({ areas, lockPurpose, variant = "listings", i
     <div className="wrap grid grid-cols-[minmax(0,1fr)] gap-8 pb-16 lg:grid-cols-[290px_minmax(0,1fr)]">
       <aside className="hidden self-start lg:sticky lg:top-[calc(var(--header-h)+16px)] lg:block lg:max-h-[calc(100dvh-var(--header-h)-32px)] lg:overflow-auto lg:pe-3" aria-label={t.listings.filters}>
         <div className="mb-4 flex items-center justify-between"><h2 className="label !mb-0">{t.listings.filters}</h2>{filterKeys.length > 0 && <button type="button" className="annot underline underline-offset-4" onClick={clearAll}>{t.listings.clearAll}</button>}</div>
-        <FilterPanel query={query} onChange={(p) => update(p)} areas={areas} resetKey={resetKey} hidePurpose={!!lockPurpose} />
+        <FilterPanel query={query} onChange={(p) => update(p)} areas={areas} resetKey={resetKey} hidePurpose={!!lockPurpose} sampleCatalogue={sampleCatalogue} />
       </aside>
       <div className="min-w-0">
+        {propertyFilters}
         {toolbar}
         {chipRow}
         <div className="mt-6">

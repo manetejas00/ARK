@@ -174,24 +174,41 @@ test.describe('Not found', () => {
   });
 });
 
-test('project catalogue shows one sourced development in each requested area', async ({ page }) => {
-  const projects = [
-    ['Aaradhya Parkwood', 'Mira Road East', 'aaradhya-parkwood'],
-    ['Sky City', 'Borivali East', 'oberoi-sky-city'],
-    ['Salasar Kasturi Solitaire', 'Bhayandar West', 'salasar-kasturi-solitaire'],
-    ['Godrej Reserve', 'Kandivali East', 'godrej-reserve'],
-  ];
+test('sample catalogue separates available flats and buildings from sold records', async ({ page, request }) => {
+  const payload = async (query) => {
+    const response = await request.get('/api/properties?' + query);
+    expect(response.ok()).toBeTruthy();
+    return response.json();
+  };
+
+  const flats = await payload('availability=available&type=apartment');
+  expect(flats.items.map((p) => p.title.en)).toEqual(['MAN Opus']);
+  expect((await payload('availability=available&type=commercial')).total).toBe(3);
+  expect((await payload('availability=sold&type=commercial')).total).toBe(2);
+  const land = await payload('availability=sold&type=land');
+  expect(land.total).toBe(3);
+  expect(land.items.every((p) => p.availability === 'sold' && p.isDemo)).toBeTruthy();
+
   await page.goto('/#projects', { waitUntil: 'domcontentloaded' });
-  for (const [name, locality, slug] of projects) {
-    const card = page.locator('#projects').getByRole('listitem').filter({ has: page.getByRole('heading', { name, exact: true }) });
-    await expect(card.getByText(locality, { exact: true })).toBeVisible();
-    await expect(card.getByRole('link', { name: new RegExp(`View project *: ${name}`) })).toHaveAttribute('href', `/properties/${slug}`);
-  }
-  await expect(page.getByRole('heading', { name: 'Chembur Residences' })).toHaveCount(0);
-  await page.getByRole('link', { name: /View project *: Aaradhya Parkwood/ }).click();
-  await expect(page.getByRole('heading', { level: 1, name: 'Aaradhya Parkwood' })).toBeVisible();
-  await expect(page.getByRole('link', { name: /Review MICL/ })).toHaveAttribute('href', /^https:\/\/www\.micl\.com\//);
-  await expect(page.getByRole('link', { name: 'Search Google Maps' })).toHaveAttribute('href', /maps\/search/);
+  const card = page.locator('#projects').getByRole('link', { name: 'MAN Opus', exact: true });
+  await expect(card).toHaveAttribute('href', '/properties/man-opus');
+  await card.click();
+  await expect(page.getByRole('heading', { level: 1, name: 'MAN Opus' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Enquire Now', exact: true }).first()).toHaveAttribute('href', '#purchase-enquiry');
+  await expect(page.locator('#site-visit form')).toBeVisible();
+
+  await page.goto('/properties/' + land.items[0].slug);
+  await expect(page.getByRole('heading', { level: 1, name: land.items[0].title.en })).toBeVisible();
+  await expect(page.getByText('Sample sale price', { exact: true })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Schedule Site Visit', exact: true })).toHaveCount(0);
+  await expect(page.locator('#purchase-enquiry')).toHaveCount(0);
+
+  await page.goto('/buy');
+  await expect(page).toHaveURL(/\/properties$/);
+  await page.goto('/sell');
+  await expect(page).toHaveURL(/\/properties$/);
+  await page.getByRole('button', { name: 'Sold Properties', exact: true }).click();
+  await expect(page).toHaveURL(/availability=sold/);
 });
 
 test('street map supports closer zoom and resets to fit', async ({ page }) => {

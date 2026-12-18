@@ -12,11 +12,11 @@ export function Footer() {
   // parked: neighbourhood essays, agents, sell, landlords, valuation, about, FAQ, sign in, and admin are off the public footer.
   // ["/neighborhoods", t.nav.neighborhoods], ["/sell", t.nav.sell], ["/landlords", t.nav.landlords], ["/valuation", t.nav.valuation], ["/agents", t.nav.agents], ["/about", t.nav.about], ["/faq", t.nav.faq], ["/login", t.nav.login], ["/admin", t.nav.admin]
   const cols: { title: string; links: [string, string][] }[] = [
-    { title: t.nav.explore, links: [["/", t.nav.home], ["/buy", t.nav.buy], ["/sell", "Sell"], ["/map", "Map"]] },
+    { title: t.nav.explore, links: [["/", t.nav.home], ["/properties", t.nav.listings], ["/map", "Map"]] },
     // parked: rent sample listings and the Projects page.
     // ["/rent", t.nav.rent], ["/properties", "Properties"], ["/developments", "Projects"],
     { title: t.nav.company, links: [["/journal", t.nav.journal], ["/contact", t.nav.contact]] },
-    { title: t.nav.tools, links: [["/properties", t.nav.listings], ["/compare", t.nav.compare], ["/mortgage-calculator", t.nav.mortgage], ["/saved", t.nav.saved], ["/saved-searches", t.nav.savedSearches]] },
+    { title: t.nav.tools, links: [["/compare", t.nav.compare], ["/mortgage-calculator", t.nav.mortgage], ["/saved", t.nav.saved], ["/saved-searches", t.nav.savedSearches]] },
   ];
   return (
     <footer className="relative isolate mt-24 overflow-hidden border-t border-line bg-paper2 pb-28 md:pb-10">

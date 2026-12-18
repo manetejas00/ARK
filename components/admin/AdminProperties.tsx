@@ -12,7 +12,7 @@ import {
 } from "@/lib/api/types";
 import { ConfirmDelete, ImageListEditor, SectionFrame } from "./AdminUi";
 
-const STATUSES: Availability[] = ["available", "under-offer", "coming-soon"];
+const STATUSES: Availability[] = ["available", "under-offer", "coming-soon", "sold"];
 type SortKey = "newest" | "price-asc" | "price-desc" | "title";
 
 export function AdminProperties({ rows, onChange, neighborhoods, knownSrcs }: {
@@ -46,7 +46,7 @@ export function AdminProperties({ rows, onChange, neighborhoods, knownSrcs }: {
   const toggleFeatured = (id: string) => onChange(rows.map((r) => (r.id === id ? { ...r, featured: !r.featured } : r)));
 
   return (
-    <SectionFrame title={c.sections.properties} contract={["GET /api/properties", "POST /api/properties", "PUT /api/properties/{id}", "DELETE /api/properties/{id}", "PATCH /api/properties/{id}/featured"]}
+    <SectionFrame title={c.sections.properties} contract={["GET /api/properties"]}
       actions={<button type="button" className="btn btn-primary" onClick={() => setEditing("new")}><Plus size={16} aria-hidden />{p.add}</button>}>
       <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         <div className="lg:col-span-2">
@@ -117,12 +117,12 @@ export function AdminProperties({ rows, onChange, neighborhoods, knownSrcs }: {
             onSave={(next) => {
               onChange(editing === "new" ? [next, ...rows] : rows.map((r) => (r.id === next.id ? next : r)));
               setEditing(null);
-              toast(c.savedMem);
+              toast("Property draft saved.");
             }} />
         )}
       </Modal>
       <ConfirmDelete name={deleting ? tr(deleting.title, lang) : null} onCancel={() => setDeleting(null)}
-        onConfirm={() => { if (deleting) onChange(rows.filter((r) => r.id !== deleting.id)); setDeleting(null); toast(c.deletedMem); }} />
+        onConfirm={() => { if (deleting) onChange(rows.filter((r) => r.id !== deleting.id)); setDeleting(null); toast("Property removed from this browser’s drafts."); }} />
     </SectionFrame>
   );
 }
@@ -139,7 +139,7 @@ function PropertyForm({ initial, neighborhoods, knownSrcs, count, onSave, onCanc
   const p = c.props;
   const [d, setD] = useState<Draft>({
     titleEn: initial?.title.en ?? "", price: initial ? String(initial.price) : "",
-    type: initial?.type ?? "", purpose: initial?.purpose ?? "", neighborhood: initial?.neighborhood ?? "",
+    type: initial?.type ?? "", purpose: initial?.purpose === "rent" ? "rent" : "sale", neighborhood: initial?.neighborhood ?? "",
     bedrooms: initial ? String(initial.bedrooms) : "", bathrooms: initial ? String(initial.bathrooms) : "",
     area: initial ? String(initial.area) : "", status: initial?.availability ?? "",
   });
@@ -171,13 +171,13 @@ function PropertyForm({ initial, neighborhoods, knownSrcs, count, onSave, onCanc
       area: Number(d.area), availability: d.status as Availability, images,
     };
     if (initial) {
-      onSave({ ...initial, ...patch, geo: initial.neighborhood === nb.slug ? initial.geo : { x: nb.geo.x, y: nb.geo.y } });
+      onSave({ ...initial, ...patch, geo: initial.neighborhood === nb.slug ? initial.geo : { x: nb.geo.x, y: nb.geo.y, lat: nb.geo.lat, lng: nb.geo.lng } });
     } else {
       const stamp = Date.now();
       onSave({
         id: `draft-${stamp}`, slug: `${title.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "listing"}-${stamp.toString(36)}`,
         ref: String(count + 1).padStart(3, "0"), summary: { en: "" }, description: { en: "" }, currency: "INR",
-        style: "contemporary", furnished: "na", completion: "ready", geo: { x: nb.geo.x, y: nb.geo.y }, amenities: [], agentId: "",
+        style: "contemporary", furnished: "na", completion: "ready", geo: { x: nb.geo.x, y: nb.geo.y, lat: nb.geo.lat, lng: nb.geo.lng }, amenities: [], agentId: "",
         featured: false, addedAt: new Date(stamp).toISOString(), isDemo: true, ...patch,
       });
     }

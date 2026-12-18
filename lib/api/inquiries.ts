@@ -1,3 +1,4 @@
+import { getProperty } from "./properties";
 import { apiConfig } from "./config";
 import { isRemote, remotePost } from "./remote";
 import type { InquiryInput, SubmissionResult, ValuationRequestInput, ViewingRequestInput } from "./types";
@@ -10,8 +11,14 @@ const ref = (prefix: string) => `${prefix}-${Math.random().toString(36).slice(2,
  */
 async function submit<T extends object>(endpoint: string, prefix: string, input: T): Promise<SubmissionResult> {
   if (isRemote()) return remotePost<SubmissionResult>(endpoint, input);
+  const propertyId = "propertyId" in input && typeof input.propertyId === "string" ? input.propertyId : undefined;
+  const listing = propertyId ? await getProperty(propertyId) : null;
+  if (listing?.isDemo && listing.slug !== "man-opus") {
+    return { ok: true, simulated: true, reference: ref(`DEMO-${prefix}`) };
+  }
   if (apiConfig.inquiryWebhook) {
-    await fetch(apiConfig.inquiryWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
+    const response = await fetch(apiConfig.inquiryWebhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
+    if (!response.ok) throw new Error("Enquiry delivery failed.");
     return { ok: true, simulated: false, reference: ref(prefix) };
   }
   return { ok: true, simulated: true, reference: ref(`DEMO-${prefix}`) };

@@ -5,6 +5,8 @@ import { ShieldAlert } from "lucide-react";
 import { useApp } from "@/components/providers/AppProvider";
 import { fetchAgents, fetchDevelopments, fetchNeighborhoods, fetchProperties } from "@/lib/api/client";
 import { useAsync } from "@/lib/hooks";
+import { createStore } from "@/lib/store";
+import type { Property } from "@/lib/api/types";
 import { PageHeader } from "@/components/ui/SectionHead";
 import { Tabs } from "./Tabs";
 import { AdminProperties } from "./AdminProperties";
@@ -13,6 +15,7 @@ import {
 } from "./AdminSections";
 
 type Section = "properties" | "categories" | "locations" | "agents" | "developments" | "images" | "featured" | "inquiries" | "viewings";
+const propertyDrafts = createStore<Property[] | null>("ark-property-admin-drafts-v1", null);
 const ORDER: Section[] = ["properties", "categories", "locations", "agents", "developments", "images", "featured", "inquiries", "viewings"];
 
 export function AdminView() {
@@ -28,8 +31,7 @@ export function AdminView() {
     return { props: props.items, nbs, agents, devs };
   }, reload);
 
-  // In-memory edits layer over the loaded data (no effects, no persistence).
-  const [props, setProps] = useState<NonNullable<typeof data>["props"] | null>(null);
+  const propertyOverrides = propertyDrafts.useStore();
   const [nbs, setNbs] = useState<NonNullable<typeof data>["nbs"] | null>(null);
   const [agents, setAgents] = useState<NonNullable<typeof data>["agents"] | null>(null);
   const [devs, setDevs] = useState<NonNullable<typeof data>["devs"] | null>(null);
@@ -48,16 +50,16 @@ export function AdminView() {
       </div>
     );
   } else {
-    const P = props ?? data.props, N = nbs ?? data.nbs, A = agents ?? data.agents, D = devs ?? data.devs;
+    const P = propertyOverrides ?? data.props, N = nbs ?? data.nbs, A = agents ?? data.agents, D = devs ?? data.devs;
     body = (
       <>
-        {section === "properties" && <AdminProperties rows={P} onChange={setProps} neighborhoods={N} knownSrcs={knownSrcs} />}
+        {section === "properties" && <AdminProperties rows={P} onChange={propertyDrafts.set} neighborhoods={N} knownSrcs={knownSrcs} />}
         {section === "categories" && <AdminCategories properties={P} />}
         {section === "locations" && <AdminLocations rows={N} onChange={setNbs} properties={P} />}
         {section === "agents" && <AdminAgents rows={A} onChange={setAgents} properties={P} />}
         {section === "developments" && <AdminDevelopments rows={D} onChange={setDevs} />}
-        {section === "images" && <AdminImages rows={P} onChange={setProps} knownSrcs={knownSrcs} />}
-        {section === "featured" && <AdminFeatured rows={P} onChange={setProps} />}
+        {section === "images" && <AdminImages rows={P} onChange={propertyDrafts.set} knownSrcs={knownSrcs} />}
+        {section === "featured" && <AdminFeatured rows={P} onChange={propertyDrafts.set} />}
         {section === "inquiries" && <AdminRequests kind="inquiries" />}
         {section === "viewings" && <AdminRequests kind="viewings" />}
       </>
@@ -69,7 +71,7 @@ export function AdminView() {
       <PageHeader eyebrow={c.eyebrow} title={c.title} />
       <div className="wrap pb-20">
         <p role="alert" className="mb-8 flex gap-3 border-2 border-[#b3321f] bg-surface p-4 text-sm font-semibold">
-          <ShieldAlert size={20} className="mt-0.5 shrink-0 text-[#b3321f]" aria-hidden />{c.banner}
+          <ShieldAlert size={20} className="mt-0.5 shrink-0 text-[#b3321f]" aria-hidden />Property drafts are saved in this browser. Publishing changes requires an authenticated property backend.
         </p>
         <Tabs tabs={tabs} value={section} onChange={setSection} label={c.navLabel}>{body}</Tabs>
       </div>

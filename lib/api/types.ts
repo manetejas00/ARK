@@ -8,7 +8,8 @@ export type PropertyType =
   | "townhouse"
   | "residence"
   | "house"
-  | "land";
+  | "land"
+  | "commercial";
 export type ArchStyle =
   | "contemporary"
   | "modernist"
@@ -16,14 +17,14 @@ export type ArchStyle =
   | "minimalist"
   | "traditional";
 export type Completion = "ready" | "under-construction" | "off-plan";
-export type Availability = "available" | "under-offer" | "coming-soon";
+export type Availability = "available" | "under-offer" | "coming-soon" | "sold";
 export type Furnished = "furnished" | "semi" | "unfurnished" | "na";
 export type Amenity =
   | "pool" | "garden" | "gym" | "parking" | "security" | "balcony" | "terrace"
   | "smart-home" | "sea-view" | "city-view" | "elevator" | "maid-room"
   | "spa" | "concierge" | "rooftop" | "fireplace";
 
-export const PROPERTY_TYPES: PropertyType[] = ["villa", "apartment", "penthouse", "townhouse", "residence", "house", "land"];
+export const PROPERTY_TYPES: PropertyType[] = ["villa", "apartment", "penthouse", "townhouse", "residence", "house", "land", "commercial"];
 export const ARCH_STYLES: ArchStyle[] = ["contemporary", "modernist", "mediterranean", "minimalist", "traditional"];
 export const AMENITIES: Amenity[] = ["pool", "garden", "gym", "parking", "security", "balcony", "terrace", "smart-home", "sea-view", "city-view", "elevator", "maid-room", "spa", "concierge", "rooftop", "fireplace"];
 
@@ -185,6 +186,7 @@ export interface Article {
 export type SortKey = "relevance" | "price-asc" | "price-desc" | "newest";
 
 export interface PropertyQuery {
+  availability?: Availability;
   purpose?: Purpose;
   q?: string;
   neighborhood?: string;

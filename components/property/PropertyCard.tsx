@@ -70,6 +70,16 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
     </div>
   );
 
+  const relatedActions = !onSelect && (
+    <div className="relative z-10 flex flex-wrap gap-2">
+      <Link href={url} className="btn btn-sm">View Details<span className="sr-only"> for {title}</span></Link>
+      {p.purpose === "sale" && p.availability === "available" && <>
+        <Link href={`${url}#purchase-enquiry`} className="btn btn-sm">Enquire Now<span className="sr-only"> about {title}</span></Link>
+        <Link href={`${url}#site-visit`} className="btn btn-sm">Schedule Site Visit<span className="sr-only"> for {title}</span></Link>
+      </>}
+    </div>
+  );
+
   const controls = (
     <div className="relative z-10 flex items-center gap-1.5">
       {p.floorPlan && variant !== "compact" && (
@@ -113,7 +123,9 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
         {image("w-24 shrink-0 aspect-square", "96px")}
         <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)] content-between gap-1 py-0.5">
           <div>
-            <div className="annot truncate">{p.ref} · {loc}</div>
+            <div className="annot truncate">
+              {loc}{p.isDemo ? ` · ${p.availability === "sold" ? "Sold (sample)" : t.common.demoBadge}` : ` · ${p.ref}`}
+            </div>
             <h3 className="truncate font-semibold">{titleLink}</h3>
           </div>
           <div className="flex items-center justify-between gap-2">
@@ -151,6 +163,7 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
               <Price p={p} className="display h-sm" />
               {controls}
             </div>
+            {relatedActions}
           </div>
         </div>
       </article>
@@ -172,6 +185,7 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
           <Price p={p} className="text-lg font-semibold" />
           {controls}
         </div>
+        {relatedActions}
       </div>
     </article>
   );

@@ -45,7 +45,7 @@ export function SavedSearches() {
     <div className="wrap pb-20">
       <ul className="grid border-t border-line">
         {searches.map((s, i) => {
-          const base = s.purpose === "sale" ? "/buy" : s.purpose === "rent" ? "/rent" : "/properties";
+          const base = s.purpose === "rent" ? "/rent" : "/properties";
           const params = new URLSearchParams(s.query);
           params.delete("purpose");
           const qs = s.purpose ? params.toString() : s.query;

@@ -34,7 +34,7 @@ export function buildSections(p: Property, lang: Locale, opts: { hasAgent: boole
   const out: SectionDef[] = [{ id: "gallery", label: n.gallery }, { id: "essentials", label: n.essentials }];
   STORY_ORDER.forEach((k) => { if (p.story?.[k]) out.push({ id: `story-${k}`, label: n[k] }); });
   if (p.floorPlan) out.push({ id: "plans", label: n.plans });
-  if (p.purpose === "sale" && p.type !== "land") out.push({ id: "finance", label: n.finance });
+  if (p.purpose === "sale" && p.type !== "land" && p.type !== "commercial") out.push({ id: "finance", label: n.finance });
   out.push({ id: "neighborhood", label: n.neighborhood }, { id: "specs", label: n.specs });
   if (opts.hasAgent) out.push({ id: "agent", label: n.agent });
   return out;
@@ -52,7 +52,7 @@ export function EssentialsSection({ p, lang, num }: { p: Property; lang: Locale;
   const perYear = p.pricePeriod === "year";
 
   const cells: LedgerCell[] = [];
-  if (!land) {
+  if (!land && p.type !== "commercial") {
     cells.push({ label: e.bedrooms, note: lg.sleeping, value: p.bedrooms, kind: "num" });
     cells.push({ label: e.bathrooms, note: lg.washing, value: p.bathrooms, kind: "num" });
   }
@@ -62,8 +62,8 @@ export function EssentialsSection({ p, lang, num }: { p: Property; lang: Locale;
 
   const rows: { icon: LucideIcon; label: string; value: string }[] = [
     { icon: Landmark, label: e.type, value: t.labels.type[p.type] },
-    { icon: Compass, label: e.purpose, value: p.purpose === "sale" ? t.labels.purpose.sale : t.labels.purpose.rent },
-    { icon: Layers, label: e.price, value: `${formatMoney(p.price, lang, p.currency)}${p.purpose === "rent" ? ` ${perYear ? t.common.perYear : t.common.perMonth}` : ""}` },
+    { icon: Compass, label: e.purpose, value: p.availability === "sold" ? t.labels.availability.sold : t.labels.purpose[p.purpose] },
+    { icon: Layers, label: p.isDemo ? (p.availability === "sold" ? "Sample sale price" : "Sample asking price") : e.price, value: `${formatMoney(p.price, lang, p.currency)}${p.purpose === "rent" ? ` ${perYear ? t.common.perYear : t.common.perMonth}` : ""}` },
   ];
   if (p.furnished !== "na") rows.push({ icon: Armchair, label: e.furnishing, value: t.labels.furnished[p.furnished] });
   rows.push({ icon: Check, label: e.completion, value: t.labels.completion[p.completion] });
@@ -244,7 +244,7 @@ export function PlansSection({ p, lang, num }: { p: Property; lang: Locale; num:
 
 /* ------------------------------------------------------------------ finance */
 export function FinanceSection({ p, lang, num }: { p: Property; lang: Locale; num: string }) {
-  if (p.purpose !== "sale" || p.type === "land") return null;
+  if (p.purpose !== "sale" || p.type === "land" || p.type === "commercial") return null;
   const f = getDictionary(lang).property.cine.finance;
   return (
     <section id="finance" aria-labelledby="finance-h" className="scroll-mt-32 pt-16 md:pt-24">
@@ -337,7 +337,7 @@ export function SpecsSection({ p, lang, num }: { p: Property; lang: Locale; num:
     [e.neighborhood, tr(p.location, lang)],
     [e.completion, t.labels.completion[p.completion]],
   ];
-  if (p.type !== "land") rows.push([e.bedrooms, formatNumber(p.bedrooms, lang)], [e.bathrooms, formatNumber(p.bathrooms, lang)]);
+  if (p.type !== "land" && p.type !== "commercial") rows.push([e.bedrooms, formatNumber(p.bedrooms, lang)], [e.bathrooms, formatNumber(p.bathrooms, lang)]);
   rows.push([p.type === "land" ? e.plotArea : e.builtArea, formatArea(p.area, lang)]);
   if (p.plotArea) rows.push([e.plotArea, formatArea(p.plotArea, lang)]);
   if (p.floor !== undefined) rows.push([e.floor, formatNumber(p.floor, lang)]);

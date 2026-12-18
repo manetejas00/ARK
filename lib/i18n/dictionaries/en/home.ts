@@ -1,7 +1,7 @@
 export const home = {
   meta: {
-    title: "ARK | Residential projects in Mumbai and Mira Bhayandar",
-    description: "Compare residential projects in Mira Road, Bhayandar, Borivali and Kandivali. Review locality prices and check project details before a visit.",
+    title: "ARK | Flats, land and commercial property in Mumbai",
+    description: "Explore the ARK property catalogue, including a sample MAN Opus flat, commercial buildings and a sample sold portfolio.",
   },
   hero: {
     balconies: "Residential towers",

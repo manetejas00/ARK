@@ -16,6 +16,12 @@ const INTERNAL_LOCALE = "/en";
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  if (["/buy", "/sell", "/en/buy", "/en/sell"].includes(pathname)) {
+    const url = request.nextUrl.clone();
+    url.pathname = "/properties";
+    return NextResponse.redirect(url, 308);
+  }
+
   if (pathname === INTERNAL_LOCALE || pathname.startsWith(`${INTERNAL_LOCALE}/`)) {
     const url = request.nextUrl.clone();
     const rest = pathname.slice(INTERNAL_LOCALE.length);

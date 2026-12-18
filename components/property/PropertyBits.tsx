@@ -13,7 +13,7 @@ export function Price({ p, className = "", compact = false }: { p: Property; cla
   return (
     <span className={`num ${className}`}>
       {f.money(p.price, p.currency, { compact })}
-      {p.unconfirmed && <span className="ms-1 text-[0.65em] font-normal tracking-normal text-soft">sample</span>}
+      {(p.unconfirmed || p.isDemo) && <span className="ms-1 text-[0.65em] font-normal tracking-normal text-soft">sample</span>}
       {p.purpose === "rent" && <span className="ms-1 text-[0.7em] text-mute">{p.pricePeriod === "year" ? t.common.perYear : t.common.perMonth}</span>}
     </span>
   );
@@ -23,10 +23,10 @@ export function Specs({ p, className = "" }: { p: Property; className?: string }
   const f = useFormat();
   const { t } = useApp();
   if (p.unconfirmed && p.bedrooms <= 0 && p.area <= 0) return <span className={`text-sm text-soft ${className}`}>Unit details pending</span>;
-  const land = p.type === "land";
+  const hasBedrooms = p.type !== "land" && p.type !== "commercial";
   return (
     <ul className={`flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-soft ${className}`}>
-      {!land && (
+      {hasBedrooms && (
         <>
           <li className="flex items-center gap-1.5" title={t.common.beds}><BedDouble size={15} aria-hidden /><span className="num">{f.num(p.bedrooms)}</span><span className="sr-only">{t.common.beds}</span></li>
           <li className="flex items-center gap-1.5" title={t.common.baths}><Bath size={15} aria-hidden /><span className="num">{f.num(p.bathrooms)}</span><span className="sr-only">{t.common.baths}</span></li>
@@ -67,9 +67,9 @@ export function Badges({ p }: { p: Property }) {
     <div className="flex flex-wrap gap-1.5">
       {p.isDemo && <span className="annot bg-paper px-2 py-1 !text-ink">{t.common.demoBadge}</span>}
       {p.isDemo && p.images[0]?.caption && <span className="annot bg-paper px-2 py-1 !text-ink">{tr(p.images[0].caption, lang)}</span>}
-      <span className="annot bg-ink px-2 py-1 !text-paper">{t.labels.purpose[p.purpose]}</span>
+      {p.availability !== "sold" && <span className="annot bg-ink px-2 py-1 !text-paper">{t.labels.purpose[p.purpose]}</span>}
       {p.completion !== "ready" && <span className="annot bg-copper px-2 py-1 !text-oncopper">{t.labels.completion[p.completion]}</span>}
-      {p.availability !== "available" && <span className="annot bg-surface px-2 py-1 !text-ink border border-line">{t.labels.availability[p.availability]}</span>}
+      <span className="annot bg-surface px-2 py-1 !text-ink border border-line">{t.labels.availability[p.availability]}</span>
       {p.verified && <span className="annot bg-forest px-2 py-1 !text-onforest">{t.common.verified}</span>}
     </div>
   );

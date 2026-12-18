@@ -1,17 +1,18 @@
 import { properties as parked } from "@/data/demo/properties";
-import { catalogueProperties } from "@/data/projects/catalogue-properties";
+import { catalogueProperties, referenceProperties } from "@/data/projects/catalogue-properties";
 import { filterProperties, serializeQuery } from "@/lib/search";
 import { apiConfig } from "./config";
 import { isRemote, remoteGet } from "./remote";
 import type { Paged, Property, PropertyQuery } from "./types";
 
-const demo = [...catalogueProperties, ...parked];
+const demo = catalogueProperties;
+const detailRecords = [...demo, ...referenceProperties, ...parked];
 
 /** Typed data-access layer. UI code never imports `data/demo/*` directly. */
 
 export async function listProperties(q: PropertyQuery = {}): Promise<Paged<Property>> {
   if (isRemote()) return remoteGet<Paged<Property>>(`/properties?${serializeQuery(q)}`);
-  const all = filterProperties(demo, q);
+  const all = filterProperties(q.ids?.length ? detailRecords : demo, q);
   const pageSize = Math.min(Math.max(q.pageSize ?? apiConfig.pageSize, 1), apiConfig.maxPageSize);
   const totalPages = Math.max(1, Math.ceil(all.length / pageSize));
   const page = Math.min(Math.max(q.page ?? 1, 1), totalPages);
@@ -29,7 +30,7 @@ export async function getProperty(idOrSlug: string): Promise<Property | null> {
   if (isRemote()) {
     try { return await remoteGet<Property>(`/properties/${encodeURIComponent(idOrSlug)}`); } catch { return null; }
   }
-  return demo.find((p) => p.id === idOrSlug || p.slug === idOrSlug) ?? null;
+  return detailRecords.find((p) => p.id === idOrSlug || p.slug === idOrSlug) ?? null;
 }
 
 export async function getSimilarProperties(p: Property, limit = 3): Promise<Property[]> {
@@ -46,7 +47,7 @@ export async function getSimilarProperties(p: Property, limit = 3): Promise<Prop
 }
 
 export async function getPropertySlugs(): Promise<string[]> {
-  return demo.map((p) => p.slug);
+  return detailRecords.map((p) => p.slug);
 }
 
 /** Price bounds per purpose, used to scale filter sliders. */

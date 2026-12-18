@@ -4,7 +4,7 @@ import { apiConfig } from "@/lib/api/config";
 import { listArticles } from "@/lib/api/articles";
 // parked: import { listPublicDevelopmentSlugs } from "@/lib/api/developments";
 
-const STATIC = ["", "/buy", "/sell", "/rent", "/properties", "/map", "/journal", "/contact", "/mortgage-calculator", "/privacy", "/terms"];
+const STATIC = ["", "/rent", "/properties", "/map", "/journal", "/contact", "/mortgage-calculator", "/privacy", "/terms"];
 // parked: /developments Projects page. Listings are on /buy and /sell.
 // parked: /neighborhoods, /agents, /about, /sell, /landlords, /valuation, /faq and sample property URLs.
 
@@ -26,7 +26,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return {
       url: `${apiConfig.siteUrl}${p === "" ? "/" : p}`,
       changeFrequency: (detail ? "weekly" : "monthly") as "weekly" | "monthly",
-      priority: p === "" ? 1 : detail ? 0.8 : p === "/buy" || p === "/sell" ? 0.7 : 0.5,
+      priority: p === "" ? 1 : detail ? 0.8 : p === "/properties" ? 0.7 : 0.5,
       ...(lastModified ? { lastModified } : {}),
     };
   });

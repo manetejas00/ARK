@@ -46,6 +46,7 @@ type Seed = {
 const hoodMap = Object.fromEntries(neighborhoods.map((h) => [h.slug, h]));
 
 const T_TYPE: Record<PropertyType, L> = {
+  commercial: { en: "Commercial building" },
   villa: { en: "villa" },
   apartment: { en: "apartment" },
   penthouse: { en: "penthouse" },

@@ -10,6 +10,11 @@ export const PUBLIC_AREA_OPTIONS = [
   { slug: "mira-road", name: "Mira Road", lat: 19.282, lng: 72.869 },
   { slug: "borivali", name: "Borivali", lat: 19.23, lng: 72.86 },
   { slug: "kandivali", name: "Kandivali", lat: 19.204, lng: 72.864 },
+  { slug: "dahisar", name: "Dahisar", lat: 19.249, lng: 72.861 },
+  { slug: "bandra", name: "Bandra", lat: 19.060, lng: 72.837 },
+  { slug: "goregaon-west", name: "Goregaon West", lat: 19.164, lng: 72.842 },
+  { slug: "andheri-east", name: "Andheri East", lat: 19.112, lng: 72.869 },
+  { slug: "malad-west", name: "Malad West", lat: 19.186, lng: 72.835 },
 ] as const;
 
 export function areaCentre(slug: string) {

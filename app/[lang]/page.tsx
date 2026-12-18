@@ -1,6 +1,6 @@
 import { publicAreas } from "@/data/projects/areas";
 import Link from "next/link";
-import { FeaturedDevelopmentCards } from "@/components/development/FeaturedDevelopmentCards";
+import { PropertyCard } from "@/components/property/PropertyCard";
 import { HomeDataProvider } from "@/components/home/HomeDataContext";
 import { DictScope } from "@/components/providers/DictScope";
 import { CoordinateMarquee, StatsBand } from "@/components/fx/AtlasBands";
@@ -70,20 +70,23 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
   };
 
   const d = getDictionary(lang);
+  const flatListings = props.items.filter((p) => p.purpose === "sale" && p.type === "apartment" && p.featured);
   return (
     <DictScope ns={{ home: d.home, home2: d.home2, home3: d.home3, property: d.property }}>
       <JsonLd data={siteJsonLd(lang)} />
       <HomeDataProvider data={slim}>
       <Hero />
-      {featured.length ? (
-        <section id="projects" className="wrap section" aria-label={d.nav.developments}>
+      {flatListings.length > 0 && (
+        <section id="projects" className="wrap section" aria-label="Featured flats">
           <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h2 className="display h-lg">Residential projects</h2>
-            <Link href={href(lang, "/buy")} className="btn">{d.home2.shape.all}</Link>
+            <h2 className="display h-lg">Featured flats</h2>
+            <Link href={href(lang, "/properties?availability=available")} className="btn">See properties for sale</Link>
           </div>
-          <FeaturedDevelopmentCards items={featured} lang={lang} />
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {flatListings.map((p) => <PropertyCard key={p.id} p={p} />)}
+          </div>
         </section>
-      ) : null}
+      )}
       {!featured.length && <StatsBand data={data} lang={lang} developmentCount={developments.length} />}
       <FindCoordinates data={data} lang={lang} />
       <HomeAtlas data={data} lang={lang} />
@@ -105,8 +108,9 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <section className="wrap section" aria-labelledby="what-is-ark">
         <h2 id="what-is-ark" className="display h-sm">What is ARK?</h2>
         <p className="mt-4 max-w-[62ch] leading-relaxed text-soft">
-          ARK compares residential projects in Mira Road, Bhayandar, Borivali and Kandivali. Review locality prices and check project details before a visit.
+          Explore flats, land and commercial buildings across the Mumbai region.
         </p>
+        <Link className="btn mt-5" href={href(lang, "/properties?availability=sold")}>View the sold portfolio</Link>
       </section>
       <NextChapter data={data} lang={lang} />
       </HomeDataProvider>

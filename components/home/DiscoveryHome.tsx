@@ -31,7 +31,7 @@ export function DiscoveryHome({ projects }: { projects: Project[] }) {
                 {option.name}
               </button>
               <div className="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-                <Link href={`${href("/buy")}?neighborhood=${option.slug}`} className="underline-offset-4 hover:underline">Buy</Link>
+                <Link href={`${href("/properties")}?neighborhood=${option.slug}`} className="underline-offset-4 hover:underline">Properties</Link>
                 <Link href={`${href("/rent")}?neighborhood=${option.slug}`} className="underline-offset-4 hover:underline">Rent</Link>
                 <Link href={`${href("/properties")}?neighborhood=${option.slug}`} className="underline-offset-4 hover:underline">All listings</Link>
                 <Link href={`${href("/map")}?area=${option.slug}`} className="underline-offset-4 hover:underline">Map</Link>

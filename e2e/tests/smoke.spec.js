@@ -3,9 +3,8 @@ import { test, expect } from '@playwright/test';
 // Every key page should load (HTTP 200) with the right <title>
 const pages = [
   ['/en', /ARK/i],
-  ['/en/buy', /Properties for sale/i],
+  ['/en/properties', /Properties/i],
   ['/en/rent', /Properties for rent/i],
-  ['/en/properties', /All listings/i],
   ['/en/properties/skyline-one-penthouse', /Skyline One Penthouse/i],
   ['/en/mortgage-calculator', /Mortgage calculator/i],
   ['/en/contact', /Contact/i],

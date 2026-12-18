@@ -48,6 +48,6 @@ test('current catalogue and sitemap', async ({page,request}) => {
   for (const path of ['/', '/buy','/sell','/properties','/rent','/map','/contact']) {
     expect((await page.goto(path)).status()).toBe(200);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),path).toBe(true);
-    if (path === '/') await expect(page.locator('#projects img')).toHaveCount(4);
+    if (path === '/') await expect(page.locator('#projects img')).toHaveCount(1);
   }
 });

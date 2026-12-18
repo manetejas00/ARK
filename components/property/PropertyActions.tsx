@@ -17,7 +17,16 @@ export function ExpandConcept() {
 /** Primary calls to action: viewing, contact agent, request information. */
 export function PrimaryActions({ className = "", stacked = false }: { className?: string; stacked?: boolean }) {
   const { t } = useApp();
-  const { openDialog } = usePropertyDetail();
+  const { property: p, openDialog } = usePropertyDetail();
+  if (p.availability === "sold") return null;
+  if (p.purpose === "sale" && !p.unconfirmed) return (
+    <div className={`flex flex-wrap gap-2 ${className}`}>
+      {p.availability === "available" && <>
+        <Link className="btn btn-primary" href="#purchase-enquiry">Enquire Now</Link>
+        <Link className="btn" href="#site-visit">Schedule Site Visit</Link>
+      </>}
+    </div>
+  );
   return (
     <div className={`flex ${stacked ? "flex-col" : "flex-wrap"} gap-2 ${className}`}>
       <button type="button" className="btn btn-primary" onClick={() => openDialog("viewing")}><CalendarCheck size={16} />{t.common.scheduleViewing}</button>
@@ -69,7 +78,8 @@ export function MobileActionBar() {
         <div className="flex items-center gap-3 px-4 py-2.5">
           {p.unconfirmed && p.price <= 0 ? <span className="min-w-0 grow text-sm">Price pending</span> : <Price p={p} compact className="display min-w-0 grow truncate text-xl" />}
           <FavButton id={p.id} className="!h-[44px] !w-[44px] shrink-0" />
-          <button type="button" className="btn btn-primary shrink-0 !px-4" onClick={() => openDialog("viewing")}>{p.unconfirmed ? "Plan a visit" : t.common.scheduleViewing}</button>
+          {p.purpose === "sale" && !p.unconfirmed ? (p.availability === "available" && <Link className="btn btn-primary shrink-0 !px-4" href="#purchase-enquiry">Enquire Now</Link>) :
+            <button type="button" className="btn btn-primary shrink-0 !px-4" onClick={() => openDialog("viewing")}>{p.unconfirmed ? "Plan a visit" : t.common.scheduleViewing}</button>}
         </div>
       </div>
     </>
@@ -80,13 +90,14 @@ export function MobileActionBar() {
 export function SideCard() {
   const { t, lang } = useApp();
   const { property: p, agent } = usePropertyDetail();
+  if (p.availability === "sold") return null;
   return (
     <aside className="sticky top-24 hidden border border-line bg-surface p-5 lg:grid lg:gap-4" aria-label={t.property.side.title}>
       <p className="annot">{t.property.side.title}</p>
       <Price p={p} className="display h-md" />
       {agent && <p className="text-sm text-soft">{tr(agent.name, lang)} · {tr(agent.role, lang)}</p>}
       <PrimaryActions stacked />
-      <p className="annot border-s-2 border-copper ps-3">{t.property.side.note}</p>
+      <p className="annot border-s-2 border-copper ps-3">{p.isDemo ? "Sample pricing and availability." : t.property.side.note}</p>
     </aside>
   );
 }

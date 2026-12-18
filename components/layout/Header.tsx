@@ -42,8 +42,7 @@ export function Header() {
 
   const primary = [
     { to: "/", label: t.nav.home },
-    { to: "/buy", label: t.nav.buy },
-    { to: "/sell", label: "Sell" },
+    { to: "/properties", label: t.nav.listings },
     // parked: the Projects page is not public. Use Buy and Sell.
     // { to: "/properties", label: "Properties" },
     // { to: "/rent", label: t.nav.rent },
@@ -62,7 +61,6 @@ export function Header() {
   // { to: "/faq", label: t.nav.faq },
   // { to: "/login", label: t.nav.login },
   const secondary = [
-    { to: "/properties", label: t.nav.listings },
     { to: "/compare", label: t.nav.compare },
     { to: "/mortgage-calculator", label: t.nav.mortgage },
     { to: "/saved", label: t.nav.saved },

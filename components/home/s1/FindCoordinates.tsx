@@ -10,23 +10,17 @@ import { Arrow } from "@/components/ui/Arrow";
 import { useFormat } from "@/lib/hooks";
 import { tr, type Locale } from "@/lib/i18n/config";
 import { fmt } from "@/lib/i18n";
-import { PROPERTY_TYPES, type Purpose, type PropertyType } from "@/lib/api/types";
+import { PROPERTY_TYPES, type PropertyType } from "@/lib/api/types";
 import { serializeQuery } from "@/lib/search";
 import type { HomeData } from "../types";
 import { ContourBg } from "./ContourBg";
 
-/** Price steps for the sample Indian sale and monthly rental catalogue. */
-const STEPS: Record<Purpose, number[]> = {
-  sale: [5_000_000, 7_500_000, 10_000_000, 15_000_000, 20_000_000, 30_000_000, 50_000_000, 80_000_000],
-  sell: [5_000_000, 7_500_000, 10_000_000, 15_000_000, 20_000_000, 30_000_000, 50_000_000, 80_000_000],
-  rent: [10_000, 15_000, 20_000, 30_000, 40_000, 60_000, 80_000, 120_000],
-};
+const PRICE_STEPS = [5_000_000, 7_500_000, 10_000_000, 15_000_000, 25_000_000, 50_000_000, 100_000_000, 200_000_000, 400_000_000];
 
 export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
   const { t, lang, href } = useApp();
   const f = useFormat();
   const router = useRouter();
-  const [purpose, setPurpose] = useState<Purpose>("sale");
   const [hood, setHood] = useState("");
   const [type, setType] = useState("");
   const [min, setMin] = useState("");
@@ -34,21 +28,18 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
 
   const counts = useMemo(() => {
     const m = new Map<string, number>();
-    for (const p of data.properties) if (p.purpose === purpose) m.set(p.neighborhood, (m.get(p.neighborhood) ?? 0) + 1);
+    for (const p of data.properties) m.set(p.neighborhood, (m.get(p.neighborhood) ?? 0) + 1);
     return m;
-  }, [data.properties, purpose]);
+  }, [data.properties]);
   const total = useMemo(() => [...counts.values()].reduce((a, b) => a + b, 0), [counts]);
 
-  const steps = STEPS[purpose];
-  const currency = data.properties.find((p) => p.purpose === purpose)?.currency;
+  const steps = PRICE_STEPS;
+  const currency = data.properties[0]?.currency;
   const money = (n: number) => f.money(n, currency, { compact: true });
-
-  const switchPurpose = (p: Purpose) => { setPurpose(p); setMin(""); setMax(""); };
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
     const q = serializeQuery({
-      purpose,
       neighborhood: hood || undefined,
       types: type ? [type as PropertyType] : undefined,
       minPrice: min ? Number(min) : undefined,
@@ -73,23 +64,6 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
         </Reveal>
 
         <form onSubmit={onSubmit} action={href("/properties")} method="get" className="grid gap-6 border border-line bg-surface p-5 shadow-[var(--shadow)] sm:p-8" aria-label={h.formLabel}>
-          <fieldset className="grid gap-2">
-            <legend className="label">{t.listings.purpose}</legend>
-            <div className="grid grid-cols-2 border border-ink" role="radiogroup">
-              {(["sale", "sell"] as const).map((p) => (
-                <label key={p} className={`flex min-h-12 cursor-pointer items-center justify-center text-sm font-semibold tracking-wide transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[var(--copper)] ${purpose === p ? "bg-ink text-paper" : "hover:bg-paper2"}`}>
-                  <input type="radio" name="purpose" value={p} checked={purpose === p} onChange={() => switchPurpose(p)} className="sr-only" />
-                  {p === "sale" ? t.labels.purpose.saleShort : t.labels.purpose.sellShort}
-                </label>
-              ))}
-              {/* parked: rent sample listings.
-              {(["sale", "rent"] as const).map((p) => (
-                <label key={p}>...</label>
-              ))}
-              */}
-            </div>
-          </fieldset>
-
           <div className="grid gap-5 sm:grid-cols-2">
             <div>
               <label htmlFor="fc-hood" className="label">{t.listings.location}</label>
@@ -108,14 +82,14 @@ export function FindCoordinates({ data }: { data: HomeData; lang: Locale }) {
               </select>
             </div>
             <div>
-              <label htmlFor="fc-min" className="label">{t.listings.minPrice}{purpose === "rent" ? ` ${t.common.perMonth}` : ""}</label>
+              <label htmlFor="fc-min" className="label">{t.listings.minPrice}</label>
               <select disabled={data.properties.every(p => p.unconfirmed)} id="fc-min" name="minPrice" className="field num" value={min} onChange={(e) => setMin(e.target.value)}>
                 <option value="">{t.common.any}</option>
                 {steps.filter((s) => !max || s < Number(max)).map((s) => <option key={s} value={s}>{money(s)}</option>)}
               </select>
             </div>
             <div>
-              <label htmlFor="fc-max" className="label">{t.listings.maxPrice}{purpose === "rent" ? ` ${t.common.perMonth}` : ""}</label>
+              <label htmlFor="fc-max" className="label">{t.listings.maxPrice}</label>
               <select disabled={data.properties.every(p => p.unconfirmed)} id="fc-max" name="maxPrice" className="field num" value={max} onChange={(e) => setMax(e.target.value)}>
                 <option value="">{t.common.any}</option>
                 {steps.filter((s) => !min || s > Number(min)).map((s) => <option key={s} value={s}>{money(s)}</option>)}
