@@ -18,7 +18,7 @@ import { PropertyHero } from "@/components/property/PropertyHero";
 import { PropertyGallery } from "@/components/property/PropertyGallery";
 import { MobileActionBar, SideCard } from "@/components/property/PropertyActions";
 import { AgentBlock } from "@/components/property/AgentBlock";
-import { DevelopmentLink, EssentialsSection, FinanceSection, NeighborhoodSection, PlansSection, SpecsSection, StorySections, buildSections, sectionNumbers } from "@/components/property/PropertyDetailSections";
+import { DevelopmentLink, EssentialsSection, FinanceSection, NeighborhoodSection, SpecsSection, StorySections, buildSections, sectionNumbers } from "@/components/property/PropertyDetailSections";
 import { SectionIndex } from "@/components/property/SectionIndex";
 import { JsonLd, breadcrumbJsonLd, listingJsonLd } from "@/lib/seo/jsonld";
 import "@/components/property/property-fx.css";
@@ -70,8 +70,16 @@ export default async function PropertyRoute({ params }: PageProps<"/[lang]/prope
 }
 
 async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
-  const p = await getProperty(slug);
-  if (!p) notFound();
+  const record = await getProperty(slug);
+  if (!record) notFound();
+  const p = {
+    ...record,
+    floorPlan: undefined,
+    story: record.images.length > 0 ? {
+      ...record.story,
+      light: record.story?.light ?? { en: "Move the slider to preview the image from morning to night." },
+    } : record.story,
+  };
 
   const project = p.unconfirmed && p.developmentId ? getFeaturedDevelopment(p.developmentId) : undefined;
   const [agent, hood, similar, dev] = await Promise.all([
@@ -97,7 +105,7 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
         ]}
       />
       {project ? <ProjectGuide project={project} selling={p.purpose === "sell"} property={p} /> : (
-      <article className="pd-root">
+      <article className={`pd-root ${p.availability === "sold" ? "[&_img]:grayscale" : ""}`}>
         <PropertyHero />
         <SectionIndex items={sections} />
         <PropertyGallery />
@@ -114,14 +122,13 @@ async function RealProperty({ lang, slug }: { lang: "en"; slug: string }) {
               <tr key={type} className="border-b border-line"><th scope="row" className="py-3 text-start font-medium">{type}</th><td>{area} sq ft</td><td>{"₹"}{price}</td></tr>
             ))}</tbody>
           </table>
-          <a className="mt-5 inline-block underline underline-offset-4" href="https://www.manrealty.in/man_opus.html">See the developer's project details and floor plans</a>
+          <a className="mt-5 inline-block underline underline-offset-4" href="https://www.manrealty.in/man_opus.html">See the developer’s project details</a>
         </section>}
         <div className="wrap grid gap-x-12 lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_22rem]">
           <div className="min-w-0">
             <EssentialsSection p={p} lang={lang} num={nums.essentials} />
             {dev && <DevelopmentLink dev={dev} lang={lang} />}
             <StorySections p={p} lang={lang} nums={nums} />
-            <PlansSection p={p} lang={lang} num={nums.plans} />
             <FinanceSection p={p} lang={lang} num={nums.finance} />
             <NeighborhoodSection p={p} hood={hood} lang={lang} num={nums.neighborhood} />
             <SpecsSection p={p} lang={lang} num={nums.specs} />
@@ -198,7 +205,6 @@ export default async function PropertyPage({ params }: PageProps<"/[lang]/proper
             <EssentialsSection p={p} lang={lang} num={nums.essentials} />
             {dev && <DevelopmentLink dev={dev} lang={lang} />}
             <StorySections p={p} lang={lang} nums={nums} />
-            <PlansSection p={p} lang={lang} num={nums.plans} />
             <FinanceSection p={p} lang={lang} num={nums.finance} />
             <NeighborhoodSection p={p} hood={hood} lang={lang} num={nums.neighborhood} />
             <SpecsSection p={p} lang={lang} num={nums.specs} />

@@ -1,4 +1,3 @@
-import { makeFloorPlan } from "@/data/demo/floorplan";
 import type { Property } from "@/lib/api/types";
 import { SQ_FT_PER_SQ_M } from "@/lib/i18n/format";
 import { areaCentre } from "./areas";
@@ -120,7 +119,6 @@ export const catalogueProperties: Property[] = sampleListings.map((sample, index
     geo: { x: 0, y: 0, lat: centre?.lat, lng: centre?.lng },
     amenities: apartment ? ["gym", "elevator", "security"] : sample.type === "commercial" ? ["parking", "elevator", "security"] : [],
     images: [{ src: `/images/catalogue/${sample.slug}.webp`, width: 480, height: 320, alt: { en: sample.imageAlt }, caption: { en: "AI illustration" } }],
-    floorPlan: apartment ? makeFloorPlan(2, 2, 1) : undefined,
     agentId: "",
     featured: apartment,
     addedAt: "2026-12-18",

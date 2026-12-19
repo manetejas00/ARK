@@ -1,13 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import { LayoutDashboard } from "lucide-react";
 import type { Property } from "@/lib/api/types";
 import { useApp } from "@/components/providers/AppProvider";
 import { AtlasImage } from "@/components/ui/AtlasImage";
 import { tr } from "@/lib/i18n/config";
-import { Badges, CompareButton, FavButton, MiniPlan, Price, Specs } from "./PropertyBits";
+import { Badges, CompareButton, FavButton, Price, Specs } from "./PropertyBits";
 
 export type CardVariant = "standard" | "poster" | "wide" | "row" | "compact";
 
@@ -31,10 +29,10 @@ interface Props {
 export function PropertyCard({ p, variant = "standard", priority, selected, onHover, onSelect, sizes, className = "" }: Props) {
   const { lang, href } = useApp();
   const { t } = useApp();
-  const [plan, setPlan] = useState(false);
   const title = tr(p.title, lang);
   const loc = tr(p.location, lang);
   const cover = p.images[0];
+  const coverClass = `img-hover object-cover${p.availability === "sold" ? " grayscale" : ""}`;
   const url = href(`/properties/${p.slug}`);
   const hover = onHover ? { onMouseEnter: () => onHover(p.id), onMouseLeave: () => onHover(null), onFocus: () => onHover(p.id), onBlur: () => onHover(null) } : {};
 
@@ -48,14 +46,7 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
 
   const image = (aspect: string, imgSizes: string, extra = "") => (
     <div className={`relative overflow-hidden bg-paper2 ${aspect} ${extra}`}>
-      {plan && p.floorPlan ? (
-        <div className="atlas-grid absolute inset-0 grid place-items-center p-6 text-ink">
-          <MiniPlan p={p} className="h-full w-full" />
-          <span className="annot absolute bottom-2 start-3">{"Illustrative plan"}</span>
-        </div>
-      ) : (
-        <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={imgSizes} priority={priority} className="img-hover object-cover" />
-      )}
+      <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={imgSizes} priority={priority} className={coverClass} />
       {p.unconfirmed && cover.caption && <span className="absolute bottom-2 end-2 z-10 bg-paper/95 px-2 py-1 text-xs text-ink">{tr(cover.caption, lang)}</span>}
       {/* architectural annotation — decorative, revealed on hover/focus */}
       {!p.unconfirmed && <div className="pointer-events-none absolute inset-0 flex items-start justify-between p-3 opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" aria-hidden>
@@ -82,11 +73,6 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
 
   const controls = (
     <div className="relative z-10 flex items-center gap-1.5">
-      {p.floorPlan && variant !== "compact" && (
-        <button type="button" aria-pressed={plan} aria-label={"Show floor plan"} title={"Plan"} className="icon-btn icon-btn-sm" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setPlan((v) => !v); }}>
-          <LayoutDashboard size={16} />
-        </button>
-      )}
       <CompareButton id={p.id} />
       <FavButton id={p.id} />
     </div>
@@ -98,7 +84,7 @@ export function PropertyCard({ p, variant = "standard", priority, selected, onHo
     return (
       <article data-tilt {...hover} className={`group relative isolate overflow-hidden bg-ink text-white ${ring} ${className}`}>
         <div className="relative aspect-[4/5] sm:aspect-[3/4]">
-          <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={sizes ?? "(min-width:1024px) 33vw, 90vw"} priority={priority} className="img-hover object-cover" />
+          <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes={sizes ?? "(min-width:1024px) 33vw, 90vw"} priority={priority} className={coverClass} />
           <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
           <span className="numeral absolute end-4 top-3 text-6xl text-white/90 sm:text-7xl" aria-hidden>{p.ref}</span>
           <div className="absolute inset-x-0 bottom-0 grid gap-2 p-5">

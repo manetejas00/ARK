@@ -196,6 +196,15 @@ test('sample catalogue separates available flats and buildings from sold records
   await expect(page.getByRole('heading', { level: 1, name: 'MAN Opus' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Enquire Now', exact: true }).first()).toHaveAttribute('href', '#purchase-enquiry');
   await expect(page.locator('#site-visit form')).toBeVisible();
+  const light = page.locator('#story-light');
+  const slider = light.getByRole('slider', { name: 'Time of day' });
+  await expect(slider).toHaveValue('12.5');
+  await light.getByRole('button', { name: 'Night', exact: true }).click();
+  await expect(slider).toHaveValue('21');
+  await slider.press('Home');
+  await expect(slider).toHaveValue('6');
+  await expect(page.getByRole('tab', { name: 'Floor plan', exact: true })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: 'Floor plans', exact: true })).toHaveCount(0);
 
   await page.goto('/properties/' + land.items[0].slug);
   await expect(page.getByRole('heading', { level: 1, name: land.items[0].title.en })).toBeVisible();
@@ -209,6 +218,10 @@ test('sample catalogue separates available flats and buildings from sold records
   await expect(page).toHaveURL(/\/properties$/);
   await page.getByRole('button', { name: 'Sold Properties', exact: true }).click();
   await expect(page).toHaveURL(/availability=sold/);
+  const soldCard = page.locator('article').filter({
+    has: page.getByRole('link', { name: 'View Details for ' + land.items[0].title.en, exact: true }),
+  });
+  await expect(soldCard.getByRole('img').first()).toHaveClass(/\bgrayscale\b/);
 });
 
 test('street map supports closer zoom and resets to fit', async ({ page }) => {

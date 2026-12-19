@@ -87,7 +87,7 @@ export function LightStudy({ property: p, num }: { property: Property; num: stri
 
         <div className="grid gap-6 xl:grid-cols-12">
           <div className="xl:col-span-7">
-            <div className="pd-mask relative aspect-[4/3] overflow-hidden bg-paper2">
+            <div className={`pd-mask relative aspect-[4/3] overflow-hidden bg-paper2 ${p.availability === "sold" ? "grayscale" : ""}`}>
               <div className="pd-mask-img absolute inset-0">
                 {cover && (
                   <div className="absolute inset-0 transition-[filter] duration-300 ease-linear" style={{ filter: g.filter }}>

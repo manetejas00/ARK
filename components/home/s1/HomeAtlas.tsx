@@ -142,7 +142,7 @@ function Preview({ p, label, coords }: { p: Property; label: string; coords: str
   return (
     <article className="group relative border border-line bg-surface">
       <div className="relative aspect-[16/11] overflow-hidden bg-paper2">
-        <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes="(min-width:1024px) 38vw, 100vw" className="img-hover object-cover" />
+        <AtlasImage src={cover.src} alt={tr(cover.alt, lang)} fill sizes="(min-width:1024px) 38vw, 100vw" className={`img-hover object-cover${p.availability === "sold" ? " grayscale" : ""}`} />
         <span className="numeral absolute end-3 top-2 text-6xl text-white/90 [text-shadow:0_2px_24px_rgba(0,0,0,.45)]" aria-hidden>{p.ref}</span>
         <span className="annot absolute bottom-2 start-2 bg-paper/90 px-1.5 py-0.5 !text-ink">{p.unconfirmed ? "AI concept" : coords}</span>
       </div>
